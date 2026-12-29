@@ -9,6 +9,7 @@
     "e2e": "node extension/build.mjs && npm run e2e --prefix extension",
     "gate": "node scripts/gate.mjs",
     "screenshots": "node extension/build.mjs && node extension/art/icons.ts && node extension/tests/shots.ts",
+    "demo": "node extension/build.mjs && node extension/tests/demo.ts",
     "package": "node scripts/package.mjs"
   }
 }
