@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "first-bad-version",
+  "number": 278,
+  "title": "First Bad Version",
+  "method": "firstBadVersion",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    },
+    {
+      "name": "bad",
+      "type": "BadVersion"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "versions",
+  "limits": {
+    "n": [
+      [
+        1,
+        2147483647
+      ]
+    ],
+    "bad": [
+      [
+        1,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    25000,
+    50000,
+    100000,
+    10000000,
+    2147483647
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Binary search",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(log n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "log2(n)",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Check one by one",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      },
+      "maxSize": 100000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Binary search for the first bad version.",
+    "slow": "Check versions one by one."
+  }
+}

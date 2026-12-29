@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "palindrome-partitioning",
+  "number": 131,
+  "title": "Palindrome Partitioning",
+  "method": "partition",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "string[][]",
+  "result": "return",
+  "compare": "sorted_list",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        1,
+        16
+      ]
+    ]
+  },
+  "sizes": [
+    13
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Backtrack with a table",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n * 2^n)",
+      "space": "O(n * 2^n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every set of cuts",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * 2^n)",
+      "space": "O(n * 2^n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Backtrack with a table of palindromes.",
+    "slow": "Try every set of cuts and check all the parts."
+  },
+  "noGrowth": "The input is at most 16 characters."
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "next-permutation",
+  "number": 31,
+  "title": "Next Permutation",
+  "method": "nextPermutation",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "void",
+  "result": "arg:nums",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        100
+      ],
+      [
+        0,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    6,
+    7,
+    8,
+    50,
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Swap, reverse the tail",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every permutation",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n! * n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "factorial(n)",
+        "space": "1"
+      },
+      "maxSize": 8
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Swap the last rising pair, reverse the tail.",
+    "slow": "Generate all permutations and keep the smallest one that is larger."
+  }
+}

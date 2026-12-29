@@ -1,0 +1,4 @@
+567 files, 7.8 MB
+PASS only expected files, no tests or source maps
+PASS no secrets
+PASS the zip produces a report in a new profile

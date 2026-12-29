@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "average-of-levels-in-binary-tree",
+  "number": 637,
+  "title": "Average of Levels in Binary Tree",
+  "method": "averageOfLevels",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "float[]",
+  "result": "return",
+  "compare": "float",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        1,
+        10000
+      ],
+      [
+        -2147483648,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    1700,
+    3400,
+    6900
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Breadth-first",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(width)",
+      "cost": {
+        "time": "n",
+        "space": "n/log2(n)"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Collect each depth",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * h)",
+      "space": "O(width)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n/log2(n)"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Breadth-first, one level at a time.",
+    "slow": "Collect each depth again from the root."
+  }
+}

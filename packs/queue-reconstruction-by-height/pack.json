@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "queue-reconstruction-by-height",
+  "number": 406,
+  "title": "Queue Reconstruction by Height",
+  "method": "reconstructQueue",
+  "kind": "function",
+  "params": [
+    {
+      "name": "people",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int[][]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "people",
+  "limits": {
+    "people": [
+      [
+        1,
+        2000
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        0,
+        1000000
+      ]
+    ]
+  },
+  "sizes": [
+    35,
+    70,
+    140,
+    520,
+    2000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Tallest first",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*(n+500)",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Pick who fits next",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^3)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**3",
+        "space": "n"
+      },
+      "maxSize": 140
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Tallest first; insert each person at index k.",
+    "slow": "Pick the next person whose count of taller people in front fits."
+  }
+}

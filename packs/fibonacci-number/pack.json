@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "fibonacci-number",
+  "number": 509,
+  "title": "Fibonacci Number",
+  "method": "fib",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "n",
+  "limits": {
+    "n": [
+      [
+        0,
+        30
+      ]
+    ]
+  },
+  "sizes": [
+    22
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two variables",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Plain recursion",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(1.62^n)",
+      "space": "O(n) call stack",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Two variables.",
+    "slow": "Plain recursion."
+  },
+  "noGrowth": "n is at most 30."
+}

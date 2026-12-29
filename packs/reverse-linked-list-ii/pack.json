@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "reverse-linked-list-ii",
+  "number": 92,
+  "title": "Reverse Linked List II",
+  "method": "reverseBetween",
+  "kind": "function",
+  "params": [
+    {
+      "name": "head",
+      "type": "ListNode"
+    },
+    {
+      "name": "left",
+      "type": "int"
+    },
+    {
+      "name": "right",
+      "type": "int"
+    }
+  ],
+  "returns": "ListNode",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "head": [
+      [
+        1,
+        500
+      ],
+      [
+        -500,
+        500
+      ]
+    ],
+    "left": [
+      [
+        1,
+        500
+      ]
+    ],
+    "right": [
+      [
+        1,
+        500
+      ]
+    ]
+  },
+  "sizes": [
+    125,
+    250,
+    500
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "One pass",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Swap from both ends",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Move each node of the section to its front in one pass.",
+    "slow": "Swap values from both ends, walking from the head each time."
+  }
+}

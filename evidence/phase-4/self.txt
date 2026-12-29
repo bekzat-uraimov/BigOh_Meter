@@ -1,0 +1,17 @@
+2026-12-28T08:53:36.654Z self sort-list,maximum-depth-of-binary-tree,number-of-islands,lru-cache 3
+sort-list run 1: same 1.002 [1.001, 1.005] 12.0s
+sort-list run 2: same 1.001 [1.000, 1.004] 11.3s
+sort-list run 3: same 0.999 [0.998, 1.001] 11.2s
+PASS sort-list: 3 of 3 runs say "same", need 3
+maximum-depth-of-binary-tree run 1: same 0.997 [0.990, 1.002] 6.8s
+maximum-depth-of-binary-tree run 2: same 1.000 [0.994, 1.005] 6.6s
+maximum-depth-of-binary-tree run 3: same 0.999 [0.992, 1.011] 6.7s
+PASS maximum-depth-of-binary-tree: 3 of 3 runs say "same", need 3
+number-of-islands run 1: same 1.005 [0.998, 1.008] 8.8s
+number-of-islands run 2: same 1.000 [0.996, 1.005] 8.9s
+number-of-islands run 3: same 1.002 [0.999, 1.004] 9.0s
+PASS number-of-islands: 3 of 3 runs say "same", need 3
+lru-cache run 1: same 0.999 [0.998, 1.002] 11.0s
+lru-cache run 2: same 1.000 [0.996, 1.006] 11.0s
+lru-cache run 3: same 1.000 [0.996, 1.003] 10.8s
+PASS lru-cache: 3 of 3 runs say "same", need 3

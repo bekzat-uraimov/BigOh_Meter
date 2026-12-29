@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "swapping-nodes-in-a-linked-list",
+  "number": 1721,
+  "title": "Swapping Nodes in a Linked List",
+  "method": "swapNodes",
+  "kind": "function",
+  "params": [
+    {
+      "name": "head",
+      "type": "ListNode"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "ListNode",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "head": [
+      [
+        1,
+        100000
+      ],
+      [
+        0,
+        100
+      ]
+    ],
+    "k": [
+      [
+        1,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    300,
+    600,
+    1200,
+    10000,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two pointers",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Count from every node",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 1200
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Two pointers k apart, swap the values.",
+    "slow": "For each node, count how many are left to find the k-th from the end."
+  }
+}

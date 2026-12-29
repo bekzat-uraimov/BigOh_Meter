@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "ipo",
+  "number": 502,
+  "title": "IPO",
+  "method": "findMaximizedCapital",
+  "kind": "function",
+  "params": [
+    {
+      "name": "k",
+      "type": "int"
+    },
+    {
+      "name": "w",
+      "type": "int"
+    },
+    {
+      "name": "profits",
+      "type": "int[]"
+    },
+    {
+      "name": "capital",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "projects",
+  "limits": {
+    "k": [
+      [
+        1,
+        100000
+      ]
+    ],
+    "w": [
+      [
+        0,
+        1000000000.0
+      ]
+    ],
+    "profits": [
+      [
+        1,
+        100000
+      ],
+      [
+        0,
+        10000
+      ]
+    ],
+    "capital": [
+      [
+        1,
+        100000
+      ],
+      [
+        0,
+        1000000000.0
+      ]
+    ]
+  },
+  "sizes": [
+    150,
+    310,
+    620,
+    5600,
+    51000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Sort and heap",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Scan every pick",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * k)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 620
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Sort by capital, keep affordable profits in a max-heap.",
+    "slow": "Scan all projects before every pick."
+  }
+}

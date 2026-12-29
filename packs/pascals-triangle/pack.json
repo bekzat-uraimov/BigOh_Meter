@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "pascals-triangle",
+  "number": 118,
+  "title": "Pascal's Triangle",
+  "method": "generate",
+  "kind": "function",
+  "params": [
+    {
+      "name": "numRows",
+      "type": "int"
+    }
+  ],
+  "returns": "int[][]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "rows",
+  "limits": {
+    "numRows": [
+      [
+        1,
+        30
+      ]
+    ]
+  },
+  "sizes": [
+    15,
+    22,
+    30
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Row from the row above",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n^2)",
+      "cost": {
+        "time": "n**2",
+        "space": "n**2"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Compute every value",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^3)",
+      "space": "O(n^2)",
+      "cost": {
+        "time": "n**3",
+        "space": "n**2"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Each row from the row above.",
+    "slow": "Compute every value from scratch as a combination."
+  }
+}

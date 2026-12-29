@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "delete-node-in-a-bst",
+  "number": 450,
+  "title": "Delete Node in a BST",
+  "method": "deleteNode",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    },
+    {
+      "name": "key",
+      "type": "int"
+    }
+  ],
+  "returns": "TreeNode",
+  "result": "return",
+  "compare": "custom:bst_without",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        0,
+        10000
+      ],
+      [
+        -100000,
+        100000
+      ]
+    ],
+    "key": [
+      [
+        -100000,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    2500,
+    5000,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Move the left subtree",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(h)",
+      "space": "O(1)",
+      "cost": {
+        "time": "log2(n)",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Rebuild the tree",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Find the node, hang its left subtree under the next larger node.",
+    "slow": "Read all values, drop the key and rebuild a balanced tree."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "robot-return-to-origin",
+  "number": 657,
+  "title": "Robot Return to Origin",
+  "method": "judgeCircle",
+  "kind": "function",
+  "params": [
+    {
+      "name": "moves",
+      "type": "string"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "moves",
+  "limits": {
+    "moves": [
+      [
+        1,
+        20000
+      ]
+    ]
+  },
+  "sizes": [
+    150,
+    300,
+    600,
+    3500,
+    20000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Count directions",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Count for every move",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 600
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Count each direction.",
+    "slow": "For every move, count it and its opposite again."
+  }
+}

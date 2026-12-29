@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "remove-duplicates-from-sorted-list",
+  "number": 83,
+  "title": "Remove Duplicates from Sorted List",
+  "method": "deleteDuplicates",
+  "kind": "function",
+  "params": [
+    {
+      "name": "head",
+      "type": "ListNode"
+    }
+  ],
+  "returns": "ListNode",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "head": [
+      [
+        0,
+        300
+      ],
+      [
+        -100,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    50,
+    100,
+    200
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Skip equal nodes",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Search kept values",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Skip nodes equal to the current one.",
+    "slow": "Check every value against a list of kept values."
+  }
+}

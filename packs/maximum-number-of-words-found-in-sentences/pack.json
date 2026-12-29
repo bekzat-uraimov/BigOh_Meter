@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "maximum-number-of-words-found-in-sentences",
+  "number": 2114,
+  "title": "Maximum Number of Words Found in Sentences",
+  "method": "mostWordsFound",
+  "kind": "function",
+  "params": [
+    {
+      "name": "sentences",
+      "type": "string[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "sentences",
+  "limits": {
+    "sentences": [
+      [
+        1,
+        100
+      ],
+      [
+        1,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    25,
+    50,
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Count spaces",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(total characters)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Cut words off the front",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * L^2)",
+      "space": "O(L)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Count spaces.",
+    "slow": "Cut the first word off each sentence again and again."
+  }
+}

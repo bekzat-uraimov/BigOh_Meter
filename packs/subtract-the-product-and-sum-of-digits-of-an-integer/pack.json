@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "subtract-the-product-and-sum-of-digits-of-an-integer",
+  "number": 1281,
+  "title": "Subtract the Product and Sum of Digits of an Integer",
+  "method": "subtractProductAndSum",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "value",
+  "limits": {
+    "n": [
+      [
+        1,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    99999
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "One pass over digits",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(log n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Cut digits off a text",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(d^2)",
+      "space": "O(d)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "One pass over the digits.",
+    "slow": "Convert to text and cut digits off, twice."
+  },
+  "noGrowth": "The input is a single number."
+}

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "maximum-nesting-depth-of-the-parentheses",
+  "number": 1614,
+  "title": "Maximum Nesting Depth of the Parentheses",
+  "method": "maxDepth",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        1,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Running depth",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Count before each place",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Running depth and its maximum.",
+    "slow": "Count the brackets before every position."
+  },
+  "noGrowth": "The input is at most 100 characters."
+}

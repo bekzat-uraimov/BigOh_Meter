@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "average-salary-excluding-the-minimum-and-maximum-salary",
+  "number": 1491,
+  "title": "Average Salary Excluding the Minimum and Maximum Salary",
+  "method": "average",
+  "kind": "function",
+  "params": [
+    {
+      "name": "salary",
+      "type": "int[]"
+    }
+  ],
+  "returns": "float",
+  "result": "return",
+  "compare": "float",
+  "unit": "salaries",
+  "limits": {
+    "salary": [
+      [
+        3,
+        100
+      ],
+      [
+        1000,
+        1000000
+      ]
+    ]
+  },
+  "sizes": [
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "One pass",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Compare every pair",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "One pass for sum, minimum and maximum.",
+    "slow": "Keep each salary that has a lower and a higher one."
+  },
+  "noGrowth": "The input is at most 100 salaries."
+}

@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "minimum-cost-for-tickets",
+  "number": 983,
+  "title": "Minimum Cost For Tickets",
+  "method": "mincostTickets",
+  "kind": "function",
+  "params": [
+    {
+      "name": "days",
+      "type": "int[]"
+    },
+    {
+      "name": "costs",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "days",
+  "limits": {
+    "days": [
+      [
+        1,
+        365
+      ],
+      [
+        1,
+        365
+      ]
+    ],
+    "costs": [
+      [
+        3,
+        3
+      ],
+      [
+        1,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    28,
+    34,
+    40,
+    150,
+    365
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Queues of valid tickets",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(30)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try all three tickets",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(1.26^n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "1.256**n",
+        "space": "n"
+      },
+      "maxSize": 40
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Queues of 7-day and 30-day tickets still valid.",
+    "slow": "Try all three tickets on every travel day."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "group-anagrams",
+  "number": 49,
+  "title": "Group Anagrams",
+  "method": "groupAnagrams",
+  "kind": "function",
+  "params": [
+    {
+      "name": "strs",
+      "type": "string[]"
+    }
+  ],
+  "returns": "string[][]",
+  "result": "return",
+  "compare": "sorted_nested",
+  "unit": "words",
+  "limits": {
+    "strs": [
+      [
+        1,
+        10000
+      ],
+      [
+        0,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    55,
+    110,
+    220,
+    1400,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Letter count key",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n * L)",
+      "space": "O(n * L)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Compare with each group",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2 * L log L)",
+      "space": "O(n * L)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 220
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Group by a 26-letter count key.",
+    "slow": "Compare each word with one word from every group."
+  }
+}

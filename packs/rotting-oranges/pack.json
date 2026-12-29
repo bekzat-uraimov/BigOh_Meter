@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "rotting-oranges",
+  "number": 994,
+  "title": "Rotting Oranges",
+  "method": "orangesRotting",
+  "kind": "function",
+  "params": [
+    {
+      "name": "grid",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "grid": [
+      [
+        1,
+        10
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        0,
+        2
+      ]
+    ]
+  },
+  "sizes": [
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Breadth first",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Scan every minute",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O((m * n)^2)",
+      "space": "O(m * n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Breadth-first search from all rotten oranges at once.",
+    "slow": "Scan the whole grid for every minute."
+  },
+  "noGrowth": "The grid has at most 100 cells."
+}

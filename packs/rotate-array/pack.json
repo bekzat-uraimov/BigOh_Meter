@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "rotate-array",
+  "number": 189,
+  "title": "Rotate Array",
+  "method": "rotate",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "void",
+  "result": "arg:nums",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        100000
+      ],
+      [
+        -2147483648,
+        2147483647
+      ]
+    ],
+    "k": [
+      [
+        0,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    270,
+    550,
+    1100,
+    10000,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Three reversals",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Shift k times",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * k)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 1100
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Reverse all, then reverse both parts.",
+    "slow": "Shift by one place, k times."
+  }
+}

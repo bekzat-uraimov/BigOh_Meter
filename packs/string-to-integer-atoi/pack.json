@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "string-to-integer-atoi",
+  "number": 8,
+  "title": "String to Integer (atoi)",
+  "method": "myAtoi",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        0,
+        200
+      ]
+    ]
+  },
+  "sizes": [
+    200
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "One pass",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Match every prefix",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "One pass: spaces, sign, digits, clamp.",
+    "slow": "Test every prefix with a regular expression, longest first."
+  },
+  "noGrowth": "The input is at most 200 characters."
+}

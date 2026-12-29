@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "path-sum",
+  "number": 112,
+  "title": "Path Sum",
+  "method": "hasPathSum",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    },
+    {
+      "name": "targetSum",
+      "type": "int"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        0,
+        5000
+      ],
+      [
+        -1000,
+        1000
+      ]
+    ],
+    "targetSum": [
+      [
+        -1000,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    1200,
+    2500,
+    5000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Subtract going down",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(h) call stack",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Save every path",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * h)",
+      "space": "O(n * h)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n*log2(n)"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Subtract values on the way down.",
+    "slow": "Save every root-to-leaf path, then sum them."
+  }
+}

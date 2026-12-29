@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "n-queens-ii",
+  "number": 52,
+  "title": "N-Queens II",
+  "method": "totalNQueens",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "queens",
+  "limits": {
+    "n": [
+      [
+        1,
+        9
+      ]
+    ]
+  },
+  "sizes": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Bitmasks",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n!), pruned",
+      "space": "O(n) call stack",
+      "cost": {
+        "time": "4**n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Check permutations",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n! * n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "factorial(n)*n",
+        "space": "1"
+      },
+      "maxSize": 8
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Backtrack with bitmasks for columns and diagonals.",
+    "slow": "Check every permutation of columns."
+  }
+}

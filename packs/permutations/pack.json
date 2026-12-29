@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "permutations",
+  "number": 46,
+  "title": "Permutations",
+  "method": "permute",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int[][]",
+  "result": "return",
+  "compare": "sorted_list",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        6
+      ],
+      [
+        -10,
+        10
+      ]
+    ]
+  },
+  "sizes": [
+    4,
+    5,
+    6
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Swap in place",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n * n!)",
+      "space": "O(n * n!)",
+      "cost": {
+        "time": "factorial(n)",
+        "space": "factorial(n)*(56+8*n)"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every order",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^n * n)",
+      "space": "O(n * n!)",
+      "cost": {
+        "time": "n**n*(n+8)",
+        "space": "factorial(n)*(56+8*n)"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Backtrack by swapping in place.",
+    "slow": "Try every value at every place and keep the orders without repeats."
+  }
+}

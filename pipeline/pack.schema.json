@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema", "checked", "slug", "number", "title", "method", "kind", "params", "returns", "result", "compare", "unit", "limits", "sizes", "solutions", "baseline", "why"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": 1},
+    "checked": {"type": "boolean"},
+    "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "number": {"type": "integer", "minimum": 1},
+    "title": {"type": "string"},
+    "method": {"type": "string"},
+    "kind": {"enum": ["function", "design", "iterator", "codec"]},
+    "params": {"type": "array", "items": {"type": "object", "required": ["name", "type"], "additionalProperties": false, "properties": {"name": {"type": "string"}, "type": {"$ref": "#/$defs/type"}}}},
+    "returns": {"$ref": "#/$defs/type"},
+    "result": {"type": "string", "pattern": "^(return|(arg|prefix):\\w+)$"},
+    "compare": {"type": "string", "pattern": "^(exact|sorted_list|sorted_nested|float|custom:\\w+)$"},
+    "unit": {"type": "string"},
+    "limits": {"type": "object"},
+    "sizes": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 1}},
+    "noGrowth": {"type": "string"},
+    "baseline": {"type": "string"},
+    "why": {"type": "object", "additionalProperties": {"type": "string"}},
+    "solutions": {"type": "array", "minItems": 2, "items": {
+      "type": "object",
+      "required": ["id", "label", "files", "time", "space", "cost"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "label": {"type": "string", "maxLength": 32},
+        "files": {"type": "object", "required": ["python"]},
+        "time": {"type": "string"},
+        "space": {"type": "string"},
+        "cost": {"type": "object", "required": ["time", "space"]},
+        "maxSize": {"type": "integer"}
+      }
+    }}
+  },
+  "$defs": {"type": {"enum": ["int", "float", "bool", "string", "void", "bool[]", "int[]", "float[]", "string[]", "int[][]", "string[][]", "ListNode", "ListNode[]", "CyclicListNode", "RandomListNode", "TreeNode", "TreeNodeRef", "NextTreeNode", "GraphNode", "QuadNode", "NaryNode", "MultiNode", "SharedLists", "ListNodeInside", "ListNodeRef", "TreeNode[]", "NestedInteger[]", "BadVersion", "GuessPick"]}}
+}

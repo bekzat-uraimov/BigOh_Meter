@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "lexicographical-numbers",
+  "number": 386,
+  "title": "Lexicographical Numbers",
+  "method": "lexicalOrder",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "int[]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "n",
+  "limits": {
+    "n": [
+      [
+        1,
+        50000
+      ]
+    ]
+  },
+  "sizes": [
+    500,
+    1000,
+    1500,
+    9000,
+    50000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Step to the next",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Insert each number",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 1500
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Step to the next number in dictionary order.",
+    "slow": "Insert every number by comparing texts one after another."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "partition-list",
+  "number": 86,
+  "title": "Partition List",
+  "method": "partition",
+  "kind": "function",
+  "params": [
+    {
+      "name": "head",
+      "type": "ListNode"
+    },
+    {
+      "name": "x",
+      "type": "int"
+    }
+  ],
+  "returns": "ListNode",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "head": [
+      [
+        0,
+        200
+      ],
+      [
+        -100,
+        100
+      ]
+    ],
+    "x": [
+      [
+        -200,
+        200
+      ]
+    ]
+  },
+  "sizes": [
+    50,
+    100,
+    200
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two lists",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Bubble values left",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Build two lists by relinking, then join them.",
+    "slow": "Bubble small values left past large neighbours."
+  }
+}

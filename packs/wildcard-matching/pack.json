@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "wildcard-matching",
+  "number": 44,
+  "title": "Wildcard Matching",
+  "method": "isMatch",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    },
+    {
+      "name": "p",
+      "type": "string"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        0,
+        2000
+      ]
+    ],
+    "p": [
+      [
+        0,
+        2000
+      ]
+    ]
+  },
+  "sizes": [
+    12,
+    14,
+    16,
+    250,
+    500,
+    1000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Return to the last star",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every length",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^stars)",
+      "space": "O(n) call stack",
+      "cost": {
+        "time": "comb(n+1,1)+comb(n+1,2)+comb(n+1,3)+comb(n+1,4)+comb(n+1,5)+comb(n+1,6)+comb(n+1,7)",
+        "space": "1"
+      },
+      "maxSize": 16
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Greedy: return to the last star after a mismatch.",
+    "slow": "Recursion that tries every length for each star."
+  }
+}

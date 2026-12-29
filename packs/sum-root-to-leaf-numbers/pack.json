@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "sum-root-to-leaf-numbers",
+  "number": 129,
+  "title": "Sum Root to Leaf Numbers",
+  "method": "sumNumbers",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        1,
+        1000
+      ],
+      [
+        0,
+        9
+      ]
+    ]
+  },
+  "sizes": [
+    250,
+    500,
+    1000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Carry the number",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(h) call stack",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Save path strings",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * h)",
+      "space": "O(n * h)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Carry the number built so far.",
+    "slow": "Save every path as a string and convert at the end."
+  }
+}

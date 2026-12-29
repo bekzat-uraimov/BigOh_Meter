@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "delete-operation-for-two-strings",
+  "number": 583,
+  "title": "Delete Operation for Two Strings",
+  "method": "minDistance",
+  "kind": "function",
+  "params": [
+    {
+      "name": "word1",
+      "type": "string"
+    },
+    {
+      "name": "word2",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "word1": [
+      [
+        1,
+        500
+      ]
+    ],
+    "word2": [
+      [
+        1,
+        500
+      ]
+    ]
+  },
+  "sizes": [
+    7,
+    8,
+    9,
+    125,
+    250,
+    500
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "One DP row",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Delete from either word",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(2^(m + n))",
+      "space": "O(n) call stack",
+      "cost": {
+        "time": "comb(2*n,n)",
+        "space": "1"
+      },
+      "maxSize": 9
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Longest common subsequence with one row.",
+    "slow": "Recursion that deletes from either word."
+  }
+}

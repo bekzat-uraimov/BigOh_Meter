@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "duplicate-zeros",
+  "number": 1089,
+  "title": "Duplicate Zeros",
+  "method": "duplicateZeros",
+  "kind": "function",
+  "params": [
+    {
+      "name": "arr",
+      "type": "int[]"
+    }
+  ],
+  "returns": "void",
+  "result": "arg:arr",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "arr": [
+      [
+        1,
+        10000
+      ],
+      [
+        0,
+        9
+      ]
+    ]
+  },
+  "sizes": [
+    370,
+    750,
+    1500,
+    3800,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Write from the back",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Shift for every zero",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 1500
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Count the zeros that fit, then write from the back.",
+    "slow": "Shift the rest of the list for every zero."
+  }
+}

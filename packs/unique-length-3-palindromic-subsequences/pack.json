@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "unique-length-3-palindromic-subsequences",
+  "number": 1930,
+  "title": "Unique Length-3 Palindromic Subsequences",
+  "method": "countPalindromicSubsequence",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        3,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    300,
+    600,
+    1000,
+    10000,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "First and last places",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(26 * n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Match around each middle",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2 * 26)",
+      "space": "O(output)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 1000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "For each outer letter, count distinct letters between its first and last place.",
+    "slow": "For each middle letter, match both sides and collect results in a set."
+  }
+}

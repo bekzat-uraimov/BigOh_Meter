@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "implement-stack-using-queues",
+  "number": 225,
+  "title": "Implement Stack using Queues",
+  "method": "MyStack",
+  "kind": "design",
+  "params": [],
+  "returns": "void",
+  "result": "return",
+  "compare": "exact",
+  "unit": "calls",
+  "limits": {
+    "calls": [
+      [
+        1,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    99
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "One rotated queue",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Two queues",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "One queue, rotated after every push.",
+    "slow": "Two queues, moving everything to read the last item."
+  },
+  "noGrowth": "There are at most 100 calls."
+}

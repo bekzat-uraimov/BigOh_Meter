@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "design-parking-system",
+  "number": 1603,
+  "title": "Design Parking System",
+  "method": "ParkingSystem",
+  "kind": "design",
+  "params": [
+    {
+      "name": "big",
+      "type": "int"
+    },
+    {
+      "name": "medium",
+      "type": "int"
+    },
+    {
+      "name": "small",
+      "type": "int"
+    }
+  ],
+  "returns": "void",
+  "result": "return",
+  "compare": "exact",
+  "unit": "calls",
+  "limits": {
+    "calls": [
+      [
+        1,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    250,
+    500,
+    1000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Three counters",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(1) per call",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "List of parked cars",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n) per call",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Three counters.",
+    "slow": "Keep a list of all parked cars and count it each time."
+  }
+}

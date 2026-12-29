@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "isomorphic-strings",
+  "number": 205,
+  "title": "Isomorphic Strings",
+  "method": "isIsomorphic",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    },
+    {
+      "name": "t",
+      "type": "string"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        1,
+        50000
+      ]
+    ],
+    "t": [
+      [
+        1,
+        50000
+      ]
+    ]
+  },
+  "sizes": [
+    200,
+    400,
+    810,
+    6300,
+    50000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two maps",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(alphabet)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Check every pair",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 810
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Two maps, one per direction.",
+    "slow": "Check that every pair of positions agrees."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "perfect-squares",
+  "number": 279,
+  "title": "Perfect Squares",
+  "method": "numSquares",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "n",
+  "limits": {
+    "n": [
+      [
+        1,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    1200,
+    2500,
+    5000,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Number theory",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(sqrt(n))",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**.5",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "DP over all numbers",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * sqrt(n))",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**1.5",
+        "space": "n"
+      },
+      "maxSize": 5000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Lagrange and Legendre: the answer is 1 to 4.",
+    "slow": "DP over all smaller numbers."
+  }
+}

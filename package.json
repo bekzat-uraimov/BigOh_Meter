@@ -1,0 +1,14 @@
+{
+  "name": "bigoh-meter-repo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "npm ci --prefix extension && uv sync && npm exec --prefix extension -- playwright install chromium",
+    "build": "node extension/build.mjs",
+    "check": "node scripts/check.mjs",
+    "e2e": "node extension/build.mjs && npm run e2e --prefix extension",
+    "gate": "node scripts/gate.mjs",
+    "screenshots": "node extension/build.mjs && node extension/art/icons.ts && node extension/tests/shots.ts",
+    "package": "node scripts/package.mjs"
+  }
+}

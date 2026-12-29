@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "nim-game",
+  "number": 292,
+  "title": "Nim Game",
+  "method": "canWinNim",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "stones",
+  "limits": {
+    "n": [
+      [
+        1,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    50000,
+    100000,
+    200000,
+    10000000,
+    2147483647
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Multiple of 4",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(1)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "DP over every heap",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      },
+      "maxSize": 200000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "You lose only when n is a multiple of 4.",
+    "slow": "DP over every heap size."
+  }
+}

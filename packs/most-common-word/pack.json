@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "most-common-word",
+  "number": 819,
+  "title": "Most Common Word",
+  "method": "mostCommonWord",
+  "kind": "function",
+  "params": [
+    {
+      "name": "paragraph",
+      "type": "string"
+    },
+    {
+      "name": "banned",
+      "type": "string[]"
+    }
+  ],
+  "returns": "string",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "paragraph": [
+      [
+        1,
+        1000
+      ]
+    ],
+    "banned": [
+      [
+        0,
+        100
+      ],
+      [
+        1,
+        10
+      ]
+    ]
+  },
+  "sizes": [
+    400,
+    700,
+    1000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Split and count",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Count with full scans",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Split into words and count the allowed ones.",
+    "slow": "Count each word with a full scan."
+  }
+}

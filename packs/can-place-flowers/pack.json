@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "can-place-flowers",
+  "number": 605,
+  "title": "Can Place Flowers",
+  "method": "canPlaceFlowers",
+  "kind": "function",
+  "params": [
+    {
+      "name": "flowerbed",
+      "type": "int[]"
+    },
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "places",
+  "limits": {
+    "flowerbed": [
+      [
+        1,
+        20000
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "n": [
+      [
+        0,
+        20000
+      ]
+    ]
+  },
+  "sizes": [
+    200,
+    400,
+    800,
+    4000,
+    20000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Greedy from the left",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Rescan for each flower",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 800
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Plant greedily from the left.",
+    "slow": "Rescan from the start after every flower."
+  }
+}

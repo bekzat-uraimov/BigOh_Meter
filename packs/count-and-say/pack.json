@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "count-and-say",
+  "number": 38,
+  "title": "Count and Say",
+  "method": "countAndSay",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "string",
+  "result": "return",
+  "compare": "exact",
+  "unit": "steps",
+  "limits": {
+    "n": [
+      [
+        1,
+        30
+      ]
+    ]
+  },
+  "sizes": [
+    30
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Group equal digits",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(answer)",
+      "space": "O(answer)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Cut digits off the front",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(answer^2)",
+      "space": "O(answer)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Group equal digits in one pass per step.",
+    "slow": "Cut the counted digits off the front of the string each time."
+  },
+  "noGrowth": "n is at most 30."
+}

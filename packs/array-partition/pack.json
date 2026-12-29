@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "array-partition",
+  "number": 561,
+  "title": "Array Partition",
+  "method": "arrayPairSum",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        2,
+        20000
+      ],
+      [
+        -10000,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    450,
+    900,
+    1800,
+    6000,
+    20000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Counting sort",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n + range)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n+10000",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Remove the two smallest",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 1800
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Counting sort, add every second value.",
+    "slow": "Remove the two smallest values again and again."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "my-calendar-i",
+  "number": 729,
+  "title": "My Calendar I",
+  "method": "MyCalendar",
+  "kind": "design",
+  "params": [],
+  "returns": "void",
+  "result": "return",
+  "compare": "exact",
+  "unit": "calls",
+  "limits": {
+    "calls": [
+      [
+        1,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    250,
+    500,
+    1000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Binary search",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(log n) per call",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Check every booking",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n) per call",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Sorted starts with binary search.",
+    "slow": "Check every earlier booking."
+  }
+}

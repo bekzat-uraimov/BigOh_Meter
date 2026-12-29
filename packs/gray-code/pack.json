@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "gray-code",
+  "number": 89,
+  "title": "Gray Code",
+  "method": "grayCode",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "int[]",
+  "result": "return",
+  "compare": "custom:gray_code",
+  "unit": "bits",
+  "limits": {
+    "n": [
+      [
+        1,
+        16
+      ]
+    ]
+  },
+  "sizes": [
+    8,
+    9,
+    10,
+    13,
+    16
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "XOR formula",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(2^n)",
+      "space": "O(2^n)",
+      "cost": {
+        "time": "2**n",
+        "space": "2**n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Search a path",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(4^n)",
+      "space": "O(2^n)",
+      "cost": {
+        "time": "4**n",
+        "space": "2**n"
+      },
+      "maxSize": 10
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Code i is i XOR (i / 2).",
+    "slow": "Extend a path of codes, searching the list for used ones."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "increasing-triplet-subsequence",
+  "number": 334,
+  "title": "Increasing Triplet Subsequence",
+  "method": "increasingTriplet",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        500000
+      ],
+      [
+        -2147483648,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    240,
+    480,
+    970,
+    22000,
+    500000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two smallest values",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Look left and right",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 970
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Track the smallest value and the smallest second value.",
+    "slow": "For each middle value look left and right."
+  }
+}

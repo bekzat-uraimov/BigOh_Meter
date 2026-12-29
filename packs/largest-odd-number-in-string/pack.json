@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "largest-odd-number-in-string",
+  "number": 1903,
+  "title": "Largest Odd Number in String",
+  "method": "largestOddNumber",
+  "kind": "function",
+  "params": [
+    {
+      "name": "num",
+      "type": "string"
+    }
+  ],
+  "returns": "string",
+  "result": "return",
+  "compare": "exact",
+  "unit": "digits",
+  "limits": {
+    "num": [
+      [
+        1,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    25000,
+    50000,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Find the last odd digit",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(output)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Cut digits off the end",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Find the last odd digit.",
+    "slow": "Cut one digit at a time from the end."
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "surrounded-regions",
+  "number": 130,
+  "title": "Surrounded Regions",
+  "method": "solve",
+  "kind": "function",
+  "params": [
+    {
+      "name": "board",
+      "type": "string[][]"
+    }
+  ],
+  "returns": "void",
+  "result": "arg:board",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "board": [
+      [
+        1,
+        200
+      ],
+      [
+        1,
+        200
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "sizes": [
+    50,
+    100,
+    200,
+    2800,
+    40000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Start at the border",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Search from every O",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O((m * n)^2)",
+      "space": "O(m * n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 200
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Mark regions that touch the border, flip the rest.",
+    "slow": "Run a new search from every O to look for the border."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "count-negative-numbers-in-a-sorted-matrix",
+  "number": 1351,
+  "title": "Count Negative Numbers in a Sorted Matrix",
+  "method": "countNegatives",
+  "kind": "function",
+  "params": [
+    {
+      "name": "grid",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "grid": [
+      [
+        1,
+        100
+      ],
+      [
+        1,
+        100
+      ],
+      [
+        -100,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    2500,
+    5000,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Staircase walk",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m + n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**.5",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Check every cell",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Staircase walk from the bottom left.",
+    "slow": "Check every cell."
+  }
+}

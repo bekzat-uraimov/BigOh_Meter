@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "subsets",
+  "number": 78,
+  "title": "Subsets",
+  "method": "subsets",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int[][]",
+  "result": "return",
+  "compare": "sorted_nested",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        10
+      ],
+      [
+        -10,
+        10
+      ]
+    ]
+  },
+  "sizes": [
+    10
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Backtrack",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n * 2^n)",
+      "space": "O(n * 2^n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Grow and remove repeats",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2 * 2^n)",
+      "space": "O(n * 2^n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Backtrack: take or skip each value.",
+    "slow": "Grow subsets in every order and remove duplicates."
+  },
+  "noGrowth": "The input is at most 10 numbers."
+}

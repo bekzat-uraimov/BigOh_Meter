@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "diameter-of-binary-tree",
+  "number": 543,
+  "title": "Diameter of Binary Tree",
+  "method": "diameterOfBinaryTree",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        1,
+        10000
+      ],
+      [
+        -100,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    1200,
+    2500,
+    5000,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Return depth, keep best",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(h)",
+      "cost": {
+        "time": "n",
+        "space": "log2(n)"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Measure depth every time",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * h)",
+      "space": "O(h)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "log2(n)"
+      },
+      "maxSize": 5000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Return depth, update the best left + right on the way.",
+    "slow": "Measure both depths again at every node."
+  }
+}

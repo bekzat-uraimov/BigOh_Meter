@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "binary-tree-zigzag-level-order-traversal",
+  "number": 103,
+  "title": "Binary Tree Zigzag Level Order Traversal",
+  "method": "zigzagLevelOrder",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "int[][]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        0,
+        2000
+      ],
+      [
+        -100,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    500,
+    1000,
+    2000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Breadth-first",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Collect each depth",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * h)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Level order, reversing every second level.",
+    "slow": "Collect each depth again from the root in the needed direction."
+  }
+}

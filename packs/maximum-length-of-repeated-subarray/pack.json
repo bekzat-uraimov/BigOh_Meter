@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "maximum-length-of-repeated-subarray",
+  "number": 718,
+  "title": "Maximum Length of Repeated Subarray",
+  "method": "findLength",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums1",
+      "type": "int[]"
+    },
+    {
+      "name": "nums2",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums1": [
+      [
+        1,
+        1000
+      ],
+      [
+        0,
+        100
+      ]
+    ],
+    "nums2": [
+      [
+        1,
+        1000
+      ],
+      [
+        0,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    30,
+    60,
+    120,
+    300,
+    500,
+    800
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "One DP row",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Extend every pair",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(m * n * min(m, n))",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**3",
+        "space": "1"
+      },
+      "maxSize": 120
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "One DP row for the common run ending here.",
+    "slow": "Extend a match from every pair of starts."
+  }
+}

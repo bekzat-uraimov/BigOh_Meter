@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "longest-substring-without-repeating-characters",
+  "number": 3,
+  "title": "Longest Substring Without Repeating Characters",
+  "method": "lengthOfLongestSubstring",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        0,
+        50000
+      ]
+    ]
+  },
+  "sizes": [
+    820,
+    1600,
+    3300,
+    12000,
+    50000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Last index map",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(alphabet)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Extend every start",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * alphabet^2)",
+      "space": "O(alphabet)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      },
+      "maxSize": 3300
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Remember the last index of each character.",
+    "slow": "Extend from every start and search the slice for repeats."
+  }
+}

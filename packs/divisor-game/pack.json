@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "divisor-game",
+  "number": 1025,
+  "title": "Divisor Game",
+  "method": "divisorGame",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "n",
+  "limits": {
+    "n": [
+      [
+        1,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    250,
+    500,
+    1000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Even or odd",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(1)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "DP over all numbers",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Alice wins exactly when n is even.",
+    "slow": "DP over all numbers and their divisors."
+  }
+}

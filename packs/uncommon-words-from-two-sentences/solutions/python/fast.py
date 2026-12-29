@@ -1,0 +1,3 @@
+class Solution:
+    def uncommonFromSentences(self, s1, s2):
+        return [w for w, c in Counter((s1 + ' ' + s2).split()).items() if c == 1]

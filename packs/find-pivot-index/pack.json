@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "find-pivot-index",
+  "number": 724,
+  "title": "Find Pivot Index",
+  "method": "pivotIndex",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        10000
+      ],
+      [
+        -1000,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    420,
+    850,
+    1700,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Running left sum",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Sum both sides",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 1700
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Compare the left sum with total - left - x.",
+    "slow": "Sum both sides for every index."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "regular-expression-matching",
+  "number": 10,
+  "title": "Regular Expression Matching",
+  "method": "isMatch",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    },
+    {
+      "name": "p",
+      "type": "string"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        1,
+        20
+      ]
+    ],
+    "p": [
+      [
+        1,
+        20
+      ]
+    ]
+  },
+  "sizes": [
+    8,
+    10,
+    12,
+    16,
+    20
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "One DP row",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every use of a star",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^stars)",
+      "space": "O(n) call stack",
+      "cost": {
+        "time": "comb(n+8,8)",
+        "space": "1"
+      },
+      "maxSize": 12
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "DP over prefixes with one row.",
+    "slow": "Recursion that tries every use of a star."
+  }
+}

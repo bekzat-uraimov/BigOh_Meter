@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "house-robber-ii",
+  "number": 213,
+  "title": "House Robber II",
+  "method": "rob",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "houses",
+  "limits": {
+    "nums": [
+      [
+        1,
+        100
+      ],
+      [
+        0,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    14,
+    17,
+    20,
+    50,
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two passes",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Plain recursion",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(1.62^n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "1.618**n",
+        "space": "n"
+      },
+      "maxSize": 20
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Solve twice: without the first house, without the last.",
+    "slow": "Plain recursion on both lines."
+  }
+}

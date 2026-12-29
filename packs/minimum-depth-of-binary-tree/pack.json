@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "minimum-depth-of-binary-tree",
+  "number": 111,
+  "title": "Minimum Depth of Binary Tree",
+  "method": "minDepth",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        0,
+        100000
+      ],
+      [
+        -1000,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    2500,
+    5000,
+    10000,
+    31000,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Breadth first",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(width)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Save every path",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * h)",
+      "space": "O(n * h)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n*log2(n)"
+      },
+      "maxSize": 10000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Breadth-first search.",
+    "slow": "Save every root-to-leaf path and take the shortest."
+  }
+}

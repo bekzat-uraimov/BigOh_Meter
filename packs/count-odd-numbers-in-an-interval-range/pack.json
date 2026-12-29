@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "count-odd-numbers-in-an-interval-range",
+  "number": 1523,
+  "title": "Count Odd Numbers in an Interval Range",
+  "method": "countOdds",
+  "kind": "function",
+  "params": [
+    {
+      "name": "low",
+      "type": "int"
+    },
+    {
+      "name": "high",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers in the range",
+  "limits": {
+    "low": [
+      [
+        0,
+        1000000000.0
+      ]
+    ],
+    "high": [
+      [
+        0,
+        1000000000.0
+      ]
+    ]
+  },
+  "sizes": [
+    25000,
+    50000,
+    100000,
+    10000000,
+    1000000000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Formula",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(1)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Test every number",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(high - low)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      },
+      "maxSize": 100000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Odd numbers up to high, minus those below low.",
+    "slow": "Test every number."
+  }
+}

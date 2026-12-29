@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "maximal-square",
+  "number": 221,
+  "title": "Maximal Square",
+  "method": "maximalSquare",
+  "kind": "function",
+  "params": [
+    {
+      "name": "matrix",
+      "type": "string[][]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "matrix": [
+      [
+        1,
+        300
+      ],
+      [
+        1,
+        300
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "sizes": [
+    100,
+    200,
+    400,
+    6000,
+    90000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "DP on corners",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(n) per row",
+      "cost": {
+        "time": "n",
+        "space": "n**0.5"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Grow each square",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O((m * n)^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 400
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "DP: largest square that ends at each cell.",
+    "slow": "From every cell, grow a square and recheck all of it."
+  }
+}

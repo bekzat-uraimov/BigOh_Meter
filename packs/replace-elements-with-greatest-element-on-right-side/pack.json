@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "replace-elements-with-greatest-element-on-right-side",
+  "number": 1299,
+  "title": "Replace Elements with Greatest Element on Right Side",
+  "method": "replaceElements",
+  "kind": "function",
+  "params": [
+    {
+      "name": "arr",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int[]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "arr": [
+      [
+        1,
+        10000
+      ],
+      [
+        1,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    470,
+    950,
+    1900,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Scan from the right",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Maximum of every rest",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 1900
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Scan from the right with a running maximum.",
+    "slow": "Take the maximum of the rest for every index."
+  }
+}

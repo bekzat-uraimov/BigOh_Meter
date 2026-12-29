@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "permutations-ii",
+  "number": 47,
+  "title": "Permutations II",
+  "method": "permuteUnique",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int[][]",
+  "result": "return",
+  "compare": "sorted_list",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        8
+      ],
+      [
+        -10,
+        10
+      ]
+    ]
+  },
+  "sizes": [
+    7
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Backtrack over counts",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n * n!)",
+      "space": "O(n * n!)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "All orders in a set",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * n!)",
+      "space": "O(n * n!)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Backtrack over value counts, so no repeats appear.",
+    "slow": "Make all permutations and remove duplicates with a set."
+  },
+  "noGrowth": "The input is at most 8 numbers."
+}

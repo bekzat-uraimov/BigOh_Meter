@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "integer-break",
+  "number": 343,
+  "title": "Integer Break",
+  "method": "integerBreak",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "n",
+  "limits": {
+    "n": [
+      [
+        2,
+        58
+      ]
+    ]
+  },
+  "sizes": [
+    12,
+    14,
+    16,
+    36,
+    58
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Use threes",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(log n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "log2(n)",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every first part",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(2^n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "2**n",
+        "space": "n"
+      },
+      "maxSize": 16
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Use as many threes as possible.",
+    "slow": "Recursion over every first part."
+  }
+}

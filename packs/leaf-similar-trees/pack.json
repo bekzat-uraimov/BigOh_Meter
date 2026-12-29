@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "leaf-similar-trees",
+  "number": 872,
+  "title": "Leaf-Similar Trees",
+  "method": "leafSimilar",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root1",
+      "type": "TreeNode"
+    },
+    {
+      "name": "root2",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "root1": [
+      [
+        1,
+        200
+      ],
+      [
+        0,
+        200
+      ]
+    ],
+    "root2": [
+      [
+        1,
+        200
+      ],
+      [
+        0,
+        200
+      ]
+    ]
+  },
+  "sizes": [
+    50,
+    100,
+    200
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two leaf generators",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m + n)",
+      "space": "O(h)",
+      "cost": {
+        "time": "n",
+        "space": "log2(n)"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Join leaf lists",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * h)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Compare two leaf generators.",
+    "slow": "Join leaf lists at every node, then compare."
+  }
+}

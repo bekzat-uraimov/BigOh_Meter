@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "coin-change",
+  "number": 322,
+  "title": "Coin Change",
+  "method": "coinChange",
+  "kind": "function",
+  "params": [
+    {
+      "name": "coins",
+      "type": "int[]"
+    },
+    {
+      "name": "amount",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "amount",
+  "limits": {
+    "coins": [
+      [
+        1,
+        12
+      ],
+      [
+        1,
+        2147483647
+      ]
+    ],
+    "amount": [
+      [
+        0,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    12,
+    15,
+    18,
+    1000,
+    3000,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Bottom-up DP",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(amount * coins)",
+      "space": "O(amount)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Plain recursion",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(coins^amount)",
+      "space": "O(amount) call stack",
+      "cost": {
+        "time": "1.7049**n",
+        "space": "1"
+      },
+      "maxSize": 18
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Bottom-up DP.",
+    "slow": "Recursion that tries every coin at every step."
+  }
+}

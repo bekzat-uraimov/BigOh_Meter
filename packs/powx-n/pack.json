@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "powx-n",
+  "number": 50,
+  "title": "Pow(x, n)",
+  "method": "myPow",
+  "kind": "function",
+  "params": [
+    {
+      "name": "x",
+      "type": "float"
+    },
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "float",
+  "result": "return",
+  "compare": "float",
+  "unit": "exponent",
+  "limits": {
+    "x": [
+      [
+        -100,
+        100
+      ]
+    ],
+    "n": [
+      [
+        -2147483648,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    2000,
+    20000,
+    200000,
+    2147483647
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Repeated squaring",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(log n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "log2(n)",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Multiply n times",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      },
+      "maxSize": 200000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Square the base, halve the exponent.",
+    "slow": "Multiply n times."
+  }
+}

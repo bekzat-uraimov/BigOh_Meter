@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "sum-of-square-numbers",
+  "number": 633,
+  "title": "Sum of Square Numbers",
+  "method": "judgeSquareSum",
+  "kind": "function",
+  "params": [
+    {
+      "name": "c",
+      "type": "int"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "c",
+  "limits": {
+    "c": [
+      [
+        0,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    250000,
+    500000,
+    1000000,
+    50000000,
+    2147483644
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two pointers",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(sqrt(c))",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**.5",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every pair",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(c)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      },
+      "maxSize": 1000000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Two pointers from 0 and the square root.",
+    "slow": "Try every pair of numbers up to the square root."
+  }
+}

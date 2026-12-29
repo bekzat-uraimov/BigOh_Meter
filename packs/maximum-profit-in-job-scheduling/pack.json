@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "maximum-profit-in-job-scheduling",
+  "number": 1235,
+  "title": "Maximum Profit in Job Scheduling",
+  "method": "jobScheduling",
+  "kind": "function",
+  "params": [
+    {
+      "name": "startTime",
+      "type": "int[]"
+    },
+    {
+      "name": "endTime",
+      "type": "int[]"
+    },
+    {
+      "name": "profit",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "jobs",
+  "limits": {
+    "startTime": [
+      [
+        1,
+        50000
+      ],
+      [
+        1,
+        1000000000.0
+      ]
+    ],
+    "endTime": [
+      [
+        1,
+        50000
+      ],
+      [
+        1,
+        1000000000.0
+      ]
+    ],
+    "profit": [
+      [
+        1,
+        50000
+      ],
+      [
+        1,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    160,
+    320,
+    640,
+    5300,
+    45000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Sort, binary search",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Scan earlier jobs",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 640
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Sort by end; DP with binary search.",
+    "slow": "DP that scans all earlier jobs."
+  }
+}

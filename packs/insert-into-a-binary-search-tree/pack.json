@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "insert-into-a-binary-search-tree",
+  "number": 701,
+  "title": "Insert into a Binary Search Tree",
+  "method": "insertIntoBST",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    },
+    {
+      "name": "val",
+      "type": "int"
+    }
+  ],
+  "returns": "TreeNode",
+  "result": "return",
+  "compare": "custom:bst_with",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        0,
+        10000
+      ],
+      [
+        -100000000,
+        100000000
+      ]
+    ],
+    "val": [
+      [
+        -100000000,
+        100000000
+      ]
+    ]
+  },
+  "sizes": [
+    100,
+    1000,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Walk to the empty place",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(h)",
+      "space": "O(1)",
+      "cost": {
+        "time": "log2(n)",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Rebuild the tree",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Walk to the empty place and attach the node.",
+    "slow": "Read all values, add the new one and rebuild a balanced tree."
+  }
+}

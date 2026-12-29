@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "number-of-substrings-containing-all-three-characters",
+  "number": 1358,
+  "title": "Number of Substrings Containing All Three Characters",
+  "method": "numberOfSubstrings",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        3,
+        50000
+      ]
+    ]
+  },
+  "sizes": [
+    220,
+    440,
+    890,
+    6600,
+    50000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Last place of each letter",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Extend every start",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 890
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "For each end, the oldest of the three last places decides.",
+    "slow": "Extend from every start until all three letters appear."
+  }
+}

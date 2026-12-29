@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "arranging-coins",
+  "number": 441,
+  "title": "Arranging Coins",
+  "method": "arrangeCoins",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "coins",
+  "limits": {
+    "n": [
+      [
+        1,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    100000,
+    10000000,
+    2147483647
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Square root formula",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(1)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Build row by row",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(sqrt(n))",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**.5",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Solve k(k + 1) / 2 <= n with an integer square root.",
+    "slow": "Build row after row."
+  }
+}

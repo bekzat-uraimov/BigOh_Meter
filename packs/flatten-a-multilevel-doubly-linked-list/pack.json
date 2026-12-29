@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "flatten-a-multilevel-doubly-linked-list",
+  "number": 430,
+  "title": "Flatten a Multilevel Doubly Linked List",
+  "method": "flatten",
+  "kind": "function",
+  "params": [
+    {
+      "name": "head",
+      "type": "MultiNode"
+    }
+  ],
+  "returns": "MultiNode",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "head": [
+      [
+        0,
+        2000
+      ],
+      [
+        1,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    250,
+    500,
+    1000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Splice child lists",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Join lists of nodes",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Splice each child list in, then keep walking.",
+    "slow": "Join lists of nodes at every node, then relink everything."
+  }
+}

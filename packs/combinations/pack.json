@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "combinations",
+  "number": 77,
+  "title": "Combinations",
+  "method": "combine",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "int[][]",
+  "result": "return",
+  "compare": "sorted_nested",
+  "unit": "numbers",
+  "limits": {
+    "n": [
+      [
+        1,
+        20
+      ]
+    ],
+    "k": [
+      [
+        1,
+        20
+      ]
+    ]
+  },
+  "sizes": [
+    10,
+    13,
+    16,
+    20
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Backtrack early",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(k * C(n, k))",
+      "space": "O(k * C(n, k))",
+      "cost": {
+        "time": "comb(n+1,4)",
+        "space": "comb(n,4)"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Build all subsets",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(2^n * n)",
+      "space": "O(k * C(n, k))",
+      "cost": {
+        "time": "2**n*n",
+        "space": "comb(n,4)"
+      },
+      "maxSize": 16
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Backtrack and stop when too few numbers are left.",
+    "slow": "Build all subsets and keep those of size k."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "next-greater-element-ii",
+  "number": 503,
+  "title": "Next Greater Element II",
+  "method": "nextGreaterElements",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int[]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        10000
+      ],
+      [
+        -1000000000.0,
+        1000000000.0
+      ]
+    ]
+  },
+  "sizes": [
+    210,
+    420,
+    850,
+    2900,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Stack, read twice",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Look around the circle",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 850
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Stack over the list read twice.",
+    "slow": "Look around the circle from every index."
+  }
+}

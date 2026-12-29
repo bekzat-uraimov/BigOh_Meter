@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "two-sum-ii-input-array-is-sorted",
+  "number": 167,
+  "title": "Two Sum II - Input Array Is Sorted",
+  "method": "twoSum",
+  "kind": "function",
+  "params": [
+    {
+      "name": "numbers",
+      "type": "int[]"
+    },
+    {
+      "name": "target",
+      "type": "int"
+    }
+  ],
+  "returns": "int[]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "numbers": [
+      [
+        2,
+        30000
+      ],
+      [
+        -1000,
+        1000
+      ]
+    ],
+    "target": [
+      [
+        -1000,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    240,
+    490,
+    990,
+    5400,
+    29999
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two pointers",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every pair",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 990
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Pointers from both ends.",
+    "slow": "Try every pair."
+  }
+}

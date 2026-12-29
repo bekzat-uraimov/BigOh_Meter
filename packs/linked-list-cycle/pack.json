@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "linked-list-cycle",
+  "number": 141,
+  "title": "Linked List Cycle",
+  "method": "hasCycle",
+  "kind": "function",
+  "params": [
+    {
+      "name": "head",
+      "type": "CyclicListNode"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "head": [
+      [
+        0,
+        10000
+      ],
+      [
+        -100000,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    370,
+    750,
+    1500,
+    3800,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Slow and fast",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Search visited list",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 1500
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Slow and fast pointers.",
+    "slow": "Keep visited nodes in a list and search it each time."
+  }
+}

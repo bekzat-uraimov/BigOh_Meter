@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "find-the-highest-altitude",
+  "number": 1732,
+  "title": "Find the Highest Altitude",
+  "method": "largestAltitude",
+  "kind": "function",
+  "params": [
+    {
+      "name": "gain",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "points",
+  "limits": {
+    "gain": [
+      [
+        1,
+        100
+      ],
+      [
+        -100,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Running height",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Sum every prefix",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Running height and its maximum.",
+    "slow": "Sum a prefix for every point."
+  },
+  "noGrowth": "The input is at most 100 numbers."
+}

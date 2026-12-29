@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "unique-email-addresses",
+  "number": 929,
+  "title": "Unique Email Addresses",
+  "method": "numUniqueEmails",
+  "kind": "function",
+  "params": [
+    {
+      "name": "emails",
+      "type": "string[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "emails",
+  "limits": {
+    "emails": [
+      [
+        1,
+        100
+      ],
+      [
+        1,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Normalize into a set",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(total characters)",
+      "space": "O(total characters)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Search a list",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2 * L)",
+      "space": "O(total characters)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Normalize each address and count a set.",
+    "slow": "Normalize letter by letter and search a list."
+  },
+  "noGrowth": "The input is at most 100 addresses."
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+  "number": 309,
+  "title": "Best Time to Buy and Sell Stock with Cooldown",
+  "method": "maxProfit",
+  "kind": "function",
+  "params": [
+    {
+      "name": "prices",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "days",
+  "limits": {
+    "prices": [
+      [
+        1,
+        5000
+      ],
+      [
+        0,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    14,
+    17,
+    20,
+    1000,
+    5000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Three states",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try all choices",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(1.75^n)",
+      "space": "O(n) call stack",
+      "cost": {
+        "time": "1.7549**n",
+        "space": "1"
+      },
+      "maxSize": 20
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Three states: holding, just sold, resting.",
+    "slow": "Recursion over all choices."
+  }
+}

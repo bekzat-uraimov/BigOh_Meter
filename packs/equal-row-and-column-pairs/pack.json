@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "equal-row-and-column-pairs",
+  "number": 2352,
+  "title": "Equal Row and Column Pairs",
+  "method": "equalPairs",
+  "kind": "function",
+  "params": [
+    {
+      "name": "grid",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "grid": [
+      [
+        1,
+        200
+      ],
+      [
+        1,
+        200
+      ],
+      [
+        1,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    1300,
+    2700,
+    5400,
+    14000,
+    40000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Count rows as keys",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n^2)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Compare every pair",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^3)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**1.5",
+        "space": "1"
+      },
+      "maxSize": 5400
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Count rows as keys and look up columns.",
+    "slow": "Compare every row with every column."
+  }
+}

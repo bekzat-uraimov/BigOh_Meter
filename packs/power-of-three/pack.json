@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "power-of-three",
+  "number": 326,
+  "title": "Power of Three",
+  "method": "isPowerOfThree",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "value",
+  "limits": {
+    "n": [
+      [
+        -2147483648,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    1162261467
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Divide 3^19",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(1)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Multiply by three",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(log n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "3^19 is divisible only by powers of three.",
+    "slow": "Multiply by three until reaching n."
+  },
+  "noGrowth": "The input is a single number."
+}

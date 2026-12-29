@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "house-robber-iii",
+  "number": 337,
+  "title": "House Robber III",
+  "method": "rob",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        1,
+        10000
+      ],
+      [
+        0,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    127,
+    255,
+    511,
+    2047,
+    8191
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two values per node",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(h)",
+      "cost": {
+        "time": "n",
+        "space": "log2(n)"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Recursion without memory",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^1.7)",
+      "space": "O(h)",
+      "cost": {
+        "time": "n**1.694",
+        "space": "log2(n)"
+      },
+      "maxSize": 511
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Return two values per node: with and without robbing it.",
+    "slow": "Recursion without memory."
+  }
+}

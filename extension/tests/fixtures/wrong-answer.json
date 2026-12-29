@@ -1,0 +1,18 @@
+{
+  "source": "Written by hand from the accepted capture. UNCONFIRMED: not seen on the real site.",
+  "confirmed": false,
+  "submit": {
+    "method": "POST",
+    "url": "/problems/two-sum/submit/",
+    "body": {"lang": "python3", "question_id": "1", "typed_code": "class Solution:\n    def twoSum(self, nums, target):\n        return [0, 0]\n"},
+    "response": {"submission_id": 1000000002}
+  },
+  "check": {
+    "method": "GET",
+    "url": "/submissions/detail/1000000002/v2/check/",
+    "responses": [
+      {"state": "PENDING"},
+      {"status_code": 11, "lang": "python3", "run_success": true, "total_correct": 0, "total_testcases": 66, "submission_id": "1000000002", "status_msg": "Wrong Answer", "state": "SUCCESS"}
+    ]
+  }
+}

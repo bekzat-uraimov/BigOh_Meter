@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "merge-intervals",
+  "number": 56,
+  "title": "Merge Intervals",
+  "method": "merge",
+  "kind": "function",
+  "params": [
+    {
+      "name": "intervals",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int[][]",
+  "result": "return",
+  "compare": "sorted_list",
+  "unit": "intervals",
+  "limits": {
+    "intervals": [
+      [
+        1,
+        10000
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        0,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    170,
+    340,
+    680,
+    2600,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Sort, extend last",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Merge against all",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 680
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Sort by start and extend the last interval.",
+    "slow": "Merge each interval against the whole result list."
+  }
+}

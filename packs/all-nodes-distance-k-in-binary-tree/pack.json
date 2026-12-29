@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "all-nodes-distance-k-in-binary-tree",
+  "number": 863,
+  "title": "All Nodes Distance K in Binary Tree",
+  "method": "distanceK",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    },
+    {
+      "name": "target",
+      "type": "TreeNodeRef"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "int[]",
+  "result": "return",
+  "compare": "sorted_list",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        1,
+        500
+      ],
+      [
+        0,
+        500
+      ]
+    ],
+    "target": [
+      [
+        0,
+        500
+      ]
+    ],
+    "k": [
+      [
+        0,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    120,
+    250,
+    500
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Parent links and search",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Compare every path",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * h)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Add parent links, then search outward from the target.",
+    "slow": "Get the path to every node and compute each distance from the paths."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "find-numbers-with-even-number-of-digits",
+  "number": 1295,
+  "title": "Find Numbers with Even Number of Digits",
+  "method": "findNumbers",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        500
+      ],
+      [
+        1,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    25,
+    50,
+    100,
+    500
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Count digits by division",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n log(max))",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Count up to each number",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * max)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      },
+      "maxSize": 100
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Count digits by division.",
+    "slow": "Find each number's length by counting up through all smaller numbers."
+  }
+}

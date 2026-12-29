@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "path-with-minimum-effort",
+  "number": 1631,
+  "title": "Path With Minimum Effort",
+  "method": "minimumEffortPath",
+  "kind": "function",
+  "params": [
+    {
+      "name": "heights",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "heights": [
+      [
+        1,
+        100
+      ],
+      [
+        1,
+        100
+      ],
+      [
+        1,
+        1000000
+      ]
+    ]
+  },
+  "sizes": [
+    100,
+    210,
+    430,
+    2000,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Dijkstra",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m * n log(m * n))",
+      "space": "O(m * n)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Improve until stable",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(m * n * (m + n))",
+      "space": "O(m * n)",
+      "cost": {
+        "time": "n**1.5",
+        "space": "n"
+      },
+      "maxSize": 430
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Dijkstra on the largest step so far.",
+    "slow": "Improve all cells until nothing changes."
+  }
+}

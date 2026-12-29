@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "count-of-smaller-numbers-after-self",
+  "number": 315,
+  "title": "Count of Smaller Numbers After Self",
+  "method": "countSmaller",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int[]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        100000
+      ],
+      [
+        -10000,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    500,
+    1000,
+    2000,
+    14000,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Merge sort count",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Compare every pair",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 2000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Merge sort that counts how many smaller values jump over.",
+    "slow": "Compare each value with all the later ones."
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "reverse-prefix-of-word",
+  "number": 2000,
+  "title": "Reverse Prefix of Word",
+  "method": "reversePrefix",
+  "kind": "function",
+  "params": [
+    {
+      "name": "word",
+      "type": "string"
+    },
+    {
+      "name": "ch",
+      "type": "string"
+    }
+  ],
+  "returns": "string",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "word": [
+      [
+        1,
+        250
+      ]
+    ],
+    "ch": [
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "sizes": [
+    250
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Reverse a slice",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Add to the front",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Find the letter, reverse the slice.",
+    "slow": "Add letters to the front of a string until the letter is found."
+  },
+  "noGrowth": "The input is at most 250 characters."
+}

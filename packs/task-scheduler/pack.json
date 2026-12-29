@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "task-scheduler",
+  "number": 621,
+  "title": "Task Scheduler",
+  "method": "leastInterval",
+  "kind": "function",
+  "params": [
+    {
+      "name": "tasks",
+      "type": "string[]"
+    },
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "tasks",
+  "limits": {
+    "tasks": [
+      [
+        1,
+        10000
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "n": [
+      [
+        0,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    500,
+    1000,
+    2000,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Formula",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(26)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Simulate every interval",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(time * 26 log 26)",
+      "space": "O(26)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      },
+      "maxSize": 2000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Formula from the most common task.",
+    "slow": "Simulate every interval, sorting the tasks each time."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "unique-binary-search-trees",
+  "number": 96,
+  "title": "Unique Binary Search Trees",
+  "method": "numTrees",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "n",
+  "limits": {
+    "n": [
+      [
+        1,
+        19
+      ]
+    ]
+  },
+  "sizes": [
+    8,
+    9,
+    10,
+    15,
+    19
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Catalan formula",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every root",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(3^n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "3**n",
+        "space": "n"
+      },
+      "maxSize": 10
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Catalan number formula.",
+    "slow": "Recursion over every root."
+  }
+}

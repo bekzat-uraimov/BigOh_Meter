@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "number-complement",
+  "number": 476,
+  "title": "Number Complement",
+  "method": "findComplement",
+  "kind": "function",
+  "params": [
+    {
+      "name": "num",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "value",
+  "limits": {
+    "num": [
+      [
+        1,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    2147483646
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "XOR with a mask",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(1)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Flip the binary text",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(log n)",
+      "space": "O(log n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "XOR with a mask of ones.",
+    "slow": "Flip each character of the binary text."
+  },
+  "noGrowth": "The input is a single number."
+}

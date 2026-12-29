@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "implement-trie-prefix-tree",
+  "number": 208,
+  "title": "Implement Trie (Prefix Tree)",
+  "method": "Trie",
+  "kind": "design",
+  "params": [],
+  "returns": "void",
+  "result": "return",
+  "compare": "exact",
+  "unit": "calls",
+  "limits": {
+    "calls": [
+      [
+        1,
+        30000
+      ]
+    ]
+  },
+  "sizes": [
+    450,
+    900,
+    1800,
+    5300,
+    16000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Nested dictionaries",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(L) per call",
+      "space": "O(total characters)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Scan the word list",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(N * L) per call",
+      "space": "O(N)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 1800
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Nested dictionaries.",
+    "slow": "Plain list of words, scanned on every call."
+  }
+}

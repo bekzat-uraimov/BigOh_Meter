@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "find-minimum-in-rotated-sorted-array",
+  "number": 153,
+  "title": "Find Minimum in Rotated Sorted Array",
+  "method": "findMin",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        5000
+      ],
+      [
+        -5000,
+        5000
+      ]
+    ]
+  },
+  "sizes": [
+    1200,
+    2500,
+    5000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Binary search",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(log n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "log2(n)",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Scan the array",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Compare the middle with the right end.",
+    "slow": "Scan every value."
+  }
+}

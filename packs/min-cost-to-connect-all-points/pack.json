@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "min-cost-to-connect-all-points",
+  "number": 1584,
+  "title": "Min Cost to Connect All Points",
+  "method": "minCostConnectPoints",
+  "kind": "function",
+  "params": [
+    {
+      "name": "points",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "points",
+  "limits": {
+    "points": [
+      [
+        1,
+        1000
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        -1000000,
+        1000000
+      ]
+    ]
+  },
+  "sizes": [
+    20,
+    40,
+    80,
+    220,
+    630
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Prim with an array",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Scan every pair",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^3)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**3",
+        "space": "n"
+      },
+      "maxSize": 80
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Prim's algorithm with a distance array.",
+    "slow": "Scan every pair of inside and outside points for each new edge."
+  }
+}

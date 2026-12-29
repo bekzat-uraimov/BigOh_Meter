@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "min-stack",
+  "number": 155,
+  "title": "Min Stack",
+  "method": "MinStack",
+  "kind": "design",
+  "params": [],
+  "returns": "void",
+  "result": "return",
+  "compare": "exact",
+  "unit": "calls",
+  "limits": {
+    "calls": [
+      [
+        1,
+        30000
+      ]
+    ]
+  },
+  "sizes": [
+    1100,
+    2300,
+    4600,
+    11000,
+    30000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Minimum with each value",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(1) per call",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Scan for minimum",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n) per call",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 4600
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Store the current minimum with every value.",
+    "slow": "Scan the whole stack for the minimum."
+  }
+}

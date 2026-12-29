@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "lemonade-change",
+  "number": 860,
+  "title": "Lemonade Change",
+  "method": "lemonadeChange",
+  "kind": "function",
+  "params": [
+    {
+      "name": "bills",
+      "type": "int[]"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "customers",
+  "limits": {
+    "bills": [
+      [
+        1,
+        100000
+      ],
+      [
+        5,
+        20
+      ]
+    ]
+  },
+  "sizes": [
+    175,
+    350,
+    700,
+    8000,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Count the bills",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Replay every customer",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 700
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Count fives and tens, give a ten first.",
+    "slow": "Replay all earlier customers for each new one."
+  }
+}

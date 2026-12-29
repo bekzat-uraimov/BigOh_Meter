@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "sum-of-two-integers",
+  "number": 371,
+  "title": "Sum of Two Integers",
+  "method": "getSum",
+  "kind": "function",
+  "params": [
+    {
+      "name": "a",
+      "type": "int"
+    },
+    {
+      "name": "b",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "value",
+  "limits": {
+    "a": [
+      [
+        -1000,
+        1000
+      ]
+    ],
+    "b": [
+      [
+        -1000,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    250,
+    500,
+    1000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "XOR and carry",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(1)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "One unit at a time",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(|b|)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "XOR adds, AND finds the carry, inside a 32-bit mask.",
+    "slow": "Move one unit at a time with bit operations."
+  }
+}

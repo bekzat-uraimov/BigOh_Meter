@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "ugly-number",
+  "number": 263,
+  "title": "Ugly Number",
+  "method": "isUgly",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "value",
+  "limits": {
+    "n": [
+      [
+        -2147483648,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    2147483647
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Divide out 2, 3, 5",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(log n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Factor fully",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(sqrt(n))",
+      "space": "O(log n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Divide out 2, 3 and 5.",
+    "slow": "Factor the number fully and check every prime."
+  },
+  "noGrowth": "The input is a single number."
+}

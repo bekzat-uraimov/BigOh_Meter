@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "best-time-to-buy-and-sell-stock-iii",
+  "number": 123,
+  "title": "Best Time to Buy and Sell Stock III",
+  "method": "maxProfit",
+  "kind": "function",
+  "params": [
+    {
+      "name": "prices",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "prices",
+  "limits": {
+    "prices": [
+      [
+        1,
+        100000
+      ],
+      [
+        0,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    120,
+    240,
+    480,
+    6900,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Four values",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Split every day",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 480
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Four running values: buy 1, sell 1, buy 2, sell 2.",
+    "slow": "Split at every day and solve both sides from scratch."
+  }
+}

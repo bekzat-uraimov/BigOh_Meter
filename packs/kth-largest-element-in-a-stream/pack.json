@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "kth-largest-element-in-a-stream",
+  "number": 703,
+  "title": "Kth Largest Element in a Stream",
+  "method": "KthLargest",
+  "kind": "design",
+  "params": [
+    {
+      "name": "k",
+      "type": "int"
+    },
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "void",
+  "result": "return",
+  "compare": "exact",
+  "unit": "calls",
+  "limits": {
+    "calls": [
+      [
+        1,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    85,
+    170,
+    340,
+    1800,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Heap of k values",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(log k) per call",
+      "space": "O(k)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Sort after every add",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n log n) per call",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 340
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Min-heap of the k largest values.",
+    "slow": "Sort the whole list after every add."
+  }
+}

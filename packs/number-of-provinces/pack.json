@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "number-of-provinces",
+  "number": 547,
+  "title": "Number of Provinces",
+  "method": "findCircleNum",
+  "kind": "function",
+  "params": [
+    {
+      "name": "isConnected",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "isConnected": [
+      [
+        1,
+        200
+      ],
+      [
+        1,
+        200
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "sizes": [
+    2300,
+    4700,
+    9500,
+    40000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Depth first",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n**.5"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Spread the smallest label",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^3)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**1.5",
+        "space": "n**.5"
+      },
+      "maxSize": 9500
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Search from each unvisited city.",
+    "slow": "Spread the smallest label until nothing changes."
+  }
+}

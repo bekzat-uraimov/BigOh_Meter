@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "middle-of-the-linked-list",
+  "number": 876,
+  "title": "Middle of the Linked List",
+  "method": "middleNode",
+  "kind": "function",
+  "params": [
+    {
+      "name": "head",
+      "type": "ListNode"
+    }
+  ],
+  "returns": "ListNode",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "head": [
+      [
+        1,
+        100
+      ],
+      [
+        1,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    25,
+    50,
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Slow and fast",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Count from every node",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Slow and fast pointers.",
+    "slow": "From each node, count how many are left."
+  }
+}

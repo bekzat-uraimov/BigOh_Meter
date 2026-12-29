@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "combination-sum-iv",
+  "number": 377,
+  "title": "Combination Sum IV",
+  "method": "combinationSum4",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    },
+    {
+      "name": "target",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "target",
+  "limits": {
+    "nums": [
+      [
+        1,
+        200
+      ],
+      [
+        1,
+        1000
+      ]
+    ],
+    "target": [
+      [
+        1,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    18,
+    20,
+    22,
+    250,
+    500,
+    1000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "DP over totals",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(target * n)",
+      "space": "O(target)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Plain recursion",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(1.7^target)",
+      "space": "O(target)",
+      "cost": {
+        "time": "1.7026**n",
+        "space": "n"
+      },
+      "maxSize": 22
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "DP over totals.",
+    "slow": "Plain recursion."
+  }
+}

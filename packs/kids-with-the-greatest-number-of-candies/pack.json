@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "kids-with-the-greatest-number-of-candies",
+  "number": 1431,
+  "title": "Kids With the Greatest Number of Candies",
+  "method": "kidsWithCandies",
+  "kind": "function",
+  "params": [
+    {
+      "name": "candies",
+      "type": "int[]"
+    },
+    {
+      "name": "extraCandies",
+      "type": "int"
+    }
+  ],
+  "returns": "bool[]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "kids",
+  "limits": {
+    "candies": [
+      [
+        2,
+        100
+      ],
+      [
+        1,
+        100
+      ]
+    ],
+    "extraCandies": [
+      [
+        1,
+        50
+      ]
+    ]
+  },
+  "sizes": [
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Find the maximum once",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Compare with all others",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Find the maximum once.",
+    "slow": "Compare each kid with all the others."
+  },
+  "noGrowth": "The input is at most 100 numbers."
+}

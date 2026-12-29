@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "minimum-number-of-arrows-to-burst-balloons",
+  "number": 452,
+  "title": "Minimum Number of Arrows to Burst Balloons",
+  "method": "findMinArrowShots",
+  "kind": "function",
+  "params": [
+    {
+      "name": "points",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "balloons",
+  "limits": {
+    "points": [
+      [
+        1,
+        100000
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        -2147483648,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    180,
+    360,
+    730,
+    7800,
+    85000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Sort by end",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Rescan after each shot",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 730
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Sort by end and shoot at the end of each uncovered balloon.",
+    "slow": "Find the smallest end again after every shot."
+  }
+}

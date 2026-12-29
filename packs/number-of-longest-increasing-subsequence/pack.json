@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "number-of-longest-increasing-subsequence",
+  "number": 673,
+  "title": "Number of Longest Increasing Subsequence",
+  "method": "findNumberOfLIS",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        2000
+      ],
+      [
+        -1000000,
+        1000000
+      ]
+    ]
+  },
+  "sizes": [
+    160,
+    330,
+    660,
+    2000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Fenwick tree",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "DP over earlier values",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 660
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Fenwick tree that stores the best length and its count.",
+    "slow": "DP over all earlier values."
+  }
+}

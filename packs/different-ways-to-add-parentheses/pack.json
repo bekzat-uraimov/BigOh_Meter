@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "different-ways-to-add-parentheses",
+  "number": 241,
+  "title": "Different Ways to Add Parentheses",
+  "method": "diffWaysToCompute",
+  "kind": "function",
+  "params": [
+    {
+      "name": "expression",
+      "type": "string"
+    }
+  ],
+  "returns": "int[]",
+  "result": "return",
+  "compare": "sorted_list",
+  "unit": "numbers",
+  "limits": {
+    "expression": [
+      [
+        1,
+        20
+      ]
+    ]
+  },
+  "sizes": [
+    10
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Remember each part",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(answers)",
+      "space": "O(answers)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Split without memory",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * answers)",
+      "space": "O(answers)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Combine results of both sides, remembering each part.",
+    "slow": "Split the string at every operator without memory."
+  },
+  "noGrowth": "The expression has at most 10 numbers."
+}

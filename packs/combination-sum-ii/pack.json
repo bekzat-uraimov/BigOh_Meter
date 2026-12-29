@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "combination-sum-ii",
+  "number": 40,
+  "title": "Combination Sum II",
+  "method": "combinationSum2",
+  "kind": "function",
+  "params": [
+    {
+      "name": "candidates",
+      "type": "int[]"
+    },
+    {
+      "name": "target",
+      "type": "int"
+    }
+  ],
+  "returns": "int[][]",
+  "result": "return",
+  "compare": "sorted_nested",
+  "unit": "numbers",
+  "limits": {
+    "candidates": [
+      [
+        1,
+        100
+      ],
+      [
+        1,
+        50
+      ]
+    ],
+    "target": [
+      [
+        1,
+        30
+      ]
+    ]
+  },
+  "sizes": [
+    15
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Sort and backtrack",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(2^n)",
+      "space": "O(output)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Test every subset",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * 2^n)",
+      "space": "O(output)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Sort, skip equal values at the same depth.",
+    "slow": "Test every subset and remove duplicates."
+  },
+  "noGrowth": "The number of combinations does not follow a simple formula."
+}

@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "4sum-ii",
+  "number": 454,
+  "title": "4Sum II",
+  "method": "fourSumCount",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums1",
+      "type": "int[]"
+    },
+    {
+      "name": "nums2",
+      "type": "int[]"
+    },
+    {
+      "name": "nums3",
+      "type": "int[]"
+    },
+    {
+      "name": "nums4",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums1": [
+      [
+        1,
+        200
+      ],
+      [
+        -268435456,
+        268435456
+      ]
+    ],
+    "nums2": [
+      [
+        1,
+        200
+      ],
+      [
+        -268435456,
+        268435456
+      ]
+    ],
+    "nums3": [
+      [
+        1,
+        200
+      ],
+      [
+        -268435456,
+        268435456
+      ]
+    ],
+    "nums4": [
+      [
+        1,
+        200
+      ],
+      [
+        -268435456,
+        268435456
+      ]
+    ]
+  },
+  "sizes": [
+    10,
+    14,
+    20,
+    60,
+    120,
+    200
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Count sums of two",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n^2)",
+      "cost": {
+        "time": "n**2",
+        "space": "n**2"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try all four",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^4)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**4",
+        "space": "1"
+      },
+      "maxSize": 20
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Count sums of two lists, look up the opposite.",
+    "slow": "Try all four values."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "uncommon-words-from-two-sentences",
+  "number": 884,
+  "title": "Uncommon Words from Two Sentences",
+  "method": "uncommonFromSentences",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s1",
+      "type": "string"
+    },
+    {
+      "name": "s2",
+      "type": "string"
+    }
+  ],
+  "returns": "string[]",
+  "result": "return",
+  "compare": "sorted_list",
+  "unit": "characters",
+  "limits": {
+    "s1": [
+      [
+        1,
+        200
+      ]
+    ],
+    "s2": [
+      [
+        1,
+        200
+      ]
+    ]
+  },
+  "sizes": [
+    50,
+    100,
+    200
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Count all words",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m + n)",
+      "space": "O(m + n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Count with full scans",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O((m + n)^2)",
+      "space": "O(m + n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Words that appear once in both sentences together.",
+    "slow": "Count each word with a full scan."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "longest-harmonious-subsequence",
+  "number": 594,
+  "title": "Longest Harmonious Subsequence",
+  "method": "findLHS",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        20000
+      ],
+      [
+        -1000000000.0,
+        1000000000.0
+      ]
+    ]
+  },
+  "sizes": [
+    150,
+    300,
+    610,
+    3400,
+    20000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Count values",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Scan for each value",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 610
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Count values; join each x with x + 1.",
+    "slow": "For each value, scan for itself and the next value."
+  }
+}

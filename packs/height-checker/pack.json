@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "height-checker",
+  "number": 1051,
+  "title": "Height Checker",
+  "method": "heightChecker",
+  "kind": "function",
+  "params": [
+    {
+      "name": "heights",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "students",
+  "limits": {
+    "heights": [
+      [
+        1,
+        100
+      ],
+      [
+        1,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Counting sort",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n + 100)",
+      "space": "O(100)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Bubble sort",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Counting sort and compare.",
+    "slow": "Bubble sort a copy and compare."
+  },
+  "noGrowth": "The input is at most 100 students."
+}

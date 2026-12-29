@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "excel-sheet-column-title",
+  "number": 168,
+  "title": "Excel Sheet Column Title",
+  "method": "convertToTitle",
+  "kind": "function",
+  "params": [
+    {
+      "name": "columnNumber",
+      "type": "int"
+    }
+  ],
+  "returns": "string",
+  "result": "return",
+  "compare": "exact",
+  "unit": "column",
+  "limits": {
+    "columnNumber": [
+      [
+        1,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    5000,
+    10000,
+    20000,
+    10000000,
+    2147483647
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Base 26 digits",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(log n)",
+      "space": "O(log n)",
+      "cost": {
+        "time": "log2(n)",
+        "space": "log2(n)"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Count through all titles",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n)",
+      "space": "O(log n)",
+      "cost": {
+        "time": "n",
+        "space": "log2(n)"
+      },
+      "maxSize": 20000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Base 26 digits, shifted by one.",
+    "slow": "Count through all titles from A."
+  }
+}

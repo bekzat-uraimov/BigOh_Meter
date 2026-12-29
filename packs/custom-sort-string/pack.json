@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "custom-sort-string",
+  "number": 791,
+  "title": "Custom Sort String",
+  "method": "customSortString",
+  "kind": "function",
+  "params": [
+    {
+      "name": "order",
+      "type": "string"
+    },
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "string",
+  "result": "return",
+  "compare": "custom:in_order",
+  "unit": "letters",
+  "limits": {
+    "order": [
+      [
+        1,
+        26
+      ]
+    ],
+    "s": [
+      [
+        1,
+        200
+      ]
+    ]
+  },
+  "sizes": [
+    200
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Count letters",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(26)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Bubble sort",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Count letters and write them in the given order.",
+    "slow": "Bubble sort by position in order."
+  },
+  "noGrowth": "The input is at most 200 characters."
+}

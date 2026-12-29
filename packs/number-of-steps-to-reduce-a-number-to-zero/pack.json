@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "number-of-steps-to-reduce-a-number-to-zero",
+  "number": 1342,
+  "title": "Number of Steps to Reduce a Number to Zero",
+  "method": "numberOfSteps",
+  "kind": "function",
+  "params": [
+    {
+      "name": "num",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "value",
+  "limits": {
+    "num": [
+      [
+        0,
+        1000000
+      ]
+    ]
+  },
+  "sizes": [
+    983039
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Count the bits",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(1)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Simulate every step",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(log n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Number of bits plus number of set bits.",
+    "slow": "Simulate every step."
+  },
+  "noGrowth": "The input is a single number."
+}

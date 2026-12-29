@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "shuffle-the-array",
+  "number": 1470,
+  "title": "Shuffle the Array",
+  "method": "shuffle",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    },
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "int[]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "pairs",
+  "limits": {
+    "nums": [
+      [
+        2,
+        1000
+      ],
+      [
+        1,
+        1000
+      ]
+    ],
+    "n": [
+      [
+        1,
+        500
+      ]
+    ]
+  },
+  "sizes": [
+    125,
+    250,
+    500
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Take one from each half",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Shift into place",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Take one from each half.",
+    "slow": "Move each value of the second half into place by shifting."
+  }
+}

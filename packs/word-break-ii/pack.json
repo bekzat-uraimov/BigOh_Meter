@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "word-break-ii",
+  "number": 140,
+  "title": "Word Break II",
+  "method": "wordBreak",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    },
+    {
+      "name": "wordDict",
+      "type": "string[]"
+    }
+  ],
+  "returns": "string[]",
+  "result": "return",
+  "compare": "sorted_list",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        1,
+        20
+      ]
+    ],
+    "wordDict": [
+      [
+        1,
+        1000
+      ],
+      [
+        1,
+        10
+      ]
+    ]
+  },
+  "sizes": [
+    9,
+    11,
+    13,
+    16,
+    20
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Remember each start",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n + output)",
+      "space": "O(n + output)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every set of cuts",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * 2^n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*2**n",
+        "space": "1"
+      },
+      "maxSize": 13
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Recursion that remembers the sentences for each start.",
+    "slow": "Try every set of cuts."
+  }
+}

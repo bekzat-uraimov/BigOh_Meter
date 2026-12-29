@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "kth-smallest-element-in-a-sorted-matrix",
+  "number": 378,
+  "title": "Kth Smallest Element in a Sorted Matrix",
+  "method": "kthSmallest",
+  "kind": "function",
+  "params": [
+    {
+      "name": "matrix",
+      "type": "int[][]"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "matrix": [
+      [
+        1,
+        300
+      ],
+      [
+        1,
+        300
+      ],
+      [
+        -1000000000.0,
+        1000000000.0
+      ]
+    ],
+    "k": [
+      [
+        1,
+        90000
+      ]
+    ]
+  },
+  "sizes": [
+    400,
+    800,
+    1600,
+    12000,
+    90000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Binary search the value",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n log(max - min))",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**.5",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Remove the minimum k times",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2 * k)",
+      "space": "O(n^2)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 1600
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Binary search on the value, count with a staircase walk.",
+    "slow": "Put all values in a list and remove the minimum k times."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "relative-sort-array",
+  "number": 1122,
+  "title": "Relative Sort Array",
+  "method": "relativeSortArray",
+  "kind": "function",
+  "params": [
+    {
+      "name": "arr1",
+      "type": "int[]"
+    },
+    {
+      "name": "arr2",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int[]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "arr1": [
+      [
+        1,
+        1000
+      ],
+      [
+        0,
+        1000
+      ]
+    ],
+    "arr2": [
+      [
+        1,
+        1000
+      ],
+      [
+        0,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    45,
+    90,
+    180,
+    1000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Counting sort",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n + 1000)",
+      "space": "O(n + 1000)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Bubble sort by position",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2 * distinct)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**3",
+        "space": "n"
+      },
+      "maxSize": 180
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Counting sort in the order of arr2.",
+    "slow": "Bubble sort with a position search for each comparison."
+  }
+}

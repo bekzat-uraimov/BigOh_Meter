@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "merge-two-binary-trees",
+  "number": 617,
+  "title": "Merge Two Binary Trees",
+  "method": "mergeTrees",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root1",
+      "type": "TreeNode"
+    },
+    {
+      "name": "root2",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "TreeNode",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "root1": [
+      [
+        0,
+        2000
+      ],
+      [
+        -10000,
+        10000
+      ]
+    ],
+    "root2": [
+      [
+        0,
+        2000
+      ],
+      [
+        -10000,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    500,
+    1000,
+    2000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Add into the first tree",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(min(m, n))",
+      "space": "O(h)",
+      "cost": {
+        "time": "n",
+        "space": "log2(n)"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Map of path texts",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O((m + n) * h)",
+      "space": "O((m + n) * h)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n*log2(n)"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Add into the first tree and reuse its nodes.",
+    "slow": "Store both trees in a map keyed by path text, then rebuild."
+  }
+}

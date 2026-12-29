@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "min-cost-climbing-stairs",
+  "number": 746,
+  "title": "Min Cost Climbing Stairs",
+  "method": "minCostClimbingStairs",
+  "kind": "function",
+  "params": [
+    {
+      "name": "cost",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "steps",
+  "limits": {
+    "cost": [
+      [
+        2,
+        1000
+      ],
+      [
+        0,
+        999
+      ]
+    ]
+  },
+  "sizes": [
+    14,
+    17,
+    20,
+    300,
+    1000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Last two costs",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Plain recursion",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(1.62^n)",
+      "space": "O(n) call stack",
+      "cost": {
+        "time": "1.618**n",
+        "space": "1"
+      },
+      "maxSize": 20
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Keep the cost of the last two steps.",
+    "slow": "Plain recursion."
+  }
+}

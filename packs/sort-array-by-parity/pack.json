@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "sort-array-by-parity",
+  "number": 905,
+  "title": "Sort Array By Parity",
+  "method": "sortArrayByParity",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int[]",
+  "result": "return",
+  "compare": "custom:by_parity",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        5000
+      ],
+      [
+        0,
+        5000
+      ]
+    ]
+  },
+  "sizes": [
+    180,
+    360,
+    730,
+    1900,
+    5000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Swap evens forward",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Bubble evens forward",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 730
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Swap even values to the front.",
+    "slow": "Bubble even values left past odd ones."
+  }
+}

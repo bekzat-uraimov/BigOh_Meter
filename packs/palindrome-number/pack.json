@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "palindrome-number",
+  "number": 9,
+  "title": "Palindrome Number",
+  "method": "isPalindrome",
+  "kind": "function",
+  "params": [
+    {
+      "name": "x",
+      "type": "int"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "value",
+  "limits": {
+    "x": [
+      [
+        -2147483648,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    2147447412
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Reverse half",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(digits)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Digit lists",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(digits^2)",
+      "space": "O(digits)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Reverse only the second half of the digits.",
+    "slow": "Build digit lists and compare, inserting at the front."
+  },
+  "noGrowth": "The input is a single number of at most 10 digits."
+}

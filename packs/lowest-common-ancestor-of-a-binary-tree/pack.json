@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "lowest-common-ancestor-of-a-binary-tree",
+  "number": 236,
+  "title": "Lowest Common Ancestor of a Binary Tree",
+  "method": "lowestCommonAncestor",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    },
+    {
+      "name": "p",
+      "type": "TreeNodeRef"
+    },
+    {
+      "name": "q",
+      "type": "TreeNodeRef"
+    }
+  ],
+  "returns": "TreeNodeRef",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        2,
+        100000
+      ],
+      [
+        -1000000000.0,
+        1000000000.0
+      ]
+    ],
+    "p": [
+      [
+        -1000000000.0,
+        1000000000.0
+      ]
+    ],
+    "q": [
+      [
+        -1000000000.0,
+        1000000000.0
+      ]
+    ]
+  },
+  "sizes": [
+    100,
+    210,
+    420,
+    1100,
+    3000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "One recursion",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(h) call stack",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Search every subtree",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * h)",
+      "space": "O(h) call stack",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 420
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "One recursion that reports where p and q are found.",
+    "slow": "At each node, search the subtree again for both targets."
+  }
+}

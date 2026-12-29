@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "add-binary",
+  "number": 67,
+  "title": "Add Binary",
+  "method": "addBinary",
+  "kind": "function",
+  "params": [
+    {
+      "name": "a",
+      "type": "string"
+    },
+    {
+      "name": "b",
+      "type": "string"
+    }
+  ],
+  "returns": "string",
+  "result": "return",
+  "compare": "exact",
+  "unit": "digits",
+  "limits": {
+    "a": [
+      [
+        1,
+        10000
+      ]
+    ],
+    "b": [
+      [
+        1,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    150,
+    300,
+    600,
+    2500,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Carry, reverse once",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Recompute each carry",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 600
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Add from the right with a carry, reverse once.",
+    "slow": "Work out the carry into every digit from scratch."
+  }
+}

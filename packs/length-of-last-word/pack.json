@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "length-of-last-word",
+  "number": 58,
+  "title": "Length of Last Word",
+  "method": "lengthOfLastWord",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        1,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    2400,
+    4900,
+    9990
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Scan from the end",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(last word)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Scan everything",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Scan from the end.",
+    "slow": "Scan the whole string from the start."
+  }
+}

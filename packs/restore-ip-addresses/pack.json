@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "restore-ip-addresses",
+  "number": 93,
+  "title": "Restore IP Addresses",
+  "method": "restoreIpAddresses",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "string[]",
+  "result": "return",
+  "compare": "sorted_list",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        1,
+        20
+      ]
+    ]
+  },
+  "sizes": [
+    12
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Three dots",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(1)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every three places",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^3 * n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Choose three dot places, parts of 1 to 3 digits only.",
+    "slow": "Try every triple of dot places."
+  },
+  "noGrowth": "An address has at most 12 digits."
+}

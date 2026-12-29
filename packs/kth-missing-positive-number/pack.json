@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "kth-missing-positive-number",
+  "number": 1539,
+  "title": "Kth Missing Positive Number",
+  "method": "findKthPositive",
+  "kind": "function",
+  "params": [
+    {
+      "name": "arr",
+      "type": "int[]"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "arr": [
+      [
+        1,
+        1000
+      ],
+      [
+        1,
+        1000
+      ]
+    ],
+    "k": [
+      [
+        1,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    125,
+    250,
+    500,
+    1000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Binary search the gaps",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(log n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "log2(n)",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Count up and search",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O((n + k) * n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 500
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Binary search on how many numbers are missing.",
+    "slow": "Count up and search the list for every number."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "all-paths-from-source-to-target",
+  "number": 797,
+  "title": "All Paths From Source to Target",
+  "method": "allPathsSourceTarget",
+  "kind": "function",
+  "params": [
+    {
+      "name": "graph",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int[][]",
+  "result": "return",
+  "compare": "sorted_list",
+  "unit": "nodes",
+  "limits": {
+    "graph": [
+      [
+        2,
+        15
+      ],
+      [
+        0,
+        14
+      ],
+      [
+        0,
+        14
+      ]
+    ]
+  },
+  "sizes": [
+    12
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "One shared path",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n * 2^n)",
+      "space": "O(n * 2^n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Test every subset",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * 2^n)",
+      "space": "O(n * 2^n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Depth-first search with one shared path.",
+    "slow": "Test every subset of nodes as a path."
+  },
+  "noGrowth": "The input is at most 15 nodes."
+}

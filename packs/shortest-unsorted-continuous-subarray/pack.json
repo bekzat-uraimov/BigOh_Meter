@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "shortest-unsorted-continuous-subarray",
+  "number": 581,
+  "title": "Shortest Unsorted Continuous Subarray",
+  "method": "findUnsortedSubarray",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        10000
+      ],
+      [
+        -100000,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    270,
+    550,
+    1100,
+    3300,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Running max and min",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Compare every pair",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 1100
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Last value below the running maximum, first above the running minimum.",
+    "slow": "Compare every pair and mark the widest bad range."
+  }
+}

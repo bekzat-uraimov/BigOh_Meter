@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "delete-node-in-a-linked-list",
+  "number": 237,
+  "title": "Delete Node in a Linked List",
+  "method": "deleteNode",
+  "kind": "function",
+  "params": [
+    {
+      "name": "node",
+      "type": "ListNodeInside"
+    }
+  ],
+  "returns": "void",
+  "result": "arg:node",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "node": [
+      [
+        2,
+        1000
+      ],
+      [
+        -1000,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    250,
+    500,
+    1000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Copy the next node",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(1)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Shift every value",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Copy the next node into this one and skip it.",
+    "slow": "Shift every later value one place to the left."
+  }
+}

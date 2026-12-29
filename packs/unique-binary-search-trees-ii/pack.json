@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "unique-binary-search-trees-ii",
+  "number": 95,
+  "title": "Unique Binary Search Trees II",
+  "method": "generateTrees",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "TreeNode[]",
+  "result": "return",
+  "compare": "sorted_list",
+  "unit": "n",
+  "limits": {
+    "n": [
+      [
+        1,
+        8
+      ]
+    ]
+  },
+  "sizes": [
+    7
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Share subtrees",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(answers)",
+      "space": "O(answers)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Insert every order",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * n!)",
+      "space": "O(n * answers)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Build each range once and share the subtrees.",
+    "slow": "Insert every order of values and remove repeated shapes."
+  },
+  "noGrowth": "n is at most 8."
+}

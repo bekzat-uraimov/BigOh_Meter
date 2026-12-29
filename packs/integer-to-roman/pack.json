@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "integer-to-roman",
+  "number": 12,
+  "title": "Integer to Roman",
+  "method": "intToRoman",
+  "kind": "function",
+  "params": [
+    {
+      "name": "num",
+      "type": "int"
+    }
+  ],
+  "returns": "string",
+  "result": "return",
+  "compare": "exact",
+  "unit": "value",
+  "limits": {
+    "num": [
+      [
+        1,
+        3999
+      ]
+    ]
+  },
+  "sizes": [
+    3999
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Greedy divmod",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(1)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Write ones, replace",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(num)",
+      "space": "O(num)",
+      "cost": {
+        "time": null,
+        "space": null
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Greedy with divmod over 13 symbols.",
+    "slow": "Write num I's, then replace groups with larger symbols."
+  },
+  "noGrowth": "The input is a single number up to 3999."
+}

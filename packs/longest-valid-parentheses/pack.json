@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "longest-valid-parentheses",
+  "number": 32,
+  "title": "Longest Valid Parentheses",
+  "method": "longestValidParentheses",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "brackets",
+  "limits": {
+    "s": [
+      [
+        0,
+        30000
+      ]
+    ]
+  },
+  "sizes": [
+    200,
+    400,
+    810,
+    4900,
+    30000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Count from both sides",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Extend every start",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 810
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Count brackets from both directions.",
+    "slow": "Extend from every start."
+  }
+}

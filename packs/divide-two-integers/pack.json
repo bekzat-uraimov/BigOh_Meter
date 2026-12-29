@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "divide-two-integers",
+  "number": 29,
+  "title": "Divide Two Integers",
+  "method": "divide",
+  "kind": "function",
+  "params": [
+    {
+      "name": "dividend",
+      "type": "int"
+    },
+    {
+      "name": "divisor",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "quotient",
+  "limits": {
+    "dividend": [
+      [
+        -2147483648,
+        2147483647
+      ]
+    ],
+    "divisor": [
+      [
+        -2147483648,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    25000,
+    50000,
+    100000,
+    10000000,
+    2147483647
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Subtract shifted copies",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(log^2 n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "log2(n)**2",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Subtract one at a time",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(dividend / divisor)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      },
+      "maxSize": 100000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Subtract shifted copies of the divisor.",
+    "slow": "Subtract the divisor one time per step."
+  }
+}

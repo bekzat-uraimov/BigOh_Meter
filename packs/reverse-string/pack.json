@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "reverse-string",
+  "number": 344,
+  "title": "Reverse String",
+  "method": "reverseString",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string[]"
+    }
+  ],
+  "returns": "void",
+  "result": "arg:s",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        1,
+        100000
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "sizes": [
+    500,
+    1000,
+    2000,
+    14000,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Swap from both ends",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Shift the last to its place",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 2000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Swap from both ends.",
+    "slow": "Move the last letter to its place by shifting the rest."
+  }
+}

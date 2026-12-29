@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "letter-case-permutation",
+  "number": 784,
+  "title": "Letter Case Permutation",
+  "method": "letterCasePermutation",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "string[]",
+  "result": "return",
+  "compare": "sorted_list",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        1,
+        12
+      ]
+    ]
+  },
+  "sizes": [
+    12
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Extend every word",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n * 2^n)",
+      "space": "O(n * 2^n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try both cases",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * 2^n)",
+      "space": "O(n * 2^n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Extend every partial word by one character.",
+    "slow": "Try upper and lower case for every position and remove duplicates."
+  },
+  "noGrowth": "The input is at most 12 characters."
+}

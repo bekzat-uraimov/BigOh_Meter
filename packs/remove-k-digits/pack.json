@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "remove-k-digits",
+  "number": 402,
+  "title": "Remove K Digits",
+  "method": "removeKdigits",
+  "kind": "function",
+  "params": [
+    {
+      "name": "num",
+      "type": "string"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "string",
+  "result": "return",
+  "compare": "exact",
+  "unit": "digits",
+  "limits": {
+    "num": [
+      [
+        1,
+        100000
+      ]
+    ],
+    "k": [
+      [
+        1,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    190,
+    390,
+    790,
+    8800,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Rising stack",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Remove one digit, k times",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * k)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 790
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Stack that drops larger digits.",
+    "slow": "Remove the first falling digit, k times."
+  }
+}

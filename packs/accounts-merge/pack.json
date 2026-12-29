@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "accounts-merge",
+  "number": 721,
+  "title": "Accounts Merge",
+  "method": "accountsMerge",
+  "kind": "function",
+  "params": [
+    {
+      "name": "accounts",
+      "type": "string[][]"
+    }
+  ],
+  "returns": "string[][]",
+  "result": "return",
+  "compare": "sorted_list",
+  "unit": "accounts",
+  "limits": {
+    "accounts": [
+      [
+        1,
+        1000
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        1,
+        30
+      ]
+    ]
+  },
+  "sizes": [
+    100,
+    200,
+    400,
+    1000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Union-find",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(total * log)",
+      "space": "O(total)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Merge until stable",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2 * emails)",
+      "space": "O(total)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 400
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Union-find over accounts that share an email.",
+    "slow": "Merge any two accounts that overlap until nothing changes."
+  }
+}

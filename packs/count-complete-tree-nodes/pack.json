@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "count-complete-tree-nodes",
+  "number": 222,
+  "title": "Count Complete Tree Nodes",
+  "method": "countNodes",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        0,
+        50000
+      ],
+      [
+        0,
+        50000
+      ]
+    ]
+  },
+  "sizes": [
+    5000,
+    16000,
+    50000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Perfect subtrees",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(log^2 n)",
+      "space": "O(log n) call stack",
+      "cost": {
+        "time": "log2(n)**2",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Visit every node",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n)",
+      "space": "O(log n) call stack",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "A perfect subtree is counted from its height alone.",
+    "slow": "Visit every node."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "remove-duplicates-from-sorted-array",
+  "number": 26,
+  "title": "Remove Duplicates from Sorted Array",
+  "method": "removeDuplicates",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "prefix:nums",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        30000
+      ],
+      [
+        -100,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    750,
+    1500,
+    3000,
+    9400,
+    30000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Write pointer",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Search kept values",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * distinct)",
+      "space": "O(distinct)",
+      "cost": {
+        "time": "n*min(n,200)",
+        "space": "1"
+      },
+      "maxSize": 3000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Write pointer compares with the last kept value.",
+    "slow": "Check every value against a list of the values kept so far."
+  }
+}

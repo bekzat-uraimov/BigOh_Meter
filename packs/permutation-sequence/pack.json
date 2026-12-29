@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "permutation-sequence",
+  "number": 60,
+  "title": "Permutation Sequence",
+  "method": "getPermutation",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "string",
+  "result": "return",
+  "compare": "exact",
+  "unit": "n",
+  "limits": {
+    "n": [
+      [
+        1,
+        9
+      ]
+    ],
+    "k": [
+      [
+        1,
+        362880
+      ]
+    ]
+  },
+  "sizes": [
+    9
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Factorial base",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Step through the orders",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(k * n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Read the digits of k - 1 in factorial base.",
+    "slow": "Step through the permutations in order."
+  },
+  "noGrowth": "n is at most 9."
+}

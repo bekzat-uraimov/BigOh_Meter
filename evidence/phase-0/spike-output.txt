@@ -1,0 +1,3 @@
+Run in Playwright Chromium 161, headless, unpacked extension, policy from PLAN.md section 9.
+first  {"page":true,"isolated":true,"load":845.1,"js_step_us":5.0,"net":"blocked","depth":{"plain1000":"ok","plain10000":"ok","plain100000":"ok","cached300":"ok","cached600":"CRASH RangeError: Maximum call stack"}}
+second {"page":true,"isolated":true,"load":778.6,"js_step_us":5.0,"net":"blocked","depth":{"plain1000":"ok","plain10000":"ok","plain100000":"ok","cached300":"ok","cached600":"CRASH RangeError: Maximum call stack"}}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "burst-balloons",
+  "number": 312,
+  "title": "Burst Balloons",
+  "method": "maxCoins",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "balloons",
+  "limits": {
+    "nums": [
+      [
+        1,
+        300
+      ],
+      [
+        0,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    6,
+    7,
+    8,
+    40,
+    80,
+    160
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Last balloon DP",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n^3)",
+      "space": "O(n^2)",
+      "cost": {
+        "time": "n**3",
+        "space": "n**2"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every first balloon",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n!)",
+      "space": "O(n^2)",
+      "cost": {
+        "time": "factorial(n)",
+        "space": "n"
+      },
+      "maxSize": 8
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Interval DP on the last balloon to burst.",
+    "slow": "Try every first balloon."
+  }
+}

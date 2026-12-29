@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "maximum-swap",
+  "number": 670,
+  "title": "Maximum Swap",
+  "method": "maximumSwap",
+  "kind": "function",
+  "params": [
+    {
+      "name": "num",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "value",
+  "limits": {
+    "num": [
+      [
+        0,
+        100000000
+      ]
+    ]
+  },
+  "sizes": [
+    98765432
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Last place of each digit",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(d)",
+      "space": "O(d)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every swap",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(d^3)",
+      "space": "O(d)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Last place of each digit, swap at the first improvement.",
+    "slow": "Try every swap."
+  },
+  "noGrowth": "The input is a single number."
+}

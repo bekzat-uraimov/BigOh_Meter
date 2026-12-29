@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "basic-calculator-ii",
+  "number": 227,
+  "title": "Basic Calculator II",
+  "method": "calculate",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        1,
+        300000
+      ]
+    ]
+  },
+  "sizes": [
+    1000,
+    2000,
+    4100,
+    35000,
+    300000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Hold the last product",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Replace three tokens",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 4100
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Hold the last product and add it when a new term starts.",
+    "slow": "Split into tokens and replace three tokens at a time."
+  }
+}

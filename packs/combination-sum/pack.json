@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "combination-sum",
+  "number": 39,
+  "title": "Combination Sum",
+  "method": "combinationSum",
+  "kind": "function",
+  "params": [
+    {
+      "name": "candidates",
+      "type": "int[]"
+    },
+    {
+      "name": "target",
+      "type": "int"
+    }
+  ],
+  "returns": "int[][]",
+  "result": "return",
+  "compare": "sorted_nested",
+  "unit": "target",
+  "limits": {
+    "candidates": [
+      [
+        1,
+        30
+      ],
+      [
+        2,
+        40
+      ]
+    ],
+    "target": [
+      [
+        1,
+        40
+      ]
+    ]
+  },
+  "sizes": [
+    20,
+    22,
+    24,
+    32,
+    40
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Pruned search",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(k^(T / min))",
+      "space": "O(output)",
+      "cost": {
+        "time": null,
+        "space": null
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every order",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(k^(T / min)), all orders",
+      "space": "O(output)",
+      "cost": {
+        "time": null,
+        "space": null
+      },
+      "maxSize": 24
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Sort, never go back to smaller candidates, stop early.",
+    "slow": "Try every order and remove duplicates with a set."
+  },
+  "noGrowth": "The number of combinations does not follow a simple formula."
+}

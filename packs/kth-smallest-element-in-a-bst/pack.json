@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "kth-smallest-element-in-a-bst",
+  "number": 230,
+  "title": "Kth Smallest Element in a BST",
+  "method": "kthSmallest",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        1,
+        10000
+      ],
+      [
+        0,
+        10000
+      ]
+    ],
+    "k": [
+      [
+        1,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    450,
+    900,
+    1800,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Stop at k",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(h + k)",
+      "space": "O(h)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Remove minimum k times",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * k)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 1800
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Inorder walk that stops at k.",
+    "slow": "Collect all values, remove the minimum k times."
+  }
+}

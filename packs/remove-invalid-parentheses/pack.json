@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "remove-invalid-parentheses",
+  "number": 301,
+  "title": "Remove Invalid Parentheses",
+  "method": "removeInvalidParentheses",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "string[]",
+  "result": "return",
+  "compare": "sorted_list",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        1,
+        25
+      ]
+    ]
+  },
+  "sizes": [
+    14
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Remove only what is needed",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(2^n)",
+      "space": "O(output)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Test every subset",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * 2^n)",
+      "space": "O(output)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Know how many to remove, then backtrack without repeats.",
+    "slow": "Test every way to remove letters and keep the longest valid results."
+  },
+  "noGrowth": "The input is at most 25 characters."
+}

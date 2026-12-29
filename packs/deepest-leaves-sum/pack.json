@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "deepest-leaves-sum",
+  "number": 1302,
+  "title": "Deepest Leaves Sum",
+  "method": "deepestLeavesSum",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        1,
+        10000
+      ],
+      [
+        1,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    1800,
+    3600,
+    7300
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Breadth first",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(width)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Collect each depth",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * h)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Breadth-first; sum the last level.",
+    "slow": "Collect each depth again from the root."
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "best-time-to-buy-and-sell-stock-with-transaction-fee",
+  "number": 714,
+  "title": "Best Time to Buy and Sell Stock with Transaction Fee",
+  "method": "maxProfit",
+  "kind": "function",
+  "params": [
+    {
+      "name": "prices",
+      "type": "int[]"
+    },
+    {
+      "name": "fee",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "days",
+  "limits": {
+    "prices": [
+      [
+        1,
+        50000
+      ],
+      [
+        1,
+        49999
+      ]
+    ],
+    "fee": [
+      [
+        0,
+        49999
+      ]
+    ]
+  },
+  "sizes": [
+    140,
+    290,
+    580,
+    5300,
+    50000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two states",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every buy day",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 580
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Two states: holding a share or not.",
+    "slow": "DP that tries every buy day for each sell day."
+  }
+}

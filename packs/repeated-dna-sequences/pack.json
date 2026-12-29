@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "repeated-dna-sequences",
+  "number": 187,
+  "title": "Repeated DNA Sequences",
+  "method": "findRepeatedDnaSequences",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "string[]",
+  "result": "return",
+  "compare": "sorted_list",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        1,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    820,
+    1600,
+    3300,
+    18000,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Set of windows",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Search the rest",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(output)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 3300
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Set of 10-letter windows.",
+    "slow": "Search the rest of the string for every window."
+  }
+}

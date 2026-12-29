@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "merge-sorted-array",
+  "number": 88,
+  "title": "Merge Sorted Array",
+  "method": "merge",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums1",
+      "type": "int[]"
+    },
+    {
+      "name": "m",
+      "type": "int"
+    },
+    {
+      "name": "nums2",
+      "type": "int[]"
+    },
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "void",
+  "result": "arg:nums1",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums1": [
+      [
+        1,
+        200
+      ],
+      [
+        -1000000000.0,
+        1000000000.0
+      ]
+    ],
+    "m": [
+      [
+        0,
+        200
+      ]
+    ],
+    "nums2": [
+      [
+        0,
+        200
+      ],
+      [
+        -1000000000.0,
+        1000000000.0
+      ]
+    ],
+    "n": [
+      [
+        0,
+        200
+      ]
+    ]
+  },
+  "sizes": [
+    25,
+    50,
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Fill from the back",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m + n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Shift and insert",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Fill nums1 from the back with the larger tail value.",
+    "slow": "Insert each nums2 value by shifting nums1 to the right."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "edit-distance",
+  "number": 72,
+  "title": "Edit Distance",
+  "method": "minDistance",
+  "kind": "function",
+  "params": [
+    {
+      "name": "word1",
+      "type": "string"
+    },
+    {
+      "name": "word2",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "word1": [
+      [
+        0,
+        500
+      ]
+    ],
+    "word2": [
+      [
+        0,
+        500
+      ]
+    ]
+  },
+  "sizes": [
+    5,
+    6,
+    7,
+    300,
+    400,
+    500
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "One DP row",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Plain recursion",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(3^(m + n))",
+      "space": "O(m + n) call stack",
+      "cost": {
+        "time": "5.83**n/n**0.5",
+        "space": "1"
+      },
+      "maxSize": 7
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "One DP row.",
+    "slow": "Recursion over insert, delete, replace."
+  }
+}

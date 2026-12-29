@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "flipping-an-image",
+  "number": 832,
+  "title": "Flipping an Image",
+  "method": "flipAndInvertImage",
+  "kind": "function",
+  "params": [
+    {
+      "name": "image",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int[][]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "image": [
+      [
+        1,
+        20
+      ],
+      [
+        1,
+        20
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "sizes": [
+    400
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Swap and invert in place",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Insert at the front",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^3)",
+      "space": "O(n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Swap and invert in place from both ends.",
+    "slow": "Insert every inverted value at the front of a new row."
+  },
+  "noGrowth": "The image is at most 20 by 20."
+}

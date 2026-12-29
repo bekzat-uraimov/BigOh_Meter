@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "reorder-data-in-log-files",
+  "number": 937,
+  "title": "Reorder Data in Log Files",
+  "method": "reorderLogFiles",
+  "kind": "function",
+  "params": [
+    {
+      "name": "logs",
+      "type": "string[]"
+    }
+  ],
+  "returns": "string[]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "logs",
+  "limits": {
+    "logs": [
+      [
+        1,
+        100
+      ],
+      [
+        3,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    25,
+    50,
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "One sort with a key",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n log n * L)",
+      "space": "O(n * L)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Insert into place",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2 * L)",
+      "space": "O(n * L)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "One sort with a key; digit logs stay in order.",
+    "slow": "Insert each letter log into place by comparing with all the others."
+  }
+}

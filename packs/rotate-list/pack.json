@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "rotate-list",
+  "number": 61,
+  "title": "Rotate List",
+  "method": "rotateRight",
+  "kind": "function",
+  "params": [
+    {
+      "name": "head",
+      "type": "ListNode"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "ListNode",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "head": [
+      [
+        0,
+        500
+      ],
+      [
+        -100,
+        100
+      ]
+    ],
+    "k": [
+      [
+        0,
+        2000000000.0
+      ]
+    ]
+  },
+  "sizes": [
+    125,
+    250,
+    500
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Close and cut",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "One step at a time",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * k)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Close the ring and cut it at the right place.",
+    "slow": "Move the last node to the front, one step at a time."
+  }
+}

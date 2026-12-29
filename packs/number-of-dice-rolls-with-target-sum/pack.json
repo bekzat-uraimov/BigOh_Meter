@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "number-of-dice-rolls-with-target-sum",
+  "number": 1155,
+  "title": "Number of Dice Rolls With Target Sum",
+  "method": "numRollsToTarget",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    },
+    {
+      "name": "target",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "dice",
+  "limits": {
+    "n": [
+      [
+        1,
+        30
+      ]
+    ],
+    "k": [
+      [
+        1,
+        30
+      ]
+    ],
+    "target": [
+      [
+        1,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    4,
+    5,
+    6,
+    10,
+    20,
+    30
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Sliding window DP",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n * target)",
+      "space": "O(target)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every roll",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(k^n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "6**n",
+        "space": "n"
+      },
+      "maxSize": 6
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "DP with a sliding window sum.",
+    "slow": "Try every roll."
+  }
+}

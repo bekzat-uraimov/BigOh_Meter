@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "two-sum-iv-input-is-a-bst",
+  "number": 653,
+  "title": "Two Sum IV - Input is a BST",
+  "method": "findTarget",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        1,
+        10000
+      ],
+      [
+        -10000,
+        10000
+      ]
+    ],
+    "k": [
+      [
+        -100000,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    210,
+    420,
+    850,
+    3000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Set",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Compare every pair",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 850
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Walk the tree with a set of seen values.",
+    "slow": "Compare every pair of values."
+  }
+}

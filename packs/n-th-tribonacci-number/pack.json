@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "n-th-tribonacci-number",
+  "number": 1137,
+  "title": "N-th Tribonacci Number",
+  "method": "tribonacci",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "n",
+  "limits": {
+    "n": [
+      [
+        0,
+        37
+      ]
+    ]
+  },
+  "sizes": [
+    14,
+    16,
+    18,
+    28,
+    37
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Three variables",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Plain recursion",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(1.84^n)",
+      "space": "O(n) call stack",
+      "cost": {
+        "time": "1.8393**n",
+        "space": "1"
+      },
+      "maxSize": 18
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Three variables.",
+    "slow": "Plain recursion."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "search-a-2d-matrix-ii",
+  "number": 240,
+  "title": "Search a 2D Matrix II",
+  "method": "searchMatrix",
+  "kind": "function",
+  "params": [
+    {
+      "name": "matrix",
+      "type": "int[][]"
+    },
+    {
+      "name": "target",
+      "type": "int"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "matrix": [
+      [
+        1,
+        300
+      ],
+      [
+        1,
+        300
+      ],
+      [
+        -1000000000.0,
+        1000000000.0
+      ]
+    ],
+    "target": [
+      [
+        -1000000000.0,
+        1000000000.0
+      ]
+    ]
+  },
+  "sizes": [
+    22000,
+    45000,
+    90000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Staircase walk",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m + n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**.5",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Check every cell",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Start at the top right corner and drop a row or a column.",
+    "slow": "Check every cell."
+  }
+}

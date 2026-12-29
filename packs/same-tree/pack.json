@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "same-tree",
+  "number": 100,
+  "title": "Same Tree",
+  "method": "isSameTree",
+  "kind": "function",
+  "params": [
+    {
+      "name": "p",
+      "type": "TreeNode"
+    },
+    {
+      "name": "q",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "p": [
+      [
+        0,
+        100
+      ],
+      [
+        -10000,
+        10000
+      ]
+    ],
+    "q": [
+      [
+        0,
+        100
+      ],
+      [
+        -10000,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    25,
+    50,
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Walk together",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(h) call stack",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Compare strings",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * h)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Walk both trees together.",
+    "slow": "Turn both trees into strings and compare them."
+  }
+}

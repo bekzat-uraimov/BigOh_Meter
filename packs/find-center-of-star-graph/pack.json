@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "find-center-of-star-graph",
+  "number": 1791,
+  "title": "Find Center of Star Graph",
+  "method": "findCenter",
+  "kind": "function",
+  "params": [
+    {
+      "name": "edges",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "edges": [
+      [
+        2,
+        99999
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    2500,
+    5000,
+    10000,
+    31000,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "First two edges",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(1)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Count every edge",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      },
+      "maxSize": 10000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "The center is in both of the first two edges.",
+    "slow": "Count the edges of every node."
+  }
+}

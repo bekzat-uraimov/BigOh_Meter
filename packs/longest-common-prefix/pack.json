@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "longest-common-prefix",
+  "number": 14,
+  "title": "Longest Common Prefix",
+  "method": "longestCommonPrefix",
+  "kind": "function",
+  "params": [
+    {
+      "name": "strs",
+      "type": "string[]"
+    }
+  ],
+  "returns": "string",
+  "result": "return",
+  "compare": "exact",
+  "unit": "strings",
+  "limits": {
+    "strs": [
+      [
+        1,
+        200
+      ],
+      [
+        0,
+        200
+      ]
+    ]
+  },
+  "sizes": [
+    25,
+    50,
+    100,
+    200
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Column by column",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(total characters)",
+      "space": "O(prefix)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Test each length",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(total * length)",
+      "space": "O(length)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      },
+      "maxSize": 100
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Compare column by column and stop at the first mismatch.",
+    "slow": "Test every prefix length from scratch."
+  }
+}

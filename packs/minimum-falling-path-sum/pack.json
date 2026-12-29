@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "minimum-falling-path-sum",
+  "number": 931,
+  "title": "Minimum Falling Path Sum",
+  "method": "minFallingPathSum",
+  "kind": "function",
+  "params": [
+    {
+      "name": "matrix",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "matrix": [
+      [
+        1,
+        100
+      ],
+      [
+        1,
+        100
+      ],
+      [
+        -100,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    49,
+    64,
+    81,
+    900,
+    2500,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Row by row",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n**.5"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try all three choices",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(3^n * n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "3**(n**.5)*n**.5",
+        "space": "1"
+      },
+      "maxSize": 81
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "DP row by row.",
+    "slow": "Recursion over three choices."
+  }
+}

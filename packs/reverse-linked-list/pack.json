@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "reverse-linked-list",
+  "number": 206,
+  "title": "Reverse Linked List",
+  "method": "reverseList",
+  "kind": "function",
+  "params": [
+    {
+      "name": "head",
+      "type": "ListNode"
+    }
+  ],
+  "returns": "ListNode",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "head": [
+      [
+        0,
+        5000
+      ],
+      [
+        -5000,
+        5000
+      ]
+    ]
+  },
+  "sizes": [
+    1000,
+    2000,
+    4000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Flip each pointer",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Insert at the front",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Flip each next pointer.",
+    "slow": "Copy the values and rebuild, inserting at the front of a list."
+  }
+}

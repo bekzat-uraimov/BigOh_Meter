@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "unique-paths",
+  "number": 62,
+  "title": "Unique Paths",
+  "method": "uniquePaths",
+  "kind": "function",
+  "params": [
+    {
+      "name": "m",
+      "type": "int"
+    },
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "rows",
+  "limits": {
+    "m": [
+      [
+        1,
+        100
+      ]
+    ],
+    "n": [
+      [
+        1,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    9
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "One combination",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(min(m, n))",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Recursion",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(2^(m + n))",
+      "space": "O(n) call stack",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "One combination: choose which steps go down.",
+    "slow": "Recursion over right and down."
+  },
+  "noGrowth": "The answer must fit in 32 bits, which keeps both sides small."
+}

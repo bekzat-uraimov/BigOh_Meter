@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "house-robber",
+  "number": 198,
+  "title": "House Robber",
+  "method": "rob",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "houses",
+  "limits": {
+    "nums": [
+      [
+        1,
+        100
+      ],
+      [
+        0,
+        400
+      ]
+    ]
+  },
+  "sizes": [
+    14,
+    17,
+    20,
+    50,
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two variables",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Plain recursion",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(1.62^n)",
+      "space": "O(n) call stack",
+      "cost": {
+        "time": "1.618**n",
+        "space": "1"
+      },
+      "maxSize": 20
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Best with and without the last house.",
+    "slow": "Plain recursion: rob or skip each house."
+  }
+}

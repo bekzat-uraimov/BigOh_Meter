@@ -1,0 +1,6 @@
+2026-12-28T08:40:25.200Z growth two-sum 
+PASS brute force time exponent 2.079, need 1.8 to 2.2
+PASS hash map time exponent 0.995, need 0.8 to 1.2
+PASS hash map memory: close to linear (n^0.93)
+PASS brute force memory: close to constant (n^0.09)
+PASS "x in list" in a loop: close to quadratic (n^1.98)

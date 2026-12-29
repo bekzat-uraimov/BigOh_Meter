@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "compare-version-numbers",
+  "number": 165,
+  "title": "Compare Version Numbers",
+  "method": "compareVersion",
+  "kind": "function",
+  "params": [
+    {
+      "name": "version1",
+      "type": "string"
+    },
+    {
+      "name": "version2",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "version1": [
+      [
+        1,
+        500
+      ]
+    ],
+    "version2": [
+      [
+        1,
+        500
+      ]
+    ]
+  },
+  "sizes": [
+    120,
+    250,
+    500
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Read number by number",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m + n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Split again for every part",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Read both versions one number at a time.",
+    "slow": "Split both strings again for every part."
+  }
+}

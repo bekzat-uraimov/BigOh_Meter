@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "longest-palindrome",
+  "number": 409,
+  "title": "Longest Palindrome",
+  "method": "longestPalindrome",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "letters",
+  "limits": {
+    "s": [
+      [
+        1,
+        2000
+      ]
+    ]
+  },
+  "sizes": [
+    500,
+    1000,
+    2000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Count pairs",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(alphabet)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Remove from a list",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * alphabet)",
+      "space": "O(alphabet)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Use all pairs plus one middle letter.",
+    "slow": "Find and remove matching letters from a list."
+  }
+}

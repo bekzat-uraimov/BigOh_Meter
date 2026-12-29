@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "decode-ways",
+  "number": 91,
+  "title": "Decode Ways",
+  "method": "numDecodings",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "digits",
+  "limits": {
+    "s": [
+      [
+        1,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    14,
+    17,
+    20,
+    50,
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Last two counts",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Plain recursion",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(1.62^n)",
+      "space": "O(n) call stack",
+      "cost": {
+        "time": "1.618**n",
+        "space": "1"
+      },
+      "maxSize": 20
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "DP that keeps the last two counts.",
+    "slow": "Plain recursion."
+  }
+}

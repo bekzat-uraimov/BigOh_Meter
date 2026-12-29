@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "check-if-two-string-arrays-are-equivalent",
+  "number": 1662,
+  "title": "Check If Two String Arrays are Equivalent",
+  "method": "arrayStringsAreEqual",
+  "kind": "function",
+  "params": [
+    {
+      "name": "word1",
+      "type": "string[]"
+    },
+    {
+      "name": "word2",
+      "type": "string[]"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "word1": [
+      [
+        1,
+        1000
+      ],
+      [
+        1,
+        1000
+      ]
+    ],
+    "word2": [
+      [
+        1,
+        1000
+      ],
+      [
+        1,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    250,
+    500,
+    1000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two letter generators",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Find each letter by position",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Compare letters from two generators.",
+    "slow": "Find each letter by position, counting from the start."
+  }
+}

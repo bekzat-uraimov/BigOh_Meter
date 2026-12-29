@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "maximum-twin-sum-of-a-linked-list",
+  "number": 2130,
+  "title": "Maximum Twin Sum of a Linked List",
+  "method": "pairSum",
+  "kind": "function",
+  "params": [
+    {
+      "name": "head",
+      "type": "ListNode"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "head": [
+      [
+        2,
+        100000
+      ],
+      [
+        1,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    300,
+    600,
+    1200,
+    10000,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Reverse the second half",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Walk to each twin",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 1200
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Reverse the second half and add pairs.",
+    "slow": "Walk to the twin of every node."
+  }
+}

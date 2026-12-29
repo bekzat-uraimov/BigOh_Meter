@@ -1,0 +1,393 @@
+# The 388 popular problems outside the Top Interview 150.
+# id | types | returns, or returns>result | compare | unit | fast name | slow name | limits
+# Time and space labels come from the source data. "name; time; space" replaces them, and "-" keeps one.
+# labels.py turns a label into its cost model. A cost after "=" wins over that.
+# Limits: length ranges first, then the value range.
+8|string|int|exact|characters|One pass|Match every prefix|s 0..200
+485|int[]|int|exact|numbers|Running count|Extend every start|nums 1..100000 0..1
+1431|int[],int|bool[]|exact|kids|Find the maximum once|Compare with all others|candies 2..100 1..100; extraCandies 1..50
+38|int|string|exact|steps|Group equal digits|Cut digits off the front|n 1..30
+1929|int[]|int[]|exact|numbers|Join once|Add one by one|nums 1..1000 1..1000
+1470|int[],int|int[]|exact|pairs|Take one from each half|Shift into place|nums 2..1000 1..1000; n 1..500
+1108|string|string|exact|characters|One replace|Add one by one|address 7..15
+1920|int[]|int[]|exact|numbers|Two values in one cell|Copy the output each time|nums 1..1000 0..999
+1752|int[]|bool|exact|numbers|Count the drops|Test every rotation|nums 1..100 1..100
+709|string|string|exact|characters|Convert and join once|Search the alphabet|s 1..100
+2011|string[]|int|exact|operations|Read the middle character|Remove from the front|operations 1..100 3..3
+1662|string[],string[]|bool|exact|characters|Two letter generators|Find each letter by position|word1 1..1000 1..1000; word2 1..1000 1..1000
+459|string|bool|exact|characters|KMP failure table|Try every block length|s 1..10000
+657|string|bool|exact|moves|Count directions|Count for every move|moves 1..20000
+520|string|bool|exact|characters|Count capitals|Compare every pair|word 1..100
+1299|int[]|int[]|exact|numbers|Scan from the right|Maximum of every rest|arr 1..10000 1..100000
+65|string|bool|exact|characters|One pass with flags|Try every split|s 1..20
+1528|string,int[]|string|exact|characters|Write to its place|Search the index list|s 1..100; indices 1..100 0..99
+1550|int[]|bool|exact|numbers|Count the current run|Test every three|arr 1..1000 1..1000
+1704|string|bool|exact|characters|One balance|Cancel vowels by cutting|s 2..1000
+3110|string|int|exact|characters|Add neighbor differences|Cut the first letter|s 2..100
+2114|string[]|int|exact|sentences|Count spaces|Cut words off the front|sentences 1..100 1..100
+796|string,string|bool|exact|characters|KMP on the doubled text|Try every shift|s 1..100; goal 1..100
+896|int[]|bool|exact|numbers|One pass, two flags|Compare every pair|nums 1..100000 -100000..100000
+941|int[]|bool|exact|numbers|Walk up, then down|Test every top|arr 1..10000 0..10000
+283|int[]|void>arg:nums|exact|numbers|Swap into the next slot|Bubble zeros right|nums 1..10000 -2147483648..2147483647
+344|string[]|void>arg:s|exact|characters|Swap from both ends|Shift the last to its place|s 1..100000 1..1
+977|int[]|int[]|exact|numbers|Two pointers|Insertion sort|nums 1..10000 -10000..10000
+31|int[]|void>arg:nums|exact|numbers|Swap, reverse the tail|Try every permutation|nums 1..100 0..100
+1768|string,string|string|exact|characters|Collect and join once|Add to the front|word1 1..100; word2 1..100
+16|int[],int|int|custom:as_close|numbers|Sort, two pointers|Try every triple|nums 3..500 -1000..1000; target -10000..10000
+18|int[],int|int[][]|sorted_nested|numbers|Sort, two pointers|Try every four|nums 1..200 -1e9..1e9; target -1e9..1e9
+345|string|string|exact|characters|Two pointers|Take from a reversed list|s 1..300000
+557|string|string|exact|characters|Split, reverse, join|Add to the front|s 1..50000
+680|string|bool|exact|characters|Skip on a mismatch|Remove each letter|s 1..100000
+905|int[]|int[]|custom:by_parity|numbers|Swap evens forward|Bubble evens forward|nums 1..5000 0..5000
+443|string[]|int>prefix:chars|exact|characters|Read and write pointers|Shift after every run|chars 1..2000 1..1
+763|string|int[]|exact|characters|Last place of each letter|Test every cut|s 1..500
+2149|int[]|int[]|exact|numbers|Write to even and odd places|Pull the next sign forward|nums 2..200000 -100000..100000
+165|string,string|int|exact|characters|Read number by number|Split again for every part|version1 1..500; version2 1..500
+832|int[][]|int[][]|exact|cells|Swap and invert in place|Insert at the front|image 1..20 1..20 0..1
+1679|int[],int|int|exact|numbers|Count waiting partners|Search for a partner|nums 1..100000 1..1e9; k 1..1e9
+1089|int[]|void>arg:arr|exact|numbers|Write from the back|Shift for every zero|arr 1..10000 0..9
+881|int[],int|int|exact|people|Sort, pair the ends|Search the best partner|people 1..50000 1..30000; limit 1..30000
+2108|string[]|string|exact|words|Two pointers per word|Build every reversed word|words 1..100 1..100
+75|int[]|void>arg:nums|exact|numbers|Three pointers|Bubble sort|nums 1..300 0..2
+455|int[],int[]|int|exact|children|Sort both|Search for every cookie|g 1..30000 1..2147483647; s 0..30000 1..2147483647
+986|int[][],int[][]|int[][]|exact|intervals|Two pointers|Compare every pair|firstList 0..1000 2..2 0..1e9; secondList 0..1000 2..2 0..1e9
+239|int[],int|int[]|exact|numbers|Falling deque|Maximum of every window|nums 1..100000 -10000..10000; k 1..100000
+567|string,string|bool|exact|characters|Fixed window counts|Sort every window|s1 1..10000; s2 1..10000
+1004|int[],int|int|exact|numbers|Sliding window|Extend every start|nums 1..100000 0..1; k 0..100000
+424|string,int|int|exact|characters|Sliding window|Extend every start|s 1..100000; k 0..100000
+438|string,string|int[]|exact|characters|Fixed window counts|Sort every window|s 1..30000; p 1..30000
+643|int[],int|float|float|numbers|Slide the window sum|Sum every window|nums 1..100000 -10000..10000; k 1..100000
+658|int[],int,int|int[]|exact|numbers|Binary search the window|Take the closest k times|arr 1..10000 -10000..10000; k 1..10000; x -10000..10000
+1456|string,int|int|exact|characters|Slide a fixed window|Count every window|s 1..100000; k 1..100000
+904|int[]|int|exact|trees|Sliding window|Extend every start|fruits 1..100000 0..99999
+713|int[],int|int|exact|numbers|Shrinking window|Multiply from every start|nums 1..30000 1..1000; k 0..1000000
+187|string|string[]|sorted_list|characters|Set of windows|Search the rest|s 1..100000
+1423|int[],int|int|exact|cards|Swap left for right|Try left or right|cardPoints 1..100000 1..10000; k 1..100000
+930|int[],int|int|exact|numbers|Two sliding windows|Sum from every start|nums 1..30000 0..1; goal 0..30000
+1248|int[],int|int|exact|numbers|Count prefixes|Count from every start|nums 1..50000 1..100000; k 1..50000
+1358|string|int|exact|characters|Last place of each letter|Extend every start|s 3..50000
+594|int[]|int|exact|numbers|Count values|Scan for each value|nums 1..20000 -1e9..1e9
+992|int[],int|int|exact|numbers|Two sliding windows|Extend with a set|nums 1..20000 1..20000; k 1..20000
+1672|int[][]|int|exact|cells|Largest row sum|Compare all customers|accounts 1..50 1..50 1..100
+59|int|int[][]|exact|rows|Walk and turn|Rotate and add a row|n 1..20
+867|int[][]|int[][]|exact|cells|Read column by column|Rebuild rows every time|matrix 1..1000 1..1000 -1e9..1e9
+498|int[][]|int[]|exact|cells|Walk the diagonals|Scan for each diagonal|mat 1..10000 1..10000 -100000..100000
+1572|int[][]|int|exact|cells|Two cells per row|Check every cell|mat 1..100 1..100 1..100
+566|int[][],int,int|int[][]|exact|cells|Flatten and cut|Remove from the front|mat 1..100 1..100 -1000..1000; r 1..300; c 1..300
+766|int[][]|bool|exact|cells|Compare upper left|Compare whole diagonals|matrix 1..20 1..20 0..99
+2352|int[][]|int|exact|cells|Count rows as keys|Compare every pair|grid 1..200 1..200 1..100000
+217|int[]|bool|exact|numbers|Set|Compare every pair|nums 1..100000 -1e9..1e9
+41|int[]|int|exact|numbers|Place each value|Search for 1, 2, 3|nums 1..100000 -2147483648..2147483647
+771|string,string|int|exact|stones|Set of jewels|Compare every pair|jewels 1..50; stones 1..50
+448|int[]|int[]|exact|numbers|Mark by sign|Search every number|nums 1..100000 1..100000
+229|int[]|int[]|sorted_list|numbers|Two candidates|Count every value|nums 1..50000 -1e9..1e9
+1512|int[]|int|exact|numbers|Count earlier copies|Compare every pair|nums 1..100 1..100
+409|string|int|exact|letters|Count pairs|Remove from a list|s 1..2000
+442|int[]|int[]|sorted_list|numbers|Mark by sign|Compare with earlier ones|nums 1..100000 1..100000
+1207|int[]|bool|exact|numbers|Set of counts|Count with full scans|arr 1..1000 -1000..1000
+929|string[]|int|exact|emails|Normalize into a set|Search a list|emails 1..100 1..100
+2215|int[],int[]|int[][]|custom:same_groups|numbers|Two sets|Search the other list|nums1 1..1000 -1000..1000; nums2 1..1000 -1000..1000
+791|string,string|string|custom:in_order|letters|Count letters|Bubble sort|order 1..26; s 1..200
+1657|string,string|bool|exact|letters|Compare the counts|Count every position|word1 1..100000; word2 1..100000
+1832|string|bool|exact|characters|Set of letters|Scan for each letter|sentence 1..1000
+1002|string[]|string[]|sorted_list|words|Smallest counts|Remove shared letters|words 1..100 1..100
+1122|int[],int[]|int[]|exact|numbers|Counting sort|Bubble sort by position|arr1 1..1000 0..1000; arr2 1..1000 0..1000
+804|string[]|int|exact|words|Set of translations|Compare every pair|words 1..100 1..12
+846|int[],int|bool|exact|cards|Count, smallest first|Remove from a list|hand 1..10000 0..1e9; groupSize 1..10000
+454|int[],int[],int[],int[]|int|exact|numbers|Count sums of two|Try all four|nums1 1..200 -268435456..268435456; nums2 1..200 -268435456..268435456; nums3 1..200 -268435456..268435456; nums4 1..200 -268435456..268435456
+575|int[]|int|exact|candies|Set of kinds|Search a list|candyType 2..10000 -100000..100000
+2418|string[],int[]|string[]|exact|people|Sort pairs once|Bubble sort both|names 1..1000 1..20; heights 1..1000 1..100000
+884|string,string|string[]|sorted_list|characters|Count all words|Count with full scans|s1 1..200; s2 1..200
+1347|string,string|int|exact|letters|Count letters|Remove from a list|s 1..50000; t 1..50000
+299|string,string|string|exact|digits|One balance per digit|Remove from a list|secret 1..1000; guess 1..1000
+387|string|int|exact|letters|Count letters|Compare every pair|s 1..100000
+819|string,string[]|string|exact|characters|Split and count|Count with full scans|paragraph 1..1000; banned 0..100 1..10
+953|string[],string|bool|exact|words|Compare neighbors|Compare every pair|words 1..100 1..20; order 26..26
+1365|int[]|int[]|exact|numbers|Counts and prefix sums|Compare every pair|nums 2..500 0..100
+739|int[]|int[]|exact|days|Stack of waiting days|Scan forward|temperatures 1..100000 30..100
+496|int[],int[]|int[]|exact|numbers|Stack and map|Find and scan right|nums1 1..1000 0..10000; nums2 1..1000 0..10000
+394|string|string|exact|characters|Stack of parts|Replace the innermost|s 1..30
+1249|string|string|custom:fewest_removed|characters|Stack of open brackets|Remove one, scan again|s 1..100000
+844|string,string|bool|exact|characters|Compare from the end|Look ahead for each letter|s 1..200; t 1..200
+227|string|int|exact|characters|Hold the last product|Replace three tokens|s 1..300000
+735|int[]|int[]|exact|asteroids|Stack|Find one, start again|asteroids 2..10000 -1000..1000
+921|string|int|exact|brackets|Count unmatched|Remove pairs|s 1..1000
+402|string,int|string|exact|digits|Rising stack|Remove one digit, k times|num 1..100000; k 1..100000
+503|int[]|int[]|exact|numbers|Stack, read twice|Look around the circle|nums 1..10000 -1e9..1e9
+1021|string|string|exact|brackets|Track the depth|Measure depth every time|s 1..100000
+2390|string|string|exact|characters|Stack|Cut out each star|s 1..100000
+682|string[]|int|exact|operations|Stack of scores|Rebuild for each cancel|operations 1..1000 1..6
+1614|string|int|exact|characters|Running depth|Count before each place|s 1..100
+316|string|string|exact|letters|Greedy stack|Pick the smallest letter|s 1..10000
+853|int,int[],int[]|int|exact|cars|Sort by position|Compare every pair|target 1..1000000; position 1..100000 0..1000000; speed 1..100000 1..1000000
+1209|string,int|string|exact|characters|Stack with counts|Cut one group, start again|s 1..100000; k 2..10000
+1544|string|string|exact|characters|Stack|Cut one pair, start again|s 1..100
+581|int[]|int|exact|numbers|Running max and min|Compare every pair|nums 1..10000 -100000..100000
+1910|string,string|string|exact|characters|Stack with KMP|Cut and start again|s 1..1000; part 1..1000
+946|int[],int[]|bool|exact|numbers|Simulate the stack|Check the order of all|pushed 1..1000 0..1000; popped 1..1000 0..1000
+2000|string,string|string|exact|characters|Reverse a slice|Add to the front|word 1..250; ch 1..1
+84|int[]|int|exact|bars|Rising stack|Extend every start|heights 1..100000 0..10000
+1047|string|string|exact|characters|Stack|Cut one pair, start again|s 1..100000
+206|ListNode|ListNode|exact|nodes|Flip each pointer|Insert at the front|head 0..5000 -5000..5000
+234|ListNode|bool|exact|nodes|Reverse the second half|Walk to each mirror|head 1..100000 0..9
+160|SharedLists|ListNodeRef|exact|nodes|Two walkers switch|Check every pair|heads 3..3 0..30000 1..100000
+83|ListNode|ListNode|exact|nodes|Skip equal nodes|Search kept values|head 0..300 -100..100
+237|ListNodeInside|void>arg:node|exact|nodes|Copy the next node|Shift every value|node 2..1000 -1000..1000
+142|CyclicListNode|ListNodeRef|exact|nodes|Slow and fast|Search visited nodes|head 0..10000 -100000..100000
+24|ListNode|ListNode|exact|nodes|Relink each pair|Rebuild for every pair|head 0..100 0..100
+203|ListNode,int|ListNode|exact|nodes|Unlink in one pass|Restart after each removal|head 0..10000 1..50; val 0..50
+143|ListNode|void>arg:head|exact|nodes|Split, reverse, weave|Move the last node|head 1..50000 1..1000
+328|ListNode|ListNode|exact|nodes|Relink in one pass|Walk from the head|head 0..10000 -1000000..1000000
+445|ListNode,ListNode|ListNode|exact|digits|Two stacks|Walk to each digit|l1 1..100 0..9; l2 1..100 0..9
+1290|ListNode|int|exact|nodes|Shift and add|Count the nodes after|head 1..30 0..1
+147|ListNode|ListNode|exact|nodes|Insertion sort|Bubble sort|head 1..5000 -5000..5000
+2130|ListNode|int|exact|nodes|Reverse the second half|Walk to each twin|head 2..100000 1..100000
+1721|ListNode,int|ListNode|exact|nodes|Two pointers|Count from every node|head 1..100000 0..100; k 1..100000
+430|MultiNode|MultiNode|exact|nodes|Splice child lists|Join lists of nodes|head 0..2000 1..100000
+876|ListNode|ListNode|exact|nodes|Slow and fast|Count from every node|head 1..100 1..100
+2095|ListNode|ListNode|exact|nodes|Slow and fast|Shift every value|head 1..100000 1..100000
+94|TreeNode|int[]|exact|nodes|Stack|Join lists|root 0..100 -100..100
+144|TreeNode|int[]|exact|nodes|Stack|Join lists|root 0..100 -100..100
+543|TreeNode|int|exact|nodes|Return depth, keep best|Measure depth every time|root 1..10000 -100..100
+145|TreeNode|int[]|exact|nodes|Reversed walk|Join lists|root 0..100 -100..100
+111|TreeNode|int|exact|nodes|Breadth first|Save every path|root 0..100000 -1000..1000
+116|NextTreeNode|NextTreeNode|exact|nodes|Use the level above|Collect each depth|root 0..4095 -1000..1000
+572|TreeNode,TreeNode|bool|exact|nodes|Text and KMP|Compare at every node|root 1..2000 -10000..10000; subRoot 1..1000 -10000..10000
+113|TreeNode,int|int[][]|sorted_list|nodes|One shared path|Copy every path|root 0..5000 -1000..1000; targetSum -1000..1000
+257|TreeNode|string[]|sorted_list|nodes|One shared path|Return lists of paths|root 1..100 -100..100
+617|TreeNode,TreeNode|TreeNode|exact|nodes|Add into the first tree|Map of path texts|root1 0..2000 -10000..10000; root2 0..2000 -10000..10000
+107|TreeNode|int[][]|exact|nodes|Level by level|Collect each depth|root 0..2000 -1000..1000
+1448|TreeNode|int|exact|nodes|Pass the maximum down|Copy the path|root 1..100000 -10000..10000
+404|TreeNode|int|exact|nodes|Tell each child its side|Save path texts|root 1..1000 -1000..1000
+437|TreeNode,int|int|exact|nodes|Prefix sums on the path|Search from every node|root 0..1000 -1e9..1e9; targetSum -1000..1000
+872|TreeNode,TreeNode|bool|exact|nodes|Two leaf generators|Join leaf lists|root1 1..200 0..200; root2 1..200 0..200
+863|TreeNode,TreeNodeRef,int|int[]|sorted_list|nodes|Parent links and search|Compare every path|root 1..500 0..500; target 0..500; k 0..1000
+662|TreeNode|int|exact|nodes|Number each position|Path text per node|root 1..3000 -100..100
+515|TreeNode|int[]|exact|nodes|One maximum per depth|Collect each depth|root 0..10000 -2147483648..2147483647
+589|NaryNode|int[]|exact|nodes|Stack|Join lists|root 0..10000 0..10000
+590|NaryNode|int[]|exact|nodes|Reversed walk|Join lists|root 0..10000 0..10000
+429|NaryNode|int[][]|exact|nodes|Level by level|Collect each depth|root 0..10000 0..10000
+559|NaryNode|int|exact|nodes|Count the levels|Copy every path|root 0..10000 0..10000
+337|TreeNode|int|exact|nodes|Two values per node|Recursion without memory|root 1..10000 0..10000
+513|TreeNode|int|exact|nodes|Breadth first|Collect each depth|root 1..10000 -2147483648..2147483647
+1302|TreeNode|int|exact|nodes|Breadth first|Collect each depth|root 1..10000 1..100
+1110|TreeNode,int[]|TreeNode[]|sorted_list|nodes|Cut on the way up|Search for each value|root 1..1000 1..1000; to_delete 1..1000 1..1000
+1026|TreeNode|int|exact|nodes|Pass down min and max|Compare with all below|root 2..5000 0..100000
+606|TreeNode|string|exact|nodes|Collect and join once|Copy pieces at every node|root 1..10000 -1000..1000
+654|int[]|TreeNode|exact|numbers|Falling stack|Find maximum and slice|nums 1..1000 0..1000
+110|TreeNode|bool|exact|nodes|Compute the height once|Measure height every time|root 0..5000 -10000..10000
+987|TreeNode|int[][]|exact|nodes|Sort all nodes|Walk for every column|root 1..1000 0..1000
+1161|TreeNode|int|exact|nodes|Breadth first|Sum each depth|root 1..10000 -100000..100000
+235|TreeNode,TreeNodeRef,TreeNodeRef|TreeNodeRef|exact|nodes|Walk down to the split|Search the whole tree|root 2..100000 -1e9..1e9; p -1e9..1e9; q -1e9..1e9
+938|TreeNode,int,int|int|exact|nodes|Skip outside branches|Visit every node|root 1..20000 1..100000; low 1..100000; high 1..100000
+700|TreeNode,int|TreeNode|exact|nodes|Go left or right|Search the whole tree|root 1..5000 1..10000000; val 1..10000000
+96|int|int|exact|n|Catalan formula|Try every root|n 1..19
+701|TreeNode,int|TreeNode|custom:bst_with|nodes|Walk to the empty place|Rebuild the tree|root 0..10000 -100000000..100000000; val -100000000..100000000
+653|TreeNode,int|bool|exact|nodes|Set|Compare every pair|root 1..10000 -10000..10000; k -100000..100000
+109|ListNode|TreeNode|custom:balanced_bst|nodes|Build in order|Walk to every middle|head 0..20000 -100000..100000
+99|TreeNode|void>arg:root|exact|nodes|Morris walk|List and bubble sort|root 2..1000 -2147483648..2147483647
+1008|int[]|TreeNode|exact|numbers|Upper limit per subtree|Split the list|preorder 1..100 1..1000
+501|TreeNode|int[]|sorted_list|nodes|In-order runs|Count every value|root 1..10000 -100000..100000
+538|TreeNode|TreeNode|exact|nodes|Running sum from the right|Sum greater values|root 0..10000 -10000..10000
+95|int|TreeNode[]|sorted_list|n|Share subtrees|Insert every order|n 1..8
+450|TreeNode,int|TreeNode|custom:bst_without|nodes|Move the left subtree|Rebuild the tree|root 0..10000 -100000..100000; key -100000..100000
+994|int[][]|int|exact|cells|Breadth first|Scan every minute|grid 1..10 1..10 0..2
+547|int[][]|int|exact|cells|Depth first|Spread the smallest label|isConnected 1..200 1..200 0..1
+695|int[][]|int|exact|cells|Flood fill once|Fill from every cell|grid 1..50 1..50 0..1
+787|int,int[][],int,int,int|int|exact|cities|Bellman-Ford|Try every route|n 1..100; flights 0..4950 3..3 0..10000; src 0..99; dst 0..99; k 0..99
+785|int[][]|bool|exact|nodes|Color with two colors|Try every split|graph 1..100 0..99 0..99
+463|int[][]|int|exact|cells|Count shared sides|Search a list of cells|grid 1..100 1..100 0..1
+1091|int[][]|int|exact|cells|Breadth first|Improve until stable|grid 1..100 1..100 0..1
+743|int[][],int,int|int|exact|nodes|Dijkstra|Bellman-Ford|times 1..6000 3..3 0..100; n 1..100; k 1..100
+841|int[][]|bool|exact|rooms|Depth first|Rescan all rooms|rooms 2..1000 0..1000 0..999
+417|int[][]|int[][]|sorted_list|cells|Climb from both oceans|Flow from every cell|heights 1..200 1..200 0..100000
+684|int[][]|int[]|exact|nodes|Union-find|Search for a path|edges 3..1000 2..2 1..1000
+721|string[][]|string[][]|sorted_list|accounts|Union-find|Merge until stable|accounts 1..1000 2..10 1..30
+332|string[][]|string[]|exact|tickets|Hierholzer|Backtrack|tickets 1..300 2..2 3..3
+802|int[][]|int[]|exact|nodes|Color search|Rescan until stable|graph 1..10000 0..10000 0..9999
+310|int,int[][]|int[]|sorted_list|nodes|Peel the leaves|Measure every height|n 1..20000; edges 0..19999 2..2 0..19999
+1791|int[][]|int|exact|nodes|First two edges|Count every edge|edges 2..99999 2..2 1..100000
+1584|int[][]|int|exact|points|Prim with an array|Scan every pair|points 1..1000 2..2 -1000000..1000000
+1631|int[][]|int|exact|cells|Dijkstra|Improve until stable|heights 1..100 1..100 1..1000000
+752|string[],string|int|exact|dead ends|Search from both ends|One-sided search|deadends 1..500 4..4; target 4..4
+827|int[][]|int|exact|cells|Label islands|Try every zero|grid 1..500 1..500 0..1
+947|int[][]|int|exact|stones|Union-find|Compare with every stone|stones 1..1000 2..2 0..10000
+1514|int,int[][],float[],int,int|float|float|nodes|Dijkstra|Bellman-Ford|n 2..10000; edges 0..20000 2..2 0..9999; succProb 0..20000 0..1; start_node 0..9999; end_node 0..9999
+1020|int[][]|int|exact|cells|Sink border land|Search from every cell|grid 1..500 1..500 0..1
+329|int[][]|int|exact|cells|Peel in order|Search without memory|matrix 1..200 1..200 0..2147483647
+733|int[][],int,int,int|int[][]|exact|cells|Depth first|Scan until stable|image 1..50 1..50 0..65535; sr 0..49; sc 0..49; color 0..65535
+997|int,int[][]|int|exact|people|Count trust|Check every person|n 1..1000; trust 0..10000 2..2 1..1000
+1971|int,int[][],int,int|bool|exact|nodes|Depth first|Scan until stable|n 1..200000; edges 0..200000 2..2 0..199999; source 0..199999; destination 0..199999
+140|string,string[]|string[]|sorted_list|characters|Remember each start|Try every set of cuts|s 1..20; wordDict 1..1000 1..10
+692|string[],int|string[]|exact|words|Count and sort|Count with full scans|words 1..500 1..10; k 1..500
+1268|string[],string|string[][]|exact|products|Sort and binary search|Filter for every prefix|products 1..1000 1..3000; searchWord 1..1000
+386|int|int[]|exact|n|Step to the next|Insert each number|n 1..50000
+78|int[]|int[][]|sorted_nested|numbers|Backtrack|Grow and remove repeats|nums 1..10 -10..10
+40|int[],int|int[][]|sorted_nested|numbers|Sort and backtrack|Test every subset|candidates 1..100 1..50; target 1..30
+90|int[]|int[][]|sorted_nested|numbers|Extend the newest|Build all, use a set|nums 1..10 -10..10
+131|string|string[][]|sorted_list|characters|Backtrack with a table|Try every set of cuts|s 1..16
+47|int[]|int[][]|sorted_list|numbers|Backtrack over counts|All orders in a set|nums 1..8 -10..10
+51|int|string[][]|sorted_list|n|Backtrack with bitmasks|Check every order|n 1..9
+494|int[],int|int|exact|numbers|Count subset sums|Try both signs|nums 1..20 0..1000; target -1000..1000
+37|string[][]|void>arg:board|custom:solved_board|cells|Fill the tightest cell|Fill cell by cell|board 9..9 9..9 1..1
+216|int,int|int[][]|sorted_nested|numbers to pick|Stop when too large|Try every sequence|k 2..9; n 1..60
+797|int[][]|int[][]|sorted_list|nodes|One shared path|Test every subset|graph 2..15 0..14 0..14
+93|string|string[]|sorted_list|characters|Three dots|Try every three places|s 1..20
+301|string|string[]|sorted_list|characters|Remove only what is needed|Test every subset|s 1..25
+784|string|string[]|sorted_list|characters|Extend every word|Try both cases|s 1..12
+89|int|int[]|custom:gray_code|bits|XOR formula|Search a path|n 1..16
+126|string,string,string[]|string[][]|sorted_list|words|Levels with parents|Search whole paths|beginWord 1..5; endWord 1..5; wordList 1..500 1..5
+509|int|int|exact|n|Two variables|Plain recursion|n 0..30
+118|int|int[][]|exact|rows|Row from the row above|Compute every value|numRows 1..30
+152|int[]|int|exact|numbers|Track max and min|Multiply from every start|nums 1..20000 -10..10
+746|int[]|int|exact|steps|Last two costs|Plain recursion|cost 2..1000 0..999
+338|int|int[]|exact|n|Reuse half the number|Count bits each time|n 0..100000
+416|int[]|bool|exact|numbers|Bitset of sums|Take or skip|nums 1..200 1..100
+10|string,string|bool|exact|characters|One DP row|Try every use of a star|s 1..20; p 1..20
+119|int|int[]|exact|row|From the value before|Recursion per value|rowIndex 0..33
+213|int[]|int|exact|houses|Two passes|Plain recursion|nums 1..100 0..1000
+647|string|int|exact|characters|Manacher|Test every substring|s 1..1000
+279|int|int|exact|n|Number theory|DP over all numbers|n 1..10000
+1137|int|int|exact|n|Three variables|Plain recursion|n 0..37
+32|string|int|exact|brackets|Count from both sides|Extend every start|s 0..30000
+518|int,int[]|int|exact|amount|One coin at a time|Recursion|amount 0..5000; coins 1..300 1..5000
+435|int[][]|int|exact|intervals|Sort by end|Longest chain DP|intervals 1..100000 2..2 -50000..50000
+542|int[][]|int[][]|exact|cells|Breadth first from zeros|Check every zero|mat 1..10000 1..10000 0..1
+44|string,string|bool|exact|characters|Return to the last star|Try every length|s 0..2000; p 0..2000
+309|int[]|int|exact|days|Three states|Try all choices|prices 1..5000 0..1000
+516|string|int|exact|characters|One DP row|Recursion on both ends|s 1..1000
+85|string[][]|int|exact|cells|Histogram stack|Extend from every corner|matrix 1..200 1..200 1..1
+931|int[][]|int|exact|cells|Row by row|Try all three choices|matrix 1..100 1..100 -100..100
+115|string,string|int|exact|characters|One DP row|Use or skip each letter|s 1..1000; t 1..1000
+377|int[],int|int|exact|target|DP over totals|Plain recursion|nums 1..200 1..1000; target 1..1000
+410|int[],int|int|exact|numbers|Binary search the sum|DP over the last cut|nums 1..1000 0..1000000; k 1..50
+264|int|int|exact|n|Three pointers|Test every number|n 1..1690
+678|string|bool|exact|characters|Lowest and highest open|Try all three meanings|s 1..100
+1048|string[]|int|exact|words|Remove a letter, look up|Compare every pair|words 1..1000 1..16
+983|int[],int[]|int|exact|days|Queues of valid tickets|Try all three tickets|days 1..365 1..365; costs 3..3 1..1000
+1493|int[]|int|exact|numbers|Sliding window|Remove each and count|nums 1..100000 0..1
+343|int|int|exact|n|Use threes|Try every first part|n 2..58
+1235|int[],int[],int[]|int|exact|jobs|Sort, binary search|Scan earlier jobs|startTime 1..50000 1..1e9; endTime 1..50000 1..1e9; profit 1..50000 1..10000
+312|int[]|int|exact|balloons|Last balloon DP|Try every first balloon|nums 1..300 0..100
+907|int[]|int|exact|numbers|Stack of ranges|Extend every start|arr 1..30000 1..30000
+241|string|int[]|sorted_list|numbers|Remember each part|Split without memory|expression 1..20
+1277|int[][]|int|exact|cells|Largest square here|Grow every square|matrix 1..300 1..300 0..1
+132|string|int|exact|characters|Expand every center|Try every prefix|s 1..2000
+413|int[]|int|exact|numbers|Count slices ending here|Extend every start|nums 1..5000 -1000..1000
+718|int[],int[]|int|exact|numbers|One DP row|Extend every pair|nums1 1..1000 0..100; nums2 1..1000 0..100
+1155|int,int,int|int|exact|dice|Sliding window DP|Try every roll|n 1..30; k 1..30; target 1..1000
+583|string,string|int|exact|characters|One DP row|Delete from either word|word1 1..500; word2 1..500
+1025|int|bool|exact|n|Even or odd|DP over all numbers|n 1..1000
+62|int,int|int|exact|rows|One combination|Recursion|m 1..100; n 1..100
+91|string|int|exact|digits|Last two counts|Plain recursion|s 1..100
+368|int[]|int[]|custom:divisible_subset|numbers|Sort, DP with links|Take or skip|nums 1..1000 1..2e9
+673|int[]|int|exact|numbers|Fenwick tree|DP over earlier values|nums 1..2000 -1000000..1000000
+714|int[],int|int|exact|days|Two states|Try every buy day|prices 1..50000 1..49999; fee 0..49999
+740|int[]|int|exact|numbers|House robber on values|Take or skip|nums 1..20000 1..10000
+1143|string,string|int|exact|characters|One DP row|Plain recursion|text1 1..1000; text2 1..1000
+268|int[]|int|exact|numbers|Compare the sums|Search every number|nums 1..10000 0..10000
+704|int[],int|int|exact|numbers|Binary search|Linear scan|nums 1..10000 -10000..10000; target -10000..10000
+278|int,BadVersion|int|exact|versions|Binary search|Check one by one|n 1..2147483647; bad 1..2147483647
+349|int[],int[]|int[]|sorted_list|numbers|Two sets|Search the other list|nums1 1..1000 0..1000; nums2 1..1000 0..1000
+350|int[],int[]|int[]|sorted_list|numbers|Count one list|Remove from a copy|nums1 1..1000 0..1000; nums2 1..1000 0..1000
+240|int[][],int|bool|exact|cells|Staircase walk|Check every cell|matrix 1..300 1..300 -1e9..1e9; target -1e9..1e9
+875|int[],int|int|exact|piles|Binary search the speed|Try every speed|piles 1..10000 1..1e9; h 1..1e9
+852|int[]|int|exact|numbers|Binary search the slope|Walk to the top|arr 3..100000 0..1000000
+81|int[],int|bool|exact|numbers|Binary search|Linear scan|nums 1..5000 -10000..10000; target -10000..10000
+540|int[]|int|exact|numbers|Binary search on pairs|XOR everything|nums 1..100000 0..100000
+374|int,GuessPick|int|exact|n|Binary search|Guess in order|n 1..2147483647; pick 1..2147483647
+367|int|bool|exact|value|Binary search|Try every root|num 1..2147483647
+1539|int[],int|int|exact|numbers|Binary search the gaps|Count up and search|arr 1..1000 1..1000; k 1..1000
+1011|int[],int|int|exact|packages|Binary search the load|Try every load|weights 1..50000 1..500; days 1..50000
+1346|int[]|bool|exact|numbers|Set|Compare every pair|arr 2..500 -1000..1000
+441|int|int|exact|coins|Square root formula|Build row by row|n 1..2147483647
+154|int[]|int|exact|numbers|Binary search|Scan every value|nums 1..5000 -5000..5000
+1351|int[][]|int|exact|cells|Staircase walk|Check every cell|grid 1..100 1..100 -100..100
+633|int|bool|exact|c|Two pointers|Try every pair|c 0..2147483647
+532|int[],int|int|exact|numbers|Count values|Collect pairs in a set|nums 1..10000 -10000000..10000000; k 0..10000000
+1283|int[],int|int|exact|numbers|Binary search the divisor|Try every divisor|nums 1..50000 1..1000000; threshold 1..1000000
+1482|int[],int,int|int|exact|flowers|Binary search the day|Test every day|bloomDay 1..100000 1..1e9; m 1..1000000; k 1..100000
+315|int[]|int[]|exact|numbers|Merge sort count|Compare every pair|nums 1..100000 -10000..10000
+287|int[]|int|exact|numbers|Cycle detection|Compare every pair|nums 2..100001 1..100000
+744|string[],string|string|exact|letters|Binary search|Linear scan|letters 2..10000 1..1; target 1..1
+347|int[],int|int[]|custom:top_counts|numbers|Buckets by count|Count with full scans|nums 1..100000 -10000..10000; k 1..100000
+973|int[][],int|int[][]|custom:nearest|points|Quickselect|Take the nearest k times|points 1..10000 2..2 -10000..10000; k 1..10000
+912|int[]|int[]|exact|numbers|Merge sort|Bubble sort|nums 1..50000 -50000..50000
+621|string[],int|int|exact|tasks|Formula|Simulate every interval|tasks 1..10000 1..1; n 0..100
+1046|int[]|int|exact|stones|Heap|Sort every time|stones 1..30 1..1000
+378|int[][],int|int|exact|cells|Binary search the value|Remove the minimum k times|matrix 1..300 1..300 -1e9..1e9; k 1..90000
+767|string|string|custom:reorganized|letters|Fill even places first|Recount for every letter|s 1..500
+1464|int[]|int|exact|numbers|Track the two largest|Try every pair|nums 2..500 1..1000
+1337|int[][],int|int[]|exact|cells|Binary search each row|Count all rows k times|mat 2..100 2..100 0..1; k 1..100
+506|int[]|string[]|exact|athletes|Sort the indexes|Count higher scores|score 1..10000 0..1000000
+451|string|string|custom:by_frequency|characters|Count and write blocks|Take the most common|s 1..500000
+231|int|bool|exact|value|One bit test|Multiply by two|n -2147483648..2147483647
+29|int,int|int|exact|quotient|Subtract shifted copies|Subtract one at a time|dividend -2147483648..2147483647; divisor -2147483648..2147483647
+389|string,string|string|exact|letters|XOR all letters|Count with full scans|s 0..1000; t 1..1001
+342|int|bool|exact|value|Bit test|Multiply by four|n -2147483648..2147483647
+1342|int|int|exact|value|Count the bits|Simulate every step|num 0..1000000
+461|int,int|int|exact|value|XOR and clear bits|Compare binary texts|x 0..2147483647; y 0..2147483647
+371|int,int|int|exact|value|XOR and carry|One unit at a time|a -1000..1000; b -1000..1000
+645|int[]|int[]|exact|numbers|Mark by sign|Count every number|nums 2..10000 1..10000
+260|int[]|int[]|sorted_list|numbers|XOR and split by a bit|Count every value|nums 2..30000 -2147483648..2147483647
+476|int|int|exact|value|XOR with a mask|Flip the binary text|num 1..2147483647
+1930|string|int|exact|characters|First and last places|Match around each middle|s 3..100000
+7|int|int|exact|value|Pop and push digits|Digit list and powers|x -2147483648..2147483647
+412|int|string[]|exact|n|Test 15, 3, 5|Search lists of multiples|n 1..10000
+204|int|int|exact|n|Sieve|Trial division|n 0..5000000
+326|int|bool|exact|value|Divide 3^19|Multiply by three|n -2147483648..2147483647
+1295|int[]|int|exact|numbers|Count digits by division|Count up to each number|nums 1..500 1..100000
+258|int|int|exact|value|Remainder by 9|Sum the digits|num 0..2147483647
+43|string,string|string|exact|digits|Digit array|Add text again and again|num1 1..200; num2 1..200
+415|string,string|string|exact|digits|Add from the right|Recompute every carry|num1 1..10000; num2 1..10000
+171|string|int|exact|characters|Read as base 26|Count through all titles|columnTitle 1..7
+1071|string,string|string|exact|characters|Prefix of gcd length|Test every prefix|str1 1..1000; str2 1..1000
+263|int|bool|exact|value|Divide out 2, 3, 5|Factor fully|n -2147483648..2147483647
+168|int|string|exact|column|Base 26 digits|Count through all titles|columnNumber 1..2147483647
+1281|int|int|exact|value|One pass over digits|Cut digits off a text|n 1..100000
+60|int,int|string|exact|n|Factorial base|Step through the orders|n 1..9; k 1..362880
+670|int|int|exact|value|Last place of each digit|Try every swap|num 0..100000000
+292|int|bool|exact|stones|Multiple of 4|DP over every heap|n 1..2147483647
+1903|string|string|exact|digits|Find the last odd digit|Cut digits off the end|num 1..100000
+628|int[]|int|exact|numbers|Largest three, smallest two|Try every triple|nums 3..10000 -1000..1000
+1822|int[]|int|exact|numbers|Flip a sign|Multiply everything|nums 1..1000 -100..100
+1523|int,int|int|exact|numbers in the range|Formula|Test every number|low 0..1e9; high 0..1e9
+1492|int,int|int|exact|value|Factors in pairs|Test every number|n 1..1000; k 1..1000
+507|int|bool|exact|value|Divisors in pairs|Test every number|num 1..100000000
+273|int|string|exact|value|Three digits at a time|Subtract one unit at a time|num 0..2147483647
+1480|int[]|int[]|exact|numbers|Running total|Sum from the start|nums 1..1000 -1000000..1000000
+560|int[],int|int|exact|numbers|Prefix sums in a map|Sum from every start|nums 1..20000 -1000..1000; k -10000000..10000000
+724|int[]|int|exact|numbers|Running left sum|Sum both sides|nums 1..10000 -1000..1000
+523|int[],int|bool|exact|numbers|Prefix remainders|Sum from every start|nums 1..100000 0..1e9; k 1..2147483647
+1732|int[]|int|exact|points|Running height|Sum every prefix|gain 1..100 -100..100
+525|int[]|int|exact|numbers|First place of a balance|Extend every start|nums 1..100000 0..1
+974|int[],int|int|exact|numbers|Count remainders|Sum from every start|nums 1..30000 -10000..10000; k 2..10000
+1422|string|int|exact|characters|Move the cut|Count both sides|s 2..500
+605|int[],int|bool|exact|places|Greedy from the left|Rescan for each flower|flowerbed 1..20000 0..1; n 0..20000
+334|int[]|bool|exact|numbers|Two smallest values|Look left and right|nums 1..500000 -2147483648..2147483647
+179|int[]|string|exact|numbers|Sort by joined order|Bubble sort|nums 1..100 0..1e9
+561|int[]|int|exact|numbers|Counting sort|Remove the two smallest|nums 2..20000 -10000..10000
+860|int[]|bool|exact|customers|Count the bills|Replay every customer|bills 1..100000 5..20
+1710|int[][],int|int|exact|box types|Buckets by units|Remove the best type|boxTypes 1..1000 2..2 1..1000; truckSize 1..1000000
+1221|string|int|exact|characters|Count zero balances|Count every prefix|s 2..1000
+297|TreeNode|TreeNode|exact|nodes|Text and an iterator|Remove the first item|root 0..10000 -1000..1000
+225||void|exact|calls|One rotated queue|Two queues|calls 1..100
+703|int,int[]|void|exact|calls|Heap of k values|Sort after every add|calls 1..10000
+303|int[]|void|exact|calls|Prefix sums|Add the range each time|calls 1..10000
+706||void|exact|calls|Buckets|One list of pairs|calls 1..10000
+981||void|exact|calls|Binary search per key|Scan all entries|calls 1..200000
+705||void|exact|calls|Buckets|One plain list|calls 1..10000
+341|NestedInteger[]|int[]|exact|items|Stack of items|Walk from the start|nestedList 1..500
+901||void|exact|calls|Stack of spans|Walk back every time|calls 1..10000
+304|int[][]|void|exact|calls|2D prefix sums|Add every cell each time|calls 1..10000
+622|int|void|exact|calls|Ring buffer|Copy a list each time|calls 1..3000
+729||void|exact|calls|Binary search|Check every booking|calls 1..1000
+933||void|exact|calls|Queue|Count every call|calls 1..10000
+707||void|exact|calls|Doubly linked|Singly linked|calls 1..2000
+1603|int,int,int|void|exact|calls|Three counters|List of parked cars|calls 1..1000
+232||void|exact|calls|Move only when empty|Move for each push|calls 1..100
+414|int[]|int|exact|numbers|Keep three values|Search, then sort|nums 1..10000 -2147483648..2147483647
+1051|int[]|int|exact|students|Counting sort|Bubble sort|heights 1..100 1..100
+937|string[]|string[]|exact|logs|One sort with a key|Insert into place|logs 1..100 3..100
+1491|int[]|float|float|salaries|One pass|Compare every pair|salary 3..100 1000..1000000
+406|int[][]|int[][]|exact|people|Tallest first|Pick who fits next|people 1..2000 2..2 0..1000000

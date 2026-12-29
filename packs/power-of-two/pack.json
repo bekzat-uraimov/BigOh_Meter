@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "power-of-two",
+  "number": 231,
+  "title": "Power of Two",
+  "method": "isPowerOfTwo",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "value",
+  "limits": {
+    "n": [
+      [
+        -2147483648,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    2147483647
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "One bit test",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(1)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Multiply by two",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(log n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "A power of two has one set bit.",
+    "slow": "Multiply by two until reaching n."
+  },
+  "noGrowth": "The input is a single number."
+}

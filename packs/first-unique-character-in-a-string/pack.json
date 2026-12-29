@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "first-unique-character-in-a-string",
+  "number": 387,
+  "title": "First Unique Character in a String",
+  "method": "firstUniqChar",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "letters",
+  "limits": {
+    "s": [
+      [
+        1,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    270,
+    550,
+    1100,
+    10000,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Count letters",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(26)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Compare every pair",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 1100
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Count letters, then find the first single one.",
+    "slow": "Compare each letter with all the others."
+  }
+}

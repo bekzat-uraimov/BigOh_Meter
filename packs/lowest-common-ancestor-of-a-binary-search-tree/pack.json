@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+  "number": 235,
+  "title": "Lowest Common Ancestor of a Binary Search Tree",
+  "method": "lowestCommonAncestor",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    },
+    {
+      "name": "p",
+      "type": "TreeNodeRef"
+    },
+    {
+      "name": "q",
+      "type": "TreeNodeRef"
+    }
+  ],
+  "returns": "TreeNodeRef",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        2,
+        100000
+      ],
+      [
+        -1000000000.0,
+        1000000000.0
+      ]
+    ],
+    "p": [
+      [
+        -1000000000.0,
+        1000000000.0
+      ]
+    ],
+    "q": [
+      [
+        -1000000000.0,
+        1000000000.0
+      ]
+    ]
+  },
+  "sizes": [
+    1200,
+    2500,
+    5000,
+    22000,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Walk down to the split",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(h)",
+      "space": "O(1)",
+      "cost": {
+        "time": "log2(n)",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Search the whole tree",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n)",
+      "space": "O(h)",
+      "cost": {
+        "time": "n",
+        "space": "log2(n)"
+      },
+      "maxSize": 5000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Walk down until p and q split.",
+    "slow": "Ignore the search order and look through the whole tree."
+  }
+}

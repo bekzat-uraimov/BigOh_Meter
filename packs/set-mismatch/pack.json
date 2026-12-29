@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "set-mismatch",
+  "number": 645,
+  "title": "Set Mismatch",
+  "method": "findErrorNums",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int[]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        2,
+        10000
+      ],
+      [
+        1,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    370,
+    750,
+    1500,
+    3800,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Mark by sign",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Count every number",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 1500
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Mark values by sign; one index is hit twice and one never.",
+    "slow": "Count every number with a full scan."
+  }
+}

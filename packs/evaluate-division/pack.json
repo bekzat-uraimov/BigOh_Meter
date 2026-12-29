@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "evaluate-division",
+  "number": 399,
+  "title": "Evaluate Division",
+  "method": "calcEquation",
+  "kind": "function",
+  "params": [
+    {
+      "name": "equations",
+      "type": "string[][]"
+    },
+    {
+      "name": "values",
+      "type": "float[]"
+    },
+    {
+      "name": "queries",
+      "type": "string[][]"
+    }
+  ],
+  "returns": "float[]",
+  "result": "return",
+  "compare": "float",
+  "unit": "equations",
+  "limits": {
+    "equations": [
+      [
+        1,
+        20
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    "values": [
+      [
+        1,
+        20
+      ],
+      [
+        0,
+        20
+      ]
+    ],
+    "queries": [
+      [
+        1,
+        20
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        5
+      ]
+    ]
+  },
+  "sizes": [
+    20
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Union-find",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(E + Q)",
+      "space": "O(V)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Rescan equations",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(Q * V * E)",
+      "space": "O(V)",
+      "cost": {
+        "time": "n**3",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Union-find that stores each variable's ratio to its root.",
+    "slow": "For each query, scan all equations again and again to spread known values."
+  },
+  "noGrowth": "There are at most 20 equations."
+}

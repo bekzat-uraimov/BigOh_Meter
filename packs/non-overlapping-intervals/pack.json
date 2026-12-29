@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "non-overlapping-intervals",
+  "number": 435,
+  "title": "Non-overlapping Intervals",
+  "method": "eraseOverlapIntervals",
+  "kind": "function",
+  "params": [
+    {
+      "name": "intervals",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "intervals",
+  "limits": {
+    "intervals": [
+      [
+        1,
+        100000
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        -50000,
+        50000
+      ]
+    ]
+  },
+  "sizes": [
+    60,
+    120,
+    240,
+    2400,
+    25000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Sort by end",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Longest chain DP",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 240
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Sort by end, keep every interval that fits.",
+    "slow": "DP: the longest chain that ends at each interval."
+  }
+}

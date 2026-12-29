@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "number-of-recent-calls",
+  "number": 933,
+  "title": "Number of Recent Calls",
+  "method": "RecentCounter",
+  "kind": "design",
+  "params": [],
+  "returns": "void",
+  "result": "return",
+  "compare": "exact",
+  "unit": "calls",
+  "limits": {
+    "calls": [
+      [
+        1,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    270,
+    550,
+    1100,
+    3300,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Queue",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(1) per call",
+      "space": "O(3000)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Count every call",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n) per call",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 1100
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Queue that drops old calls.",
+    "slow": "Keep every call and count the recent ones."
+  }
+}

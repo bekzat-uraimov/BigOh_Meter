@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "combination-sum-iii",
+  "number": 216,
+  "title": "Combination Sum III",
+  "method": "combinationSum3",
+  "kind": "function",
+  "params": [
+    {
+      "name": "k",
+      "type": "int"
+    },
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "int[][]",
+  "result": "return",
+  "compare": "sorted_nested",
+  "unit": "numbers to pick",
+  "limits": {
+    "k": [
+      [
+        2,
+        9
+      ]
+    ],
+    "n": [
+      [
+        1,
+        60
+      ]
+    ]
+  },
+  "sizes": [
+    5
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Stop when too large",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(C(9, k))",
+      "space": "O(output)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every sequence",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(9^k)",
+      "space": "O(output)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Backtrack with a stop when the sum is too large.",
+    "slow": "Try every sequence of k digits and keep the rising ones."
+  },
+  "noGrowth": "There are only nine digits to pick from."
+}

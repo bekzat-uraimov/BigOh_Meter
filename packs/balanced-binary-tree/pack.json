@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "balanced-binary-tree",
+  "number": 110,
+  "title": "Balanced Binary Tree",
+  "method": "isBalanced",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        0,
+        5000
+      ],
+      [
+        -10000,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    1200,
+    2500,
+    5000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Compute the height once",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(h)",
+      "cost": {
+        "time": "n",
+        "space": "log2(n)"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Measure height every time",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n log n)",
+      "space": "O(h)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "log2(n)"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Send the height up, or -1 as soon as a side is unbalanced.",
+    "slow": "Measure heights again at every node."
+  }
+}

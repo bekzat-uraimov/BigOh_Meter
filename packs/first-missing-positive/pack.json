@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "first-missing-positive",
+  "number": 41,
+  "title": "First Missing Positive",
+  "method": "firstMissingPositive",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        100000
+      ],
+      [
+        -2147483648,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    600,
+    1200,
+    2400,
+    15000,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Place each value",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Search for 1, 2, 3",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 2400
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Put every value x at index x - 1.",
+    "slow": "Search the list for 1, 2, 3 and so on."
+  }
+}

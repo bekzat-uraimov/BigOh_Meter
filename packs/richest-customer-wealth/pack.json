@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "richest-customer-wealth",
+  "number": 1672,
+  "title": "Richest Customer Wealth",
+  "method": "maximumWealth",
+  "kind": "function",
+  "params": [
+    {
+      "name": "accounts",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "accounts": [
+      [
+        1,
+        50
+      ],
+      [
+        1,
+        50
+      ],
+      [
+        1,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    144,
+    625,
+    2500
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Largest row sum",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Compare all customers",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(m^2 * n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**1.5",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Largest row sum.",
+    "slow": "Compare every customer with all the others."
+  }
+}

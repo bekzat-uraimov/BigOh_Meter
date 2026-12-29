@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "sudoku-solver",
+  "number": 37,
+  "title": "Sudoku Solver",
+  "method": "solveSudoku",
+  "kind": "function",
+  "params": [
+    {
+      "name": "board",
+      "type": "string[][]"
+    }
+  ],
+  "returns": "void",
+  "result": "arg:board",
+  "compare": "custom:solved_board",
+  "unit": "cells",
+  "limits": {
+    "board": [
+      [
+        9,
+        9
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "sizes": [
+    81
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Fill the tightest cell",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(9^empty)",
+      "space": "O(81)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Fill cell by cell",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(9^empty)",
+      "space": "O(81)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Backtrack with bitmasks, always filling the most limited cell.",
+    "slow": "Backtrack cell by cell, scanning row, column and box each time."
+  },
+  "noGrowth": "The board is always 9 by 9."
+}

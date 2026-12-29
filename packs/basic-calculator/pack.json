@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "basic-calculator",
+  "number": 224,
+  "title": "Basic Calculator",
+  "method": "calculate",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        1,
+        300000
+      ]
+    ]
+  },
+  "sizes": [
+    30000,
+    60000,
+    120000,
+    299994
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Stack of totals",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Rebuild the string",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 120000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Running total with a stack of saved totals and signs.",
+    "slow": "Evaluate the innermost brackets and rebuild the string each time."
+  }
+}

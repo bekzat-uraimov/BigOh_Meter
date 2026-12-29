@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "generate-parentheses",
+  "number": 22,
+  "title": "Generate Parentheses",
+  "method": "generateParenthesis",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "string[]",
+  "result": "return",
+  "compare": "sorted_list",
+  "unit": "pairs",
+  "limits": {
+    "n": [
+      [
+        1,
+        8
+      ]
+    ]
+  },
+  "sizes": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Valid prefixes only",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(4^n / sqrt(n))",
+      "space": "O(4^n / sqrt(n))",
+      "cost": {
+        "time": "comb(2*n,n)/(n+1)",
+        "space": "comb(2*n,n)/(n+1)"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Test all strings",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(4^n * n)",
+      "space": "O(4^n / sqrt(n))",
+      "cost": {
+        "time": "4**n*(n+8)",
+        "space": "comb(2*n,n)/(n+1)"
+      },
+      "maxSize": 7
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Only add brackets that keep the string valid.",
+    "slow": "Generate all strings of length 2n and test each."
+  }
+}

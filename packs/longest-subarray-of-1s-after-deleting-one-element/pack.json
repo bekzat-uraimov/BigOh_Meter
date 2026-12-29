@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "longest-subarray-of-1s-after-deleting-one-element",
+  "number": 1493,
+  "title": "Longest Subarray of 1's After Deleting One Element",
+  "method": "longestSubarray",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        100000
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "sizes": [
+    160,
+    330,
+    660,
+    8100,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Sliding window",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Remove each and count",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 660
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Window with at most one zero.",
+    "slow": "Remove each element in turn and count the ones around it."
+  }
+}

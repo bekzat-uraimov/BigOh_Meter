@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "transpose-matrix",
+  "number": 867,
+  "title": "Transpose Matrix",
+  "method": "transpose",
+  "kind": "function",
+  "params": [
+    {
+      "name": "matrix",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int[][]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "matrix": [
+      [
+        1,
+        1000
+      ],
+      [
+        1,
+        1000
+      ],
+      [
+        -1000000000.0,
+        1000000000.0
+      ]
+    ]
+  },
+  "sizes": [
+    400,
+    900,
+    1600,
+    4900,
+    14400
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Read column by column",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Rebuild rows every time",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(m * n * (m + n))",
+      "space": "O(m * n)",
+      "cost": {
+        "time": "n**1.5",
+        "space": "n"
+      },
+      "maxSize": 1600
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Read column by column.",
+    "slow": "Rebuild each output row for every value."
+  }
+}

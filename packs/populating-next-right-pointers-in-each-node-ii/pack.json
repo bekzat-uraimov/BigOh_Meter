@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "populating-next-right-pointers-in-each-node-ii",
+  "number": 117,
+  "title": "Populating Next Right Pointers in Each Node II",
+  "method": "connect",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "NextTreeNode"
+    }
+  ],
+  "returns": "NextTreeNode",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        0,
+        6000
+      ],
+      [
+        -100,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    1500,
+    3000,
+    6000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Follow next pointers",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Collect each depth",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * h)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Use the finished level's next pointers to link the level below.",
+    "slow": "Collect every depth separately, starting at the root each time."
+  }
+}

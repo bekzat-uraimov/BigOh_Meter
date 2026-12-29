@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "single-number-iii",
+  "number": 260,
+  "title": "Single Number III",
+  "method": "singleNumber",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int[]",
+  "result": "return",
+  "compare": "sorted_list",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        2,
+        30000
+      ],
+      [
+        -2147483648,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    350,
+    700,
+    1400,
+    6400,
+    30000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "XOR and split by a bit",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Count every value",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 1400
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "XOR all, then split by one bit where the two differ.",
+    "slow": "Count every value."
+  }
+}

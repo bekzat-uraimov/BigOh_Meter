@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "coin-change-ii",
+  "number": 518,
+  "title": "Coin Change II",
+  "method": "change",
+  "kind": "function",
+  "params": [
+    {
+      "name": "amount",
+      "type": "int"
+    },
+    {
+      "name": "coins",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "amount",
+  "limits": {
+    "amount": [
+      [
+        0,
+        5000
+      ]
+    ],
+    "coins": [
+      [
+        1,
+        300
+      ],
+      [
+        1,
+        5000
+      ]
+    ]
+  },
+  "sizes": [
+    40,
+    50,
+    60,
+    1000,
+    2500,
+    5000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "One coin at a time",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(amount * coins)",
+      "space": "O(amount)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Recursion",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(amount^coins)",
+      "space": "O(n) call stack",
+      "cost": {
+        "time": "(n+21)**5",
+        "space": "1"
+      },
+      "maxSize": 60
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "DP, one coin at a time.",
+    "slow": "Recursion: use this coin again or move on."
+  }
+}

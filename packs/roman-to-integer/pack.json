@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "roman-to-integer",
+  "number": 13,
+  "title": "Roman to Integer",
+  "method": "romanToInt",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        1,
+        15
+      ]
+    ]
+  },
+  "sizes": [
+    3999
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Subtract smaller",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Generate numerals",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(value * n)",
+      "space": "O(n)",
+      "cost": {
+        "time": null,
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Subtract a value when a larger one follows it.",
+    "slow": "Generate every numeral from 1 upward until one matches."
+  },
+  "noGrowth": "The input is at most 15 characters."
+}

@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "peak-index-in-a-mountain-array",
+  "number": 852,
+  "title": "Peak Index in a Mountain Array",
+  "method": "peakIndexInMountainArray",
+  "kind": "function",
+  "params": [
+    {
+      "name": "arr",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "arr": [
+      [
+        3,
+        100000
+      ],
+      [
+        0,
+        1000000
+      ]
+    ]
+  },
+  "sizes": [
+    25000,
+    50000,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Binary search the slope",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(log n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "log2(n)",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Walk to the top",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Binary search on the slope.",
+    "slow": "Walk up to the top."
+  }
+}

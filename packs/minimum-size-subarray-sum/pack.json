@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "minimum-size-subarray-sum",
+  "number": 209,
+  "title": "Minimum Size Subarray Sum",
+  "method": "minSubArrayLen",
+  "kind": "function",
+  "params": [
+    {
+      "name": "target",
+      "type": "int"
+    },
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "target": [
+      [
+        1,
+        1000000000.0
+      ]
+    ],
+    "nums": [
+      [
+        1,
+        100000
+      ],
+      [
+        1,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    270,
+    550,
+    1100,
+    10000,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Shrinking window",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Extend every start",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 1100
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Shrink the window while the sum is large enough.",
+    "slow": "Extend from every start."
+  }
+}

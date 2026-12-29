@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "n-ary-tree-preorder-traversal",
+  "number": 589,
+  "title": "N-ary Tree Preorder Traversal",
+  "method": "preorder",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "NaryNode"
+    }
+  ],
+  "returns": "int[]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        0,
+        10000
+      ],
+      [
+        0,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    750,
+    1500,
+    3000,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Stack",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(h * width)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Join lists",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * h)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      },
+      "maxSize": 3000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Stack, children pushed in reverse.",
+    "slow": "Recursion that joins lists at every node."
+  }
+}

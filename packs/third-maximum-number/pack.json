@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "third-maximum-number",
+  "number": 414,
+  "title": "Third Maximum Number",
+  "method": "thirdMax",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        10000
+      ],
+      [
+        -2147483648,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    500,
+    1000,
+    2000,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Keep three values",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Search, then sort",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 2000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Keep the three largest distinct values.",
+    "slow": "Remove repeats with a list search, then sort."
+  }
+}

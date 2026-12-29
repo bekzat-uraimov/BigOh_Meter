@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "bitwise-and-of-numbers-range",
+  "number": 201,
+  "title": "Bitwise AND of Numbers Range",
+  "method": "rangeBitwiseAnd",
+  "kind": "function",
+  "params": [
+    {
+      "name": "left",
+      "type": "int"
+    },
+    {
+      "name": "right",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers in range",
+  "limits": {
+    "left": [
+      [
+        0,
+        2147483647
+      ]
+    ],
+    "right": [
+      [
+        0,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    2000,
+    20000,
+    200000,
+    1073741823
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Common prefix",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(log n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "log2(n)",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "AND everything",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      },
+      "maxSize": 200000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Keep the common binary prefix of both ends.",
+    "slow": "AND every number in the range."
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "binary-subarrays-with-sum",
+  "number": 930,
+  "title": "Binary Subarrays With Sum",
+  "method": "numSubarraysWithSum",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    },
+    {
+      "name": "goal",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        30000
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "goal": [
+      [
+        0,
+        30000
+      ]
+    ]
+  },
+  "sizes": [
+    220,
+    440,
+    890,
+    5100,
+    30000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two sliding windows",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Sum from every start",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 890
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "At most goal, minus at most goal - 1.",
+    "slow": "Sum from every start."
+  }
+}

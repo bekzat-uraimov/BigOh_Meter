@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "remove-duplicate-letters",
+  "number": 316,
+  "title": "Remove Duplicate Letters",
+  "method": "removeDuplicateLetters",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "string",
+  "result": "return",
+  "compare": "exact",
+  "unit": "letters",
+  "limits": {
+    "s": [
+      [
+        1,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    500,
+    1000,
+    2000,
+    4500,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Greedy stack",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(26)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Pick the smallest letter",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * alphabet)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      },
+      "maxSize": 2000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Stack that drops a larger letter if it comes again later.",
+    "slow": "Pick the smallest letter that still leaves all the others after it."
+  }
+}

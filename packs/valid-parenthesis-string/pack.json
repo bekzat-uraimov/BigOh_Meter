@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "valid-parenthesis-string",
+  "number": 678,
+  "title": "Valid Parenthesis String",
+  "method": "checkValidString",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        1,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    16,
+    18,
+    20,
+    50,
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Lowest and highest open",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try all three meanings",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(3^stars)",
+      "space": "O(n) call stack",
+      "cost": {
+        "time": "3**(n/2)",
+        "space": "1"
+      },
+      "maxSize": 20
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Track the lowest and highest possible open count.",
+    "slow": "Try all three meanings of every star."
+  }
+}

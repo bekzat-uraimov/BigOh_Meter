@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "maximal-rectangle",
+  "number": 85,
+  "title": "Maximal Rectangle",
+  "method": "maximalRectangle",
+  "kind": "function",
+  "params": [
+    {
+      "name": "matrix",
+      "type": "string[][]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "matrix": [
+      [
+        1,
+        200
+      ],
+      [
+        1,
+        200
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "sizes": [
+    100,
+    200,
+    400,
+    4000,
+    40000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Histogram stack",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n**.5"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Extend from every corner",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(m^2 * n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 400
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Histogram heights per row with a stack.",
+    "slow": "From every top left cell, extend down and shrink the width."
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "happy-number",
+  "number": 202,
+  "title": "Happy Number",
+  "method": "isHappy",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "value",
+  "limits": {
+    "n": [
+      [
+        1,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    2147483647
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Cycle detection",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(log n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "log2(n)",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Fixed 1000 rounds",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(log n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Floyd cycle detection.",
+    "slow": "Run far more steps than any cycle needs."
+  },
+  "noGrowth": "The input is a single number."
+}

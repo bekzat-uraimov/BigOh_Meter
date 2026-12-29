@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "three-consecutive-odds",
+  "number": 1550,
+  "title": "Three Consecutive Odds",
+  "method": "threeConsecutiveOdds",
+  "kind": "function",
+  "params": [
+    {
+      "name": "arr",
+      "type": "int[]"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "arr": [
+      [
+        1,
+        1000
+      ],
+      [
+        1,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    250,
+    500,
+    1000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Count the current run",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Test every three",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(3 * n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Count the current run of odd values.",
+    "slow": "Build and test every group of three."
+  }
+}

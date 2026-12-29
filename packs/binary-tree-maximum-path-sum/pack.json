@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "binary-tree-maximum-path-sum",
+  "number": 124,
+  "title": "Binary Tree Maximum Path Sum",
+  "method": "maxPathSum",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        1,
+        30000
+      ],
+      [
+        -1000,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    1200,
+    2500,
+    5000,
+    12000,
+    30000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "One recursion",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(h) call stack",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Recompute paths",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * h)",
+      "space": "O(h) call stack",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "1"
+      },
+      "maxSize": 5000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Pass the best downward path up, and update the best bend on the way.",
+    "slow": "Recompute the downward path for every node."
+  }
+}

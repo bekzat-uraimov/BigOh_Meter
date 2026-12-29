@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "remove-linked-list-elements",
+  "number": 203,
+  "title": "Remove Linked List Elements",
+  "method": "removeElements",
+  "kind": "function",
+  "params": [
+    {
+      "name": "head",
+      "type": "ListNode"
+    },
+    {
+      "name": "val",
+      "type": "int"
+    }
+  ],
+  "returns": "ListNode",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "head": [
+      [
+        0,
+        10000
+      ],
+      [
+        1,
+        50
+      ]
+    ],
+    "val": [
+      [
+        0,
+        50
+      ]
+    ]
+  },
+  "sizes": [
+    370,
+    750,
+    1500,
+    3800,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Unlink in one pass",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Restart after each removal",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 1500
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Unlink matches behind a dummy head.",
+    "slow": "Restart from the head after every removal."
+  }
+}

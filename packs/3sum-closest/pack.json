@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "3sum-closest",
+  "number": 16,
+  "title": "3Sum Closest",
+  "method": "threeSumClosest",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    },
+    {
+      "name": "target",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "custom:as_close",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        3,
+        500
+      ],
+      [
+        -1000,
+        1000
+      ]
+    ],
+    "target": [
+      [
+        -10000,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    25,
+    50,
+    100,
+    500
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Sort, two pointers",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every triple",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^3)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**3",
+        "space": "1"
+      },
+      "maxSize": 100
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Sort, fix one value, two pointers.",
+    "slow": "Try every triple."
+  }
+}

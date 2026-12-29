@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "maximum-sum-circular-subarray",
+  "number": 918,
+  "title": "Maximum Sum Circular Subarray",
+  "method": "maxSubarraySumCircular",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        30000
+      ],
+      [
+        -30000,
+        30000
+      ]
+    ]
+  },
+  "sizes": [
+    110,
+    230,
+    470,
+    3700,
+    30000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Maximum and minimum",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Sum around the circle",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 470
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Best of the maximum subarray and total minus the minimum subarray.",
+    "slow": "Sum up to n values from every start, wrapping around."
+  }
+}

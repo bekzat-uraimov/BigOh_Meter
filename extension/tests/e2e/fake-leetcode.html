@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Fake problem page</title>
+<style>
+  body { font: 16px system-ui; margin: 32px; background: #fff; color: #222; }
+  html.dark body { background: #1a1a1a; color: #eee; }
+  main { max-width: 640px; }
+</style>
+<main>
+  <h1 id="title">Fake problem page</h1>
+  <p>This local page sends the same requests as the real one. It is not LeetCode.</p>
+  <button id="submit">Submit</button> <button id="run">Run</button>
+  <p id="result">No submission yet</p>
+</main>
+<script>
+  // window.fixture is set by the test. The page reads its own responses, as the real one does.
+  async function play({ submit, check }) {
+    const result = document.getElementById("result");
+    result.textContent = "Judging";
+    const sent = await fetch(submit.url, { method: submit.method, body: JSON.stringify(submit.body) });
+    await sent.json();
+    let state;
+    do {
+      state = await (await fetch(check.url)).json();
+    } while (state.state !== "SUCCESS");
+    result.textContent = state.status_msg;
+    if (submit.url.endsWith("/submit/")) {
+      const slug = submit.url.split("/")[2];
+      history.pushState({}, "", `/problems/${slug}/submissions/${state.submission_id}/`);
+    }
+  }
+  document.getElementById("submit").onclick = () => play(window.fixture);
+  document.getElementById("run").onclick = () => play(window.runFixture);
+</script>

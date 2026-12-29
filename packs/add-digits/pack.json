@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "add-digits",
+  "number": 258,
+  "title": "Add Digits",
+  "method": "addDigits",
+  "kind": "function",
+  "params": [
+    {
+      "name": "num",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "value",
+  "limits": {
+    "num": [
+      [
+        0,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    2147483647
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Remainder by 9",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(1)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Sum the digits",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(log n)",
+      "space": "O(log n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Remainder modulo 9.",
+    "slow": "Sum the digits until one is left."
+  },
+  "noGrowth": "The input is a single number."
+}

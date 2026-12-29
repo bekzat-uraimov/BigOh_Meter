@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "gas-station",
+  "number": 134,
+  "title": "Gas Station",
+  "method": "canCompleteCircuit",
+  "kind": "function",
+  "params": [
+    {
+      "name": "gas",
+      "type": "int[]"
+    },
+    {
+      "name": "cost",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "custom:valid_start",
+  "unit": "stations",
+  "limits": {
+    "gas": [
+      [
+        1,
+        100000
+      ],
+      [
+        0,
+        10000
+      ]
+    ],
+    "cost": [
+      [
+        1,
+        100000
+      ],
+      [
+        0,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    180,
+    360,
+    730,
+    8500,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Restart when empty",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every start",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 730
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "If the tank drops below zero, restart after that station.",
+    "slow": "Simulate the trip from every station."
+  }
+}

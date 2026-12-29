@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "is-graph-bipartite",
+  "number": 785,
+  "title": "Is Graph Bipartite?",
+  "method": "isBipartite",
+  "kind": "function",
+  "params": [
+    {
+      "name": "graph",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "graph": [
+      [
+        1,
+        100
+      ],
+      [
+        0,
+        99
+      ],
+      [
+        0,
+        99
+      ]
+    ]
+  },
+  "sizes": [
+    12,
+    14,
+    16,
+    50,
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Color with two colors",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(V + E)",
+      "space": "O(V)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every split",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(2^V * E)",
+      "space": "O(V)",
+      "cost": {
+        "time": "2**n",
+        "space": "1"
+      },
+      "maxSize": 16
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Color each part with two colors.",
+    "slow": "Try every split into two groups."
+  }
+}

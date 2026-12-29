@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "valid-anagram",
+  "number": 242,
+  "title": "Valid Anagram",
+  "method": "isAnagram",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    },
+    {
+      "name": "t",
+      "type": "string"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "letters",
+  "limits": {
+    "s": [
+      [
+        1,
+        50000
+      ]
+    ],
+    "t": [
+      [
+        1,
+        50000
+      ]
+    ]
+  },
+  "sizes": [
+    370,
+    750,
+    1500,
+    8600,
+    50000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Count letters",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(alphabet)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Cross off letters",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 1500
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Compare letter counts.",
+    "slow": "Cross off letters one by one from a list."
+  }
+}

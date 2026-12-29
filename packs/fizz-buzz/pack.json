@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "fizz-buzz",
+  "number": 412,
+  "title": "Fizz Buzz",
+  "method": "fizzBuzz",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "string[]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "n",
+  "limits": {
+    "n": [
+      [
+        1,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    500,
+    1000,
+    2000,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Test 15, 3, 5",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Search lists of multiples",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 2000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Test 15, then 3, then 5.",
+    "slow": "Look every number up in lists of multiples."
+  }
+}

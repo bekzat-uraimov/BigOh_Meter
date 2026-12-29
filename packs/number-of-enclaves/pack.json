@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "number-of-enclaves",
+  "number": 1020,
+  "title": "Number of Enclaves",
+  "method": "numEnclaves",
+  "kind": "function",
+  "params": [
+    {
+      "name": "grid",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "grid": [
+      [
+        1,
+        500
+      ],
+      [
+        1,
+        500
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "sizes": [
+    52,
+    100,
+    210,
+    3600,
+    65000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Sink border land",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Search from every cell",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O((m * n)^2)",
+      "space": "O(m * n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 210
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Sink land that touches the border, count the rest.",
+    "slow": "Search for the border from every land cell."
+  }
+}

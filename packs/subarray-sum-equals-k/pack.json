@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "subarray-sum-equals-k",
+  "number": 560,
+  "title": "Subarray Sum Equals K",
+  "method": "subarraySum",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        20000
+      ],
+      [
+        -1000,
+        1000
+      ]
+    ],
+    "k": [
+      [
+        -10000000,
+        10000000
+      ]
+    ]
+  },
+  "sizes": [
+    220,
+    440,
+    890,
+    4200,
+    20000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Prefix sums in a map",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Sum from every start",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 890
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Prefix sums with a count map.",
+    "slow": "Sum from every start."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "interleaving-string",
+  "number": 97,
+  "title": "Interleaving String",
+  "method": "isInterleave",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s1",
+      "type": "string"
+    },
+    {
+      "name": "s2",
+      "type": "string"
+    },
+    {
+      "name": "s3",
+      "type": "string"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "s1": [
+      [
+        0,
+        100
+      ]
+    ],
+    "s2": [
+      [
+        0,
+        100
+      ]
+    ],
+    "s3": [
+      [
+        0,
+        200
+      ]
+    ]
+  },
+  "sizes": [
+    7,
+    8,
+    9,
+    30,
+    60,
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "One DP row",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Plain recursion",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(2^(m + n))",
+      "space": "O(m + n) call stack",
+      "cost": {
+        "time": "comb(2*n,n)",
+        "space": "1"
+      },
+      "maxSize": 9
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "One DP row over prefixes of s2.",
+    "slow": "Recursion that tries both strings at every step."
+  }
+}

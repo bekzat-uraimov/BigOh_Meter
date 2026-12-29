@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "minimum-path-sum",
+  "number": 64,
+  "title": "Minimum Path Sum",
+  "method": "minPathSum",
+  "kind": "function",
+  "params": [
+    {
+      "name": "grid",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "rows",
+  "limits": {
+    "grid": [
+      [
+        1,
+        200
+      ],
+      [
+        1,
+        200
+      ],
+      [
+        0,
+        200
+      ]
+    ]
+  },
+  "sizes": [
+    6,
+    7,
+    8,
+    50,
+    100,
+    200
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "One DP row",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Plain recursion",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(2^(m + n))",
+      "space": "O(m + n) call stack",
+      "cost": {
+        "time": "comb(2*n,n)",
+        "space": "1"
+      },
+      "maxSize": 8
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "One DP row.",
+    "slow": "Recursion over right and down."
+  }
+}

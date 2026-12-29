@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "missing-number",
+  "number": 268,
+  "title": "Missing Number",
+  "method": "missingNumber",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        10000
+      ],
+      [
+        0,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    350,
+    700,
+    1400,
+    3700,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Compare the sums",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Search every number",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 1400
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Expected sum minus real sum.",
+    "slow": "Search the list for every number."
+  }
+}

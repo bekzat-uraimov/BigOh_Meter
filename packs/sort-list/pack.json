@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "sort-list",
+  "number": 148,
+  "title": "Sort List",
+  "method": "sortList",
+  "kind": "function",
+  "params": [
+    {
+      "name": "head",
+      "type": "ListNode"
+    }
+  ],
+  "returns": "ListNode",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "head": [
+      [
+        0,
+        50000
+      ],
+      [
+        -100000,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    320,
+    650,
+    1300,
+    5700,
+    25000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Merge sort",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n log n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Insertion sort",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 1300
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Bottom-up merge sort.",
+    "slow": "Insertion sort."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "search-suggestions-system",
+  "number": 1268,
+  "title": "Search Suggestions System",
+  "method": "suggestedProducts",
+  "kind": "function",
+  "params": [
+    {
+      "name": "products",
+      "type": "string[]"
+    },
+    {
+      "name": "searchWord",
+      "type": "string"
+    }
+  ],
+  "returns": "string[][]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "products",
+  "limits": {
+    "products": [
+      [
+        1,
+        1000
+      ],
+      [
+        1,
+        3000
+      ]
+    ],
+    "searchWord": [
+      [
+        1,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    100,
+    200,
+    400,
+    1000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Sort and binary search",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n log n + L log n)",
+      "space": "O(output)",
+      "cost": {
+        "time": "n+500",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Filter for every prefix",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(L * n log n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      },
+      "maxSize": 400
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Sort, then binary search for each prefix.",
+    "slow": "Filter and sort all products for every prefix."
+  }
+}

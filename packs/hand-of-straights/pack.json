@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "hand-of-straights",
+  "number": 846,
+  "title": "Hand of Straights",
+  "method": "isNStraightHand",
+  "kind": "function",
+  "params": [
+    {
+      "name": "hand",
+      "type": "int[]"
+    },
+    {
+      "name": "groupSize",
+      "type": "int"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cards",
+  "limits": {
+    "hand": [
+      [
+        1,
+        10000
+      ],
+      [
+        0,
+        1000000000.0
+      ]
+    ],
+    "groupSize": [
+      [
+        1,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    450,
+    900,
+    1800,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Count, smallest first",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n log n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Remove from a list",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 1800
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Take groups from the smallest card with counts.",
+    "slow": "Remove the smallest card and the ones that follow it from a list."
+  }
+}

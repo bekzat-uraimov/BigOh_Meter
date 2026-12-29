@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "remove-element",
+  "number": 27,
+  "title": "Remove Element",
+  "method": "removeElement",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    },
+    {
+      "name": "val",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "prefix:nums",
+  "compare": "custom:same_prefix",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        0,
+        100
+      ],
+      [
+        0,
+        50
+      ]
+    ],
+    "val": [
+      [
+        0,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    25,
+    50,
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Write pointer",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Shift after each match",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Write pointer keeps only the values that stay.",
+    "slow": "Shift the rest of the list after every match."
+  }
+}

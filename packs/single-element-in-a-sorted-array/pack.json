@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "single-element-in-a-sorted-array",
+  "number": 540,
+  "title": "Single Element in a Sorted Array",
+  "method": "singleNonDuplicate",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        100000
+      ],
+      [
+        0,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    24000,
+    49000,
+    99999
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Binary search on pairs",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(log n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "log2(n)",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "XOR everything",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Binary search on pairs that start at even indexes.",
+    "slow": "XOR of all values."
+  }
+}

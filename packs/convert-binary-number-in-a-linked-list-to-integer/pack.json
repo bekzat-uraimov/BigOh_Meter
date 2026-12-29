@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "convert-binary-number-in-a-linked-list-to-integer",
+  "number": 1290,
+  "title": "Convert Binary Number in a Linked List to Integer",
+  "method": "getDecimalValue",
+  "kind": "function",
+  "params": [
+    {
+      "name": "head",
+      "type": "ListNode"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "head": [
+      [
+        1,
+        30
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "sizes": [
+    30
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Shift and add",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Count the nodes after",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Shift and add.",
+    "slow": "Count the nodes after each 1 to find its power."
+  },
+  "noGrowth": "The input is at most 30 nodes."
+}

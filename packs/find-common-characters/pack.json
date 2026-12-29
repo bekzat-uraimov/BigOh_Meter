@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "find-common-characters",
+  "number": 1002,
+  "title": "Find Common Characters",
+  "method": "commonChars",
+  "kind": "function",
+  "params": [
+    {
+      "name": "words",
+      "type": "string[]"
+    }
+  ],
+  "returns": "string[]",
+  "result": "return",
+  "compare": "sorted_list",
+  "unit": "words",
+  "limits": {
+    "words": [
+      [
+        1,
+        100
+      ],
+      [
+        1,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    25,
+    50,
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Smallest counts",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(total characters)",
+      "space": "O(26)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Remove shared letters",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * L^2)",
+      "space": "O(n * L)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Smallest count of each letter over all words.",
+    "slow": "Remove each shared letter from copies of all words."
+  }
+}

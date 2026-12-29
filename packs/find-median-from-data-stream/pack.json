@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "find-median-from-data-stream",
+  "number": 295,
+  "title": "Find Median from Data Stream",
+  "method": "MedianFinder",
+  "kind": "design",
+  "params": [],
+  "returns": "void",
+  "result": "return",
+  "compare": "float",
+  "unit": "numbers",
+  "limits": {
+    "calls": [
+      [
+        1,
+        50000
+      ]
+    ]
+  },
+  "sizes": [
+    160,
+    320,
+    640,
+    4000,
+    25000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two heaps",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(log n) per add",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Sort for each median",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n log n) per median",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 640
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "A max-heap for the low half and a min-heap for the high half.",
+    "slow": "Sort a copy for every median."
+  }
+}

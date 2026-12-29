@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+  "number": 105,
+  "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+  "method": "buildTree",
+  "kind": "function",
+  "params": [
+    {
+      "name": "preorder",
+      "type": "int[]"
+    },
+    {
+      "name": "inorder",
+      "type": "int[]"
+    }
+  ],
+  "returns": "TreeNode",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "preorder": [
+      [
+        1,
+        3000
+      ],
+      [
+        -3000,
+        3000
+      ]
+    ],
+    "inorder": [
+      [
+        1,
+        3000
+      ],
+      [
+        -3000,
+        3000
+      ]
+    ]
+  },
+  "sizes": [
+    300,
+    600,
+    1200,
+    3000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Position map",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Search and slice",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n^2)",
+      "cost": {
+        "time": "n**2",
+        "space": "n**2"
+      },
+      "maxSize": 1200
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Map of inorder positions, no slicing.",
+    "slow": "Search and slice both lists at every node."
+  }
+}

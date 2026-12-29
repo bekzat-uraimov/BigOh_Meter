@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "minimum-absolute-difference-in-bst",
+  "number": 530,
+  "title": "Minimum Absolute Difference in BST",
+  "method": "getMinimumDifference",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        2,
+        10000
+      ],
+      [
+        0,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    170,
+    350,
+    710,
+    2600,
+    9999
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Inorder neighbours",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(h) call stack",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Compare every pair",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 710
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Inorder walk, compare neighbours.",
+    "slow": "Compare every pair of values."
+  }
+}

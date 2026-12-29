@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "find-k-pairs-with-smallest-sums",
+  "number": 373,
+  "title": "Find K Pairs with Smallest Sums",
+  "method": "kSmallestPairs",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums1",
+      "type": "int[]"
+    },
+    {
+      "name": "nums2",
+      "type": "int[]"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "int[][]",
+  "result": "return",
+  "compare": "custom:same_sums",
+  "unit": "numbers",
+  "limits": {
+    "nums1": [
+      [
+        1,
+        100000
+      ],
+      [
+        -1000000000.0,
+        1000000000.0
+      ]
+    ],
+    "nums2": [
+      [
+        1,
+        100000
+      ],
+      [
+        -1000000000.0,
+        1000000000.0
+      ]
+    ],
+    "k": [
+      [
+        1,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    55,
+    110,
+    220,
+    1500,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Heap of next pairs",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(k log k)",
+      "space": "O(k)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Sort every pair",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(m * n * log(m * n))",
+      "space": "O(m * n)",
+      "cost": {
+        "time": "n**2*log2(n)",
+        "space": "n**2"
+      },
+      "maxSize": 220
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Heap holding the next pair for each nums1 index.",
+    "slow": "Build every pair and sort them."
+  }
+}

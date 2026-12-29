@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "word-search",
+  "number": 79,
+  "title": "Word Search",
+  "method": "exist",
+  "kind": "function",
+  "params": [
+    {
+      "name": "board",
+      "type": "string[][]"
+    },
+    {
+      "name": "word",
+      "type": "string"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "board": [
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "word": [
+      [
+        1,
+        15
+      ]
+    ]
+  },
+  "sizes": [
+    25
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Backtrack in place",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(cells * 3^L)",
+      "space": "O(L) call stack",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Keep partial paths",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(cells * 3^L)",
+      "space": "O(paths * L)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Backtrack in place, stopping at the first wrong letter.",
+    "slow": "Keep every partial path in memory and extend them all."
+  },
+  "noGrowth": "The board is at most 6 by 6."
+}

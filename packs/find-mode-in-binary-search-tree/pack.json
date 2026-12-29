@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "find-mode-in-binary-search-tree",
+  "number": 501,
+  "title": "Find Mode in Binary Search Tree",
+  "method": "findMode",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "int[]",
+  "result": "return",
+  "compare": "sorted_list",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        1,
+        10000
+      ],
+      [
+        -100000,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    300,
+    600,
+    1200,
+    3400,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "In-order runs",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Count every value",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 1200
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Inorder walk; equal values come together.",
+    "slow": "List all values and count each with a full scan."
+  }
+}

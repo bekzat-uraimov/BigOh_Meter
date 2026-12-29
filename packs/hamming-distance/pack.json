@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "hamming-distance",
+  "number": 461,
+  "title": "Hamming Distance",
+  "method": "hammingDistance",
+  "kind": "function",
+  "params": [
+    {
+      "name": "x",
+      "type": "int"
+    },
+    {
+      "name": "y",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "value",
+  "limits": {
+    "x": [
+      [
+        0,
+        2147483647
+      ]
+    ],
+    "y": [
+      [
+        0,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    1073741824
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "XOR and clear bits",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(set bits)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Compare binary texts",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(32)",
+      "space": "O(32)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "XOR, then clear the lowest bit.",
+    "slow": "Compare two 32-character strings."
+  },
+  "noGrowth": "The input is a single number."
+}

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "merge-k-sorted-lists",
+  "number": 23,
+  "title": "Merge k Sorted Lists",
+  "method": "mergeKLists",
+  "kind": "function",
+  "params": [
+    {
+      "name": "lists",
+      "type": "ListNode[]"
+    }
+  ],
+  "returns": "ListNode",
+  "result": "return",
+  "compare": "exact",
+  "unit": "lists",
+  "limits": {
+    "lists": [
+      [
+        0,
+        10000
+      ],
+      [
+        0,
+        500
+      ],
+      [
+        -10000,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    160,
+    330,
+    660,
+    2500,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Merge in pairs",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(N log k)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Scan all heads",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(N * k)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 660
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Merge lists in pairs.",
+    "slow": "Scan all list heads to find each next node."
+  }
+}

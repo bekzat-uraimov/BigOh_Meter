@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "open-the-lock",
+  "number": 752,
+  "title": "Open the Lock",
+  "method": "openLock",
+  "kind": "function",
+  "params": [
+    {
+      "name": "deadends",
+      "type": "string[]"
+    },
+    {
+      "name": "target",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "dead ends",
+  "limits": {
+    "deadends": [
+      [
+        1,
+        500
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "target": [
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  "sizes": [
+    500
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Search from both ends",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(codes)",
+      "space": "O(codes)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "One-sided search",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(codes * dead ends)",
+      "space": "O(codes)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Bidirectional breadth-first search.",
+    "slow": "One-sided search through all codes, with dead ends in a list."
+  },
+  "noGrowth": "There are always 10,000 codes to search."
+}

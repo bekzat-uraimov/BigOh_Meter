@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "find-first-palindromic-string-in-the-array",
+  "number": 2108,
+  "title": "Find First Palindromic String in the Array",
+  "method": "firstPalindrome",
+  "kind": "function",
+  "params": [
+    {
+      "name": "words",
+      "type": "string[]"
+    }
+  ],
+  "returns": "string",
+  "result": "return",
+  "compare": "exact",
+  "unit": "words",
+  "limits": {
+    "words": [
+      [
+        1,
+        100
+      ],
+      [
+        1,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    25,
+    50,
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two pointers per word",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(total characters)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Build every reversed word",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(total * L)",
+      "space": "O(L)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Two pointers, stopping at the first palindrome.",
+    "slow": "Build each reversed word letter by letter and never stop early."
+  }
+}

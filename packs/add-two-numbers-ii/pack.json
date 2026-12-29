@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "add-two-numbers-ii",
+  "number": 445,
+  "title": "Add Two Numbers II",
+  "method": "addTwoNumbers",
+  "kind": "function",
+  "params": [
+    {
+      "name": "l1",
+      "type": "ListNode"
+    },
+    {
+      "name": "l2",
+      "type": "ListNode"
+    }
+  ],
+  "returns": "ListNode",
+  "result": "return",
+  "compare": "exact",
+  "unit": "digits",
+  "limits": {
+    "l1": [
+      [
+        1,
+        100
+      ],
+      [
+        0,
+        9
+      ]
+    ],
+    "l2": [
+      [
+        1,
+        100
+      ],
+      [
+        0,
+        9
+      ]
+    ]
+  },
+  "sizes": [
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two stacks",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m + n)",
+      "space": "O(m + n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Walk to each digit",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Two stacks, build the answer from the back.",
+    "slow": "Walk from the head to reach each digit from the right."
+  },
+  "noGrowth": "The input is at most 100 digits."
+}

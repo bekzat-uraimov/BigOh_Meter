@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "jewels-and-stones",
+  "number": 771,
+  "title": "Jewels and Stones",
+  "method": "numJewelsInStones",
+  "kind": "function",
+  "params": [
+    {
+      "name": "jewels",
+      "type": "string"
+    },
+    {
+      "name": "stones",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "stones",
+  "limits": {
+    "jewels": [
+      [
+        1,
+        50
+      ]
+    ],
+    "stones": [
+      [
+        1,
+        50
+      ]
+    ]
+  },
+  "sizes": [
+    50
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Set of jewels",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m + n)",
+      "space": "O(alphabet)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Compare every pair",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Set of jewels.",
+    "slow": "Compare each stone with each jewel."
+  },
+  "noGrowth": "The input is at most 50 characters."
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "toeplitz-matrix",
+  "number": 766,
+  "title": "Toeplitz Matrix",
+  "method": "isToeplitzMatrix",
+  "kind": "function",
+  "params": [
+    {
+      "name": "matrix",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "matrix": [
+      [
+        1,
+        20
+      ],
+      [
+        1,
+        20
+      ],
+      [
+        0,
+        99
+      ]
+    ]
+  },
+  "sizes": [
+    400
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Compare upper left",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Compare whole diagonals",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O((m * n)^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Compare each cell with its upper left neighbor.",
+    "slow": "Compare every pair of cells on the same diagonal."
+  },
+  "noGrowth": "The matrix is at most 20 by 20."
+}

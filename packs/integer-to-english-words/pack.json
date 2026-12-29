@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "integer-to-english-words",
+  "number": 273,
+  "title": "Integer to English Words",
+  "method": "numberToWords",
+  "kind": "function",
+  "params": [
+    {
+      "name": "num",
+      "type": "int"
+    }
+  ],
+  "returns": "string",
+  "result": "return",
+  "compare": "exact",
+  "unit": "value",
+  "limits": {
+    "num": [
+      [
+        0,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    1999999999
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Three digits at a time",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(log n)",
+      "space": "O(log n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Subtract one unit at a time",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(sum of leading digits)",
+      "space": "O(log n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Read three digits at a time.",
+    "slow": "Subtract one unit at a time while counting it."
+  },
+  "noGrowth": "The input is a single number."
+}

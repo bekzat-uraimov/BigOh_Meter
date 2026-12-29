@@ -1,0 +1,23 @@
+import {loadPyodide} from './py/pyodide.mjs';
+const t=performance.now();
+try{ const py=await loadPyodide({indexURL:new URL('./py/',import.meta.url).href}); const load=performance.now()-t;
+ const step=n=>{let best=1e9,a=performance.now();for(let i=0;i<n;i++){const b=performance.now();if(b>a){best=Math.min(best,b-a);a=b}}return best};
+ const first=performance.now()-t; const D=(kind,n)=>{try{return py.runPython(`
+import sys,functools
+sys.setrecursionlimit(10**6)
+def plain(n): return 0 if n==0 else 1+plain(n-1)
+def cached(n):
+    @functools.lru_cache(None)
+    def g(k): return 0 if k==0 else 1+g(k-1)
+    return g(n)
+class N:
+    def __init__(s,c): s.c=c
+    def __eq__(s,o): return s.c==o.c
+try:
+    r=${kind}(${n}); r='ok'
+except RecursionError: r='RecursionError'
+r`)}catch(e){return 'CRASH '+String(e).slice(0,30)}};
+ const depth={}; for(const [k,ns] of [['plain',[1000,10000,100000]],['cached',[300,600,1000,1500,2000,3000,5000,10000]]]) for(const n of ns){ depth[k+n]=D(k,n); if(depth[k+n].startsWith('CRASH')) break; }
+ const r=JSON.stringify({depth});
+ let net='blocked'; try{await fetch('https://example.com');net='ALLOWED'}catch(e){}
+ postMessage({isolated:crossOriginIsolated,load,ps:0,js_step_us:step(200000)*1000,net,py:JSON.parse(r)}) }catch(e){postMessage({err:String(e),stack:e.stack})}

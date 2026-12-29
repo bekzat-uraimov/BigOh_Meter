@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "best-time-to-buy-and-sell-stock",
+  "number": 121,
+  "title": "Best Time to Buy and Sell Stock",
+  "method": "maxProfit",
+  "kind": "function",
+  "params": [
+    {
+      "name": "prices",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "prices",
+  "limits": {
+    "prices": [
+      [
+        1,
+        100000
+      ],
+      [
+        0,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    200,
+    400,
+    810,
+    9000,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Lowest so far",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every pair",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 810
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Track the lowest price so far.",
+    "slow": "Try every buy and sell pair."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "koko-eating-bananas",
+  "number": 875,
+  "title": "Koko Eating Bananas",
+  "method": "minEatingSpeed",
+  "kind": "function",
+  "params": [
+    {
+      "name": "piles",
+      "type": "int[]"
+    },
+    {
+      "name": "h",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "piles",
+  "limits": {
+    "piles": [
+      [
+        1,
+        10000
+      ],
+      [
+        1,
+        1000000000.0
+      ]
+    ],
+    "h": [
+      [
+        1,
+        1000000000.0
+      ]
+    ]
+  },
+  "sizes": [
+    25,
+    50,
+    100,
+    2500,
+    5000,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Binary search the speed",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n log(max pile))",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every speed",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * max pile)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      },
+      "maxSize": 100
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Binary search on the speed.",
+    "slow": "Try every speed from 1."
+  }
+}

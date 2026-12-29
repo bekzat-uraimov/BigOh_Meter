@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "flood-fill",
+  "number": 733,
+  "title": "Flood Fill",
+  "method": "floodFill",
+  "kind": "function",
+  "params": [
+    {
+      "name": "image",
+      "type": "int[][]"
+    },
+    {
+      "name": "sr",
+      "type": "int"
+    },
+    {
+      "name": "sc",
+      "type": "int"
+    },
+    {
+      "name": "color",
+      "type": "int"
+    }
+  ],
+  "returns": "int[][]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "image": [
+      [
+        1,
+        50
+      ],
+      [
+        1,
+        50
+      ],
+      [
+        0,
+        65535
+      ]
+    ],
+    "sr": [
+      [
+        0,
+        49
+      ]
+    ],
+    "sc": [
+      [
+        0,
+        49
+      ]
+    ],
+    "color": [
+      [
+        0,
+        65535
+      ]
+    ]
+  },
+  "sizes": [
+    225,
+    625,
+    2500
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Depth first",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(m * n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Scan until stable",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(m * n * (m + n))",
+      "space": "O(m * n)",
+      "cost": {
+        "time": "n**1.5",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Search from the start cell.",
+    "slow": "Scan the whole image until no new cell joins the area."
+  }
+}

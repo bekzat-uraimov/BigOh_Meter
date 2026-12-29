@@ -1,0 +1,41 @@
+2026-12-28T08:43:04.026Z self two-sum,longest-substring-without-repeating-characters,container-with-most-water,3sum,maximum-subarray,best-time-to-buy-and-sell-stock,product-of-array-except-self,valid-anagram,group-anagrams,majority-element 3
+two-sum run 1: same 0.998 [0.977, 1.012] 7.0s
+two-sum run 2: same 1.002 [0.972, 1.008] 7.0s
+two-sum run 3: same 0.997 [0.987, 1.003] 6.9s
+PASS two-sum: 3 of 3 runs say "same", need 3
+longest-substring-without-repeating-characters run 1: same 1.001 [0.998, 1.005] 7.1s
+longest-substring-without-repeating-characters run 2: same 0.999 [0.995, 1.007] 7.1s
+longest-substring-without-repeating-characters run 3: same 1.003 [0.997, 1.007] 7.1s
+PASS longest-substring-without-repeating-characters: 3 of 3 runs say "same", need 3
+container-with-most-water run 1: same 1.001 [0.987, 1.002] 8.0s
+container-with-most-water run 2: same 0.997 [0.992, 1.007] 8.0s
+container-with-most-water run 3: same 0.995 [0.989, 1.009] 8.0s
+PASS container-with-most-water: 3 of 3 runs say "same", need 3
+3sum run 1: same 1.001 [0.999, 1.004] 7.3s
+3sum run 2: same 0.999 [0.998, 1.001] 7.2s
+3sum run 3: same 1.000 [0.998, 1.002] 7.4s
+PASS 3sum: 3 of 3 runs say "same", need 3
+maximum-subarray run 1: same 1.000 [0.997, 1.002] 7.4s
+maximum-subarray run 2: same 1.001 [0.998, 1.003] 7.8s
+maximum-subarray run 3: same 1.001 [0.999, 1.001] 7.3s
+PASS maximum-subarray: 3 of 3 runs say "same", need 3
+best-time-to-buy-and-sell-stock run 1: same 0.999 [0.998, 1.000] 7.7s
+best-time-to-buy-and-sell-stock run 2: same 1.000 [0.997, 1.001] 8.0s
+best-time-to-buy-and-sell-stock run 3: same 1.000 [0.997, 1.000] 7.7s
+PASS best-time-to-buy-and-sell-stock: 3 of 3 runs say "same", need 3
+product-of-array-except-self run 1: same 1.002 [0.992, 1.004] 7.6s
+product-of-array-except-self run 2: same 0.999 [0.992, 1.002] 7.6s
+product-of-array-except-self run 3: same 1.001 [1.000, 1.004] 7.6s
+PASS product-of-array-except-self: 3 of 3 runs say "same", need 3
+valid-anagram run 1: same 1.000 [0.997, 1.005] 6.4s
+valid-anagram run 2: same 0.995 [0.983, 1.001] 6.5s
+valid-anagram run 3: same 1.001 [0.990, 1.004] 6.5s
+PASS valid-anagram: 3 of 3 runs say "same", need 3
+group-anagrams run 1: same 1.005 [0.995, 1.009] 7.7s
+group-anagrams run 2: same 0.996 [0.992, 1.001] 7.8s
+group-anagrams run 3: same 1.001 [0.998, 1.006] 7.8s
+PASS group-anagrams: 3 of 3 runs say "same", need 3
+majority-element run 1: same 1.001 [0.999, 1.002] 7.0s
+majority-element run 2: same 1.000 [0.999, 1.001] 6.8s
+majority-element run 3: same 1.001 [0.998, 1.002] 6.8s
+PASS majority-element: 3 of 3 runs say "same", need 3

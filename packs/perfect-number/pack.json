@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "perfect-number",
+  "number": 507,
+  "title": "Perfect Number",
+  "method": "checkPerfectNumber",
+  "kind": "function",
+  "params": [
+    {
+      "name": "num",
+      "type": "int"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "value",
+  "limits": {
+    "num": [
+      [
+        1,
+        100000000
+      ]
+    ]
+  },
+  "sizes": [
+    25000,
+    50000,
+    100000,
+    1000000,
+    100000000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Divisors in pairs",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(sqrt(n))",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**.5",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Test every number",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      },
+      "maxSize": 100000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Add divisors in pairs.",
+    "slow": "Test every smaller number."
+  }
+}

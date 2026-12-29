@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "h-index",
+  "number": 274,
+  "title": "H-Index",
+  "method": "hIndex",
+  "kind": "function",
+  "params": [
+    {
+      "name": "citations",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "papers",
+  "limits": {
+    "citations": [
+      [
+        1,
+        5000
+      ],
+      [
+        0,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    220,
+    440,
+    890,
+    5000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Count by citations",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Test every h",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 890
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Count papers per citation value, capped at n.",
+    "slow": "Test every h with a full scan."
+  }
+}

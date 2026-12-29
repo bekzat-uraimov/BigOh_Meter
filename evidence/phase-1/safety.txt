@@ -1,0 +1,7 @@
+2026-12-28T08:40:39.714Z safety two-sum 
+PASS sorting the input in place takes 1.07x the time of sorting a copy, need 0.8 to 1.25
+PASS endless loop above 200 numbers was stopped at 4 sizes, 11.9s in total
+PASS the next benchmark still works
+PASS @cache recursion runs at every House Robber size
+PASS @cache recursion on Jump Game gives a report: 350 ok, 700 ok, 1400 ok, 3700 ok, 10000 ok
+  notes: "Mark reachable" was too slow for bigger inputs. | Your recursion was too deep for the browser's built-in @cache, so every solution ran again with a slower one. | Browser Python is slower than normal Python, so compare the ratios.

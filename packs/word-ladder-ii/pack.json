@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "word-ladder-ii",
+  "number": 126,
+  "title": "Word Ladder II",
+  "method": "findLadders",
+  "kind": "function",
+  "params": [
+    {
+      "name": "beginWord",
+      "type": "string"
+    },
+    {
+      "name": "endWord",
+      "type": "string"
+    },
+    {
+      "name": "wordList",
+      "type": "string[]"
+    }
+  ],
+  "returns": "string[][]",
+  "result": "return",
+  "compare": "sorted_list",
+  "unit": "words",
+  "limits": {
+    "beginWord": [
+      [
+        1,
+        5
+      ]
+    ],
+    "endWord": [
+      [
+        1,
+        5
+      ]
+    ],
+    "wordList": [
+      [
+        1,
+        500
+      ],
+      [
+        1,
+        5
+      ]
+    ]
+  },
+  "sizes": [
+    200
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Levels with parents",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n * L^2 + output)",
+      "space": "O(n * L)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Search whole paths",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(paths * n * L)",
+      "space": "O(paths * L)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Breadth-first by levels with parents, then walk back.",
+    "slow": "Breadth-first over whole paths, comparing each word with the full list."
+  },
+  "noGrowth": "The number of shortest paths does not follow a simple formula."
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "best-time-to-buy-and-sell-stock-ii",
+  "number": 122,
+  "title": "Best Time to Buy and Sell Stock II",
+  "method": "maxProfit",
+  "kind": "function",
+  "params": [
+    {
+      "name": "prices",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "prices",
+  "limits": {
+    "prices": [
+      [
+        1,
+        30000
+      ],
+      [
+        0,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    140,
+    290,
+    580,
+    4100,
+    30000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Add every rise",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "DP over buy days",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 580
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Add every upward step.",
+    "slow": "DP that tries every buy day for each sell day."
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "spiral-matrix-ii",
+  "number": 59,
+  "title": "Spiral Matrix II",
+  "method": "generateMatrix",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "int[][]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "rows",
+  "limits": {
+    "n": [
+      [
+        1,
+        20
+      ]
+    ]
+  },
+  "sizes": [
+    16
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Walk and turn",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n^2)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Rotate and add a row",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^3)",
+      "space": "O(n^2)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Walk and turn when the next cell is taken.",
+    "slow": "Build from the center: rotate the matrix and add a row on top."
+  },
+  "noGrowth": "n is at most 20."
+}

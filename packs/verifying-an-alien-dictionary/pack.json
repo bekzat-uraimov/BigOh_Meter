@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "verifying-an-alien-dictionary",
+  "number": 953,
+  "title": "Verifying an Alien Dictionary",
+  "method": "isAlienSorted",
+  "kind": "function",
+  "params": [
+    {
+      "name": "words",
+      "type": "string[]"
+    },
+    {
+      "name": "order",
+      "type": "string"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "words",
+  "limits": {
+    "words": [
+      [
+        1,
+        100
+      ],
+      [
+        1,
+        20
+      ]
+    ],
+    "order": [
+      [
+        26,
+        26
+      ]
+    ]
+  },
+  "sizes": [
+    25,
+    50,
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Compare neighbors",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(total characters)",
+      "space": "O(total characters)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Compare every pair",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2 * L * 26)",
+      "space": "O(L)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Compare neighbors with a rank map.",
+    "slow": "Compare every pair, searching the order for each letter."
+  }
+}

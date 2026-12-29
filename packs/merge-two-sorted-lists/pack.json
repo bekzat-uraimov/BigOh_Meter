@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "merge-two-sorted-lists",
+  "number": 21,
+  "title": "Merge Two Sorted Lists",
+  "method": "mergeTwoLists",
+  "kind": "function",
+  "params": [
+    {
+      "name": "list1",
+      "type": "ListNode"
+    },
+    {
+      "name": "list2",
+      "type": "ListNode"
+    }
+  ],
+  "returns": "ListNode",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "list1": [
+      [
+        0,
+        50
+      ],
+      [
+        -100,
+        100
+      ]
+    ],
+    "list2": [
+      [
+        0,
+        50
+      ],
+      [
+        -100,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    12,
+    25,
+    50
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Relink smaller",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m + n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Insert one by one",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Relink the smaller node each time.",
+    "slow": "Insert each node by walking from the head."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "container-with-most-water",
+  "number": 11,
+  "title": "Container With Most Water",
+  "method": "maxArea",
+  "kind": "function",
+  "params": [
+    {
+      "name": "height",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "walls",
+  "limits": {
+    "height": [
+      [
+        2,
+        100000
+      ],
+      [
+        0,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    160,
+    320,
+    640,
+    7900,
+    99999
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two pointers",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every pair",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 640
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Move the shorter wall inward.",
+    "slow": "Try every pair of walls."
+  }
+}

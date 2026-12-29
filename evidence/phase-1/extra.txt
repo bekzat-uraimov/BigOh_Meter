@@ -1,0 +1,22 @@
+2026-12-28T08:38:09.298Z extra two-sum 20
+two-sum run 1: slower 1.188 [1.181, 1.200] 6.8s
+two-sum run 2: slower 1.166 [1.150, 1.185] 6.8s
+two-sum run 3: slower 1.188 [1.166, 1.213] 6.7s
+two-sum run 4: slower 1.169 [1.153, 1.182] 6.9s
+two-sum run 5: slower 1.177 [1.164, 1.187] 6.9s
+two-sum run 6: slower 1.169 [1.154, 1.187] 6.7s
+two-sum run 7: slower 1.191 [1.186, 1.195] 6.8s
+two-sum run 8: slower 1.178 [1.167, 1.186] 6.8s
+two-sum run 9: slower 1.179 [1.166, 1.194] 6.6s
+two-sum run 10: slower 1.193 [1.183, 1.215] 6.7s
+two-sum run 11: slower 1.193 [1.184, 1.205] 6.8s
+two-sum run 12: slower 1.159 [1.153, 1.165] 6.7s
+two-sum run 13: slower 1.183 [1.179, 1.212] 6.8s
+two-sum run 14: slower 1.168 [1.146, 1.178] 6.7s
+two-sum run 15: slower 1.182 [1.176, 1.188] 6.6s
+two-sum run 16: slower 1.192 [1.170, 1.192] 6.8s
+two-sum run 17: slower 1.208 [1.179, 1.221] 6.8s
+two-sum run 18: slower 1.170 [1.149, 1.179] 6.8s
+two-sum run 19: slower 1.190 [1.175, 1.200] 6.7s
+two-sum run 20: slower 1.169 [1.146, 1.192] 6.8s
+PASS two-sum: 20 of 20 runs say "slower", need 18

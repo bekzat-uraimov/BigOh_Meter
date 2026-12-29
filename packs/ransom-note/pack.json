@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "ransom-note",
+  "number": 383,
+  "title": "Ransom Note",
+  "method": "canConstruct",
+  "kind": "function",
+  "params": [
+    {
+      "name": "ransomNote",
+      "type": "string"
+    },
+    {
+      "name": "magazine",
+      "type": "string"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "letters",
+  "limits": {
+    "ransomNote": [
+      [
+        1,
+        100000
+      ]
+    ],
+    "magazine": [
+      [
+        1,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    370,
+    750,
+    1500,
+    12000,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Count letters",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m + n)",
+      "space": "O(alphabet)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Remove from a list",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 1500
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Count the magazine letters.",
+    "slow": "Search and remove from a list for each letter."
+  }
+}

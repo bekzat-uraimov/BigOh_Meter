@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "jump-game-ii",
+  "number": 45,
+  "title": "Jump Game II",
+  "method": "jump",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        10000
+      ],
+      [
+        0,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    250,
+    500,
+    1000,
+    3000,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Greedy levels",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "DP over jumps",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n*(n/2 - n**2/6000)",
+        "space": "n"
+      },
+      "maxSize": 1000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Greedy levels: count a jump when the current range ends.",
+    "slow": "DP over every jump from every index."
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "count-square-submatrices-with-all-ones",
+  "number": 1277,
+  "title": "Count Square Submatrices with All Ones",
+  "method": "countSquares",
+  "kind": "function",
+  "params": [
+    {
+      "name": "matrix",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "matrix": [
+      [
+        1,
+        300
+      ],
+      [
+        1,
+        300
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "sizes": [
+    100,
+    200,
+    400,
+    6000,
+    90000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Largest square here",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n**.5"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Grow every square",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O((m * n)^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 400
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Largest square ending at each cell, added up.",
+    "slow": "From every cell, grow a square and recheck all of it."
+  }
+}

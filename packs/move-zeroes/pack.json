@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "move-zeroes",
+  "number": 283,
+  "title": "Move Zeroes",
+  "method": "moveZeroes",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "void",
+  "result": "arg:nums",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        10000
+      ],
+      [
+        -2147483648,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    250,
+    500,
+    1000,
+    3100,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Swap into the next slot",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Bubble zeros right",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 1000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Swap each non-zero value into the next free slot.",
+    "slow": "Bubble zeros to the right."
+  }
+}

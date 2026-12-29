@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "cheapest-flights-within-k-stops",
+  "number": 787,
+  "title": "Cheapest Flights Within K Stops",
+  "method": "findCheapestPrice",
+  "kind": "function",
+  "params": [
+    {
+      "name": "n",
+      "type": "int"
+    },
+    {
+      "name": "flights",
+      "type": "int[][]"
+    },
+    {
+      "name": "src",
+      "type": "int"
+    },
+    {
+      "name": "dst",
+      "type": "int"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cities",
+  "limits": {
+    "n": [
+      [
+        1,
+        100
+      ]
+    ],
+    "flights": [
+      [
+        0,
+        4950
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        0,
+        10000
+      ]
+    ],
+    "src": [
+      [
+        0,
+        99
+      ]
+    ],
+    "dst": [
+      [
+        0,
+        99
+      ]
+    ],
+    "k": [
+      [
+        0,
+        99
+      ]
+    ]
+  },
+  "sizes": [
+    10,
+    12,
+    14,
+    30,
+    50,
+    80
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Bellman-Ford",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(k * E)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**3",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every route",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(2^n * E)",
+      "space": "O(n)",
+      "cost": {
+        "time": "2**n*(n**2+30)",
+        "space": "n"
+      },
+      "maxSize": 14
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Bellman-Ford limited to k + 1 rounds.",
+    "slow": "Try every route with at most k stops."
+  }
+}

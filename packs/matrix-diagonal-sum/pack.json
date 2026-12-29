@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "matrix-diagonal-sum",
+  "number": 1572,
+  "title": "Matrix Diagonal Sum",
+  "method": "diagonalSum",
+  "kind": "function",
+  "params": [
+    {
+      "name": "mat",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "mat": [
+      [
+        1,
+        100
+      ],
+      [
+        1,
+        100
+      ],
+      [
+        1,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    2500,
+    5000,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two cells per row",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**.5",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Check every cell",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Read two cells per row.",
+    "slow": "Check every cell."
+  }
+}

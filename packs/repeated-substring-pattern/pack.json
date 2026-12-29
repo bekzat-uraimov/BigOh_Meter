@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "repeated-substring-pattern",
+  "number": 459,
+  "title": "Repeated Substring Pattern",
+  "method": "repeatedSubstringPattern",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        1,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    210,
+    420,
+    850,
+    2900,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "KMP failure table",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every block length",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 850
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "KMP failure table: the leftover period must divide n.",
+    "slow": "Compare letter by letter for every block length."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "string-compression",
+  "number": 443,
+  "title": "String Compression",
+  "method": "compress",
+  "kind": "function",
+  "params": [
+    {
+      "name": "chars",
+      "type": "string[]"
+    }
+  ],
+  "returns": "int",
+  "result": "prefix:chars",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "chars": [
+      [
+        1,
+        2000
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "sizes": [
+    500,
+    1000,
+    2000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Read and write pointers",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Shift after every run",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Read runs with one pointer, write with another.",
+    "slow": "Shift the rest of the list after every run."
+  }
+}

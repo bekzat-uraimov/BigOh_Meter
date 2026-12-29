@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "most-stones-removed-with-same-row-or-column",
+  "number": 947,
+  "title": "Most Stones Removed with Same Row or Column",
+  "method": "removeStones",
+  "kind": "function",
+  "params": [
+    {
+      "name": "stones",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "stones",
+  "limits": {
+    "stones": [
+      [
+        1,
+        1000
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        0,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    150,
+    310,
+    630,
+    1000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Union-find",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n * a(n))",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Compare with every stone",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 630
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Union-find over rows and columns; answer is stones minus groups.",
+    "slow": "Search groups by comparing with every stone."
+  }
+}

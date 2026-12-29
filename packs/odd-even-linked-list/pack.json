@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "odd-even-linked-list",
+  "number": 328,
+  "title": "Odd Even Linked List",
+  "method": "oddEvenList",
+  "kind": "function",
+  "params": [
+    {
+      "name": "head",
+      "type": "ListNode"
+    }
+  ],
+  "returns": "ListNode",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "head": [
+      [
+        0,
+        10000
+      ],
+      [
+        -1000000,
+        1000000
+      ]
+    ]
+  },
+  "sizes": [
+    300,
+    600,
+    1200,
+    3400,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Relink in one pass",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Walk from the head",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 1200
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Relink odd and even nodes in one pass.",
+    "slow": "Pull each odd node forward by walking from the head."
+  }
+}

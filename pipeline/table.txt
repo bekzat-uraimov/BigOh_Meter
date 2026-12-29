@@ -1,0 +1,153 @@
+# id | types | returns | result | compare | unit | fast: name; time; space | slow: name; time; space | limits
+# A label may carry its cost model after "=", used to check measured growth. n is the size.
+# Limits: length ranges first, then the value range.
+88|int[],int,int[],int|void|arg:nums1|exact|numbers|Fill from the back; O(m + n)=n; O(1)|Shift and insert; O(m * n)=n**2; O(1)|nums1 1..200 -1e9..1e9; m 0..200; nums2 0..200 -1e9..1e9; n 0..200
+27|int[],int|int|prefix:nums|custom:same_prefix|numbers|Write pointer; O(n); O(1)|Shift after each match; O(n^2); O(1)|nums 0..100 0..50; val 0..100
+26|int[]|int|prefix:nums|exact|numbers|Write pointer; O(n); O(1)|Search kept values; O(n * distinct)=n*min(n,200); O(distinct)=1|nums 1..30000 -100..100
+80|int[]|int|prefix:nums|exact|numbers|Look two back; O(n); O(1)|Count kept values; O(n^2); O(n)|nums 1..30000 -10000..10000
+169|int[]|int|return|exact|numbers|Voting; O(n); O(1)|Count each value; O(n^2); O(1)|nums 1..50000 -1e9..1e9
+189|int[],int|void|arg:nums|exact|numbers|Three reversals; O(n); O(1)|Shift k times; O(n * k)=n**2; O(1)|nums 1..100000 -2147483648..2147483647; k 0..100000
+121|int[]|int|return|exact|prices|Lowest so far; O(n); O(1)|Try every pair; O(n^2); O(1)|prices 1..100000 0..10000
+122|int[]|int|return|exact|prices|Add every rise; O(n); O(1)|DP over buy days; O(n^2); O(n)|prices 1..30000 0..10000
+55|int[]|bool|return|exact|numbers|Farthest reach; O(n); O(1)|Mark reachable; O(n^2); O(n)|nums 1..10000 0..100000
+45|int[]|int|return|exact|numbers|Greedy levels; O(n); O(1)|DP over jumps; O(n^2); O(n)|nums 1..10000 0..1000
+274|int[]|int|return|exact|papers|Count by citations; O(n); O(n)|Test every h; O(n^2); O(1)|citations 1..5000 0..1000
+380||void|return|custom:valid_random|calls|List plus map; O(1) per call=n; O(n)|Plain list; O(n) per call=n**2; O(n)|calls 1..200000
+238|int[]|int[]|return|exact|numbers|Prefix and suffix; O(n); O(n)|Multiply the others; O(n^2); O(n)|nums 2..100000 -30..30
+134|int[],int[]|int|return|custom:valid_start|stations|Restart when empty; O(n); O(1)|Try every start; O(n^2); O(1)|gas 1..100000 0..10000; cost 1..100000 0..10000
+135|int[]|int|return|exact|children|Two passes; O(n); O(n)|Repeat until stable; O(n^2); O(n)|ratings 1..20000 0..20000
+42|int[]|int|return|exact|bars|Two pointers; O(n); O(1)|Scan both sides; O(n^2); O(1)|height 1..20000 0..100000
+13|string|int|return|exact|characters|Subtract smaller; O(n); O(1)|Generate numerals; O(value * n); O(n)|s 1..15
+12|int|string|return|exact|value|Greedy divmod; O(1); O(1)|Write ones, replace; O(num); O(num)|num 1..3999
+58|string|int|return|exact|characters|Scan from the end; O(last word)=1; O(1)|Scan everything; O(n); O(1)|s 1..10000
+14|string[]|string|return|exact|strings|Column by column; O(total characters)=n; O(prefix)=1|Test each length; O(total * length)=n; O(length)=1|strs 1..200 0..200
+151|string|string|return|exact|characters|Split and join; O(n); O(n)|Split for every word; O(n * words)=n**2; O(n)|s 1..10000
+6|string,int|string|return|exact|characters|Append to rows; O(n); O(n)|Draw the grid; O(n * rows)=n**2; O(n * rows)=n**2|s 1..1000; numRows 1..1000
+28|string,string|int|return|exact|characters|KMP; O(n + m)=n; O(m)=n|Compare every start; O(n * m)=n**2; O(1)|haystack 1..10000; needle 1..10000
+68|string[],int|string[]|return|exact|words|Greedy with divmod; O(total characters)=n; O(total characters)=n|Add one space at a time; O(lines * width^2)=n; O(total characters)=n|words 1..300 1..20; maxWidth 1..100
+125|string|bool|return|exact|characters|Two pointers; O(n); O(1)|Find letters by counting; O(n^2); O(1)|s 1..200000
+392|string,string|bool|return|exact|characters|One walk; O(n); O(1)|Common subsequence table; O(m * n)=n; O(m * n)=n|s 0..100; t 0..10000
+167|int[],int|int[]|return|exact|numbers|Two pointers; O(n); O(1)|Try every pair; O(n^2); O(1)|numbers 2..30000 -1000..1000; target -1000..1000
+11|int[]|int|return|exact|walls|Two pointers; O(n); O(1)|Try every pair; O(n^2); O(1)|height 2..100000 0..10000
+15|int[]|int[][]|return|sorted_nested|numbers|Sort, two pointers; O(n^2); O(n + output)=n|Try every triple; O(n^3); O(output)=1|nums 3..3000 -100000..100000
+209|int,int[]|int|return|exact|numbers|Shrinking window; O(n); O(1)|Extend every start; O(n^2); O(1)|target 1..1e9; nums 1..100000 1..10000
+3|string|int|return|exact|characters|Last index map; O(n); O(alphabet)=1|Extend every start; O(n * alphabet^2)=n; O(alphabet)=1|s 0..50000
+30|string,string[]|int[]|return|sorted_list|characters|Window per offset; O(n * L)=n; O(k * L + output)=n|Recount every start; O(n * k)=n**2; O(k * L + output)=n|s 1..10000; words 1..5000 1..30
+76|string,string|string|return|custom:valid_window|characters|Sliding window; O(m + n)=n; O(alphabet + output)=n|Restart the count; O(n^2); O(alphabet + output)=n|s 1..100000; t 1..100000
+36|string[][]|bool|return|exact|cells|One pass with a set; O(81)=1; O(81)=1|Compare cell pairs; O(81^2)=1; O(1)|board 9..9 9..9 1..1
+54|int[][]|int[]|return|exact|cells|Shrinking borders; O(m * n)=n; O(m * n)=n|Peel and rotate; O(m * n * (m + n))=n**1.5; O(m * n)=n|matrix 1..10 1..10 -100..100
+48|int[][]|void|arg:matrix|exact|cells|Transpose, reverse; O(cells)=n; O(1)|Second matrix; O(cells)=n; O(cells)=n|matrix 1..20 1..20 -1000..1000
+73|int[][]|void|arg:matrix|exact|cells|Markers in place; O(m * n)=n; O(1)|Clear per zero; O(m * n * (m + n))=n**1.5; O(m * n)=n|matrix 1..200 1..200 -2147483648..2147483647
+289|int[][]|void|arg:board|exact|cells|Second bit; O(m * n)=n; O(1)|List of live cells; O((m * n)^2)=n**2; O(m * n)=n|board 1..25 1..25 0..1
+383|string,string|bool|return|exact|letters|Count letters; O(m + n)=n; O(alphabet)=1|Remove from a list; O(m * n)=n**2; O(n)|ransomNote 1..100000; magazine 1..100000
+205|string,string|bool|return|exact|characters|Two maps; O(n); O(alphabet)=1|Check every pair; O(n^2); O(1)|s 1..50000; t 1..50000
+290|string,string|bool|return|exact|words|Two maps; O(n); O(n)|Compare every pair; O(n^2); O(n)|pattern 1..300; s 1..3000
+242|string,string|bool|return|exact|letters|Count letters; O(n); O(alphabet)=1|Cross off letters; O(n^2); O(n)|s 1..50000; t 1..50000
+49|string[]|string[][]|return|sorted_nested|words|Letter count key; O(n * L)=n; O(n * L)=n|Compare with each group; O(n^2 * L log L)=n**2; O(n * L)=n|strs 1..10000 0..100
+1|int[],int|int[]|return|sorted_list|numbers|Hash map; O(n); O(n)|Try every pair; O(n^2); O(1)|nums 2..10000 -1e9..1e9; target -1e9..1e9
+202|int|bool|return|exact|value|Cycle detection; O(log n); O(1)|Fixed 1000 rounds; O(log n)=1; O(1)|n 1..2147483647
+219|int[],int|bool|return|exact|numbers|Last index map; O(n); O(n)|Check next k; O(n * k)=n**2; O(1)|nums 1..100000 -1e9..1e9; k 0..100000
+128|int[]|int|return|exact|numbers|Set lookups; O(n); O(n)|Search the list; O(n^2); O(1)|nums 0..100000 -1e9..1e9
+228|int[]|string[]|return|exact|numbers|One pass; O(n); O(n)|Search neighbours; O(n^2); O(n)|nums 0..20 -2147483648..2147483647
+56|int[][]|int[][]|return|sorted_list|intervals|Sort, extend last; O(n log n); O(n)|Merge against all; O(n^2); O(n)|intervals 1..10000 2..2 0..10000
+57|int[][],int[]|int[][]|return|exact|intervals|Copy, merge, copy; O(n); O(n)|Merge all pairs; O(n^2); O(n)|intervals 0..10000 2..2 0..100000; newInterval 2..2 0..100000
+452|int[][]|int|return|exact|balloons|Sort by end; O(n log n); O(n)|Rescan after each shot; O(n^2); O(n)|points 1..100000 2..2 -2147483648..2147483647
+20|string|bool|return|exact|brackets|Stack; O(n); O(n)|Remove pairs; O(n^2); O(n)|s 1..10000
+71|string|string|return|exact|characters|Stack of folders; O(n); O(n)|Rebuild the path; O(n^2); O(n)|path 1..3000
+155||void|return|exact|calls|Minimum with each value; O(1) per call=n; O(n)|Scan for minimum; O(n) per call=n**2; O(n)|calls 1..30000
+150|string[]|int|return|exact|tokens|Stack; O(n); O(n)|Replace and restart; O(n^2); O(n)|tokens 1..10000 1..4
+224|string|int|return|exact|characters|Stack of totals; O(n); O(1)|Rebuild the string; O(n^2); O(n)|s 1..300000
+141|CyclicListNode|bool|return|exact|nodes|Slow and fast; O(n); O(1)|Search visited list; O(n^2); O(n)|head 0..10000 -100000..100000
+2|ListNode,ListNode|ListNode|return|exact|digits|Digit by digit; O(n); O(n)|Walk to each digit; O(n^2); O(n)|l1 1..100 0..9; l2 1..100 0..9
+21|ListNode,ListNode|ListNode|return|exact|nodes|Relink smaller; O(m + n)=n; O(1)|Insert one by one; O(m * n)=n**2; O(1)|list1 0..50 -100..100; list2 0..50 -100..100
+138|RandomListNode|RandomListNode|return|exact|nodes|Weave copies; O(n); O(n)|Search a list; O(n^2); O(n)|head 0..1000
+92|ListNode,int,int|ListNode|return|exact|nodes|One pass; O(n); O(1)|Swap from both ends; O(n^2); O(1)|head 1..500 -500..500; left 1..500; right 1..500
+25|ListNode,int|ListNode|return|exact|nodes|Reverse in place; O(n); O(1)|Rebuild per group; O(n^2 / k)=n**2; O(n)|head 1..5000 0..1000; k 1..5000
+19|ListNode,int|ListNode|return|exact|nodes|Two pointers; O(n); O(1)|Count from each node; O(n^2); O(1)|head 1..30 0..100; n 1..30
+82|ListNode|ListNode|return|exact|nodes|Skip equal runs; O(n); O(1)|Count every value; O(n^2); O(n)|head 0..300 -100..100
+61|ListNode,int|ListNode|return|exact|nodes|Close and cut; O(n); O(1)|One step at a time; O(n * k)=n**2; O(1)|head 0..500 -100..100; k 0..2e9
+86|ListNode,int|ListNode|return|exact|nodes|Two lists; O(n); O(1)|Bubble values left; O(n^2); O(1)|head 0..200 -100..100; x -200..200
+146|int|void|return|exact|calls|Map and linked list; O(1) per call=n; O(capacity)=n|Ordered list; O(capacity) per call=n**2; O(capacity)=n|calls 1..200000
+104|TreeNode|int|return|exact|nodes|Depth-first; O(n); O(h) call stack=1|Search each depth; O(n * h); O(h) call stack=1|root 0..10000 -100..100
+100|TreeNode,TreeNode|bool|return|exact|nodes|Walk together; O(n); O(h) call stack=1|Compare strings; O(n * h); O(n)|p 0..100 -10000..10000; q 0..100 -10000..10000
+226|TreeNode|TreeNode|return|exact|nodes|Swap children; O(n); O(h) call stack=1|Collect each depth; O(n * h); O(width)=1|root 0..100 -100..100
+101|TreeNode|bool|return|exact|nodes|Mirrored pairs; O(n); O(h) call stack=1|Build a mirror; O(n); O(n)|root 1..1000 -100..100
+105|int[],int[]|TreeNode|return|exact|nodes|Position map; O(n); O(n)|Search and slice; O(n^2); O(n^2)|preorder 1..3000 -3000..3000; inorder 1..3000 -3000..3000
+106|int[],int[]|TreeNode|return|exact|nodes|Position map; O(n); O(n)|Search and slice; O(n^2); O(n^2)|inorder 1..3000 -3000..3000; postorder 1..3000 -3000..3000
+117|NextTreeNode|NextTreeNode|return|exact|nodes|Follow next pointers; O(n); O(1)|Collect each depth; O(n * h); O(n)|root 0..6000 -100..100
+114|TreeNode|void|arg:root|exact|nodes|Move right subtrees; O(n); O(1)|Join preorder lists; O(n^2); O(n)|root 0..2000 -100..100
+112|TreeNode,int|bool|return|exact|nodes|Subtract going down; O(n); O(h) call stack=1|Save every path; O(n * h); O(n * h)|root 0..5000 -1000..1000; targetSum -1000..1000
+129|TreeNode|int|return|exact|nodes|Carry the number; O(n); O(h) call stack=1|Save path strings; O(n * h)=n; O(n * h)=n|root 1..1000 0..9
+124|TreeNode|int|return|exact|nodes|One recursion; O(n); O(h) call stack=1|Recompute paths; O(n * h); O(h) call stack=1|root 1..30000 -1000..1000
+173|TreeNode|void|return|exact|nodes|Left spine stack; O(1) per call=n; O(n)|Scan the tree; O(n) per call=n**2; O(n)|calls 1..100000
+222|TreeNode|int|return|exact|nodes|Perfect subtrees; O(log^2 n)=log2(n)**2; O(log n) call stack=1|Visit every node; O(n); O(log n) call stack=1|root 0..50000 0..50000
+236|TreeNode,TreeNodeRef,TreeNodeRef|TreeNodeRef|return|exact|nodes|One recursion; O(n); O(h) call stack=1|Search every subtree; O(n * h)=n**2; O(h) call stack=1|root 2..100000 -1e9..1e9; p -1e9..1e9; q -1e9..1e9
+199|TreeNode|int[]|return|exact|nodes|Right side first; O(n); O(h)=1|Collect each depth; O(n * h); O(n)|root 0..100 -100..100
+637|TreeNode|float[]|return|float|nodes|Breadth-first; O(n); O(width)=n/log2(n)|Collect each depth; O(n * h); O(width)=n/log2(n)|root 1..10000 -2147483648..2147483647
+102|TreeNode|int[][]|return|exact|nodes|Breadth-first; O(n); O(n)|Collect each depth; O(n * h); O(n)|root 0..2000 -1000..1000
+103|TreeNode|int[][]|return|exact|nodes|Breadth-first; O(n); O(n)|Collect each depth; O(n * h); O(n)|root 0..2000 -100..100
+530|TreeNode|int|return|exact|nodes|Inorder neighbours; O(n); O(h) call stack=1|Compare every pair; O(n^2); O(n)|root 2..10000 0..100000
+230|TreeNode,int|int|return|exact|nodes|Stop at k; O(h + k)=n; O(h)=1|Remove minimum k times; O(n * k)=n**2; O(n)|root 1..10000 0..10000; k 1..10000
+98|TreeNode|bool|return|exact|nodes|Allowed range; O(n); O(h) call stack=1|Check both subtrees; O(n * h); O(h)=1|root 1..10000 -2147483648..2147483647
+200|string[][]|int|return|exact|cells|Flood fill; O(m * n)=n; O(m * n)=n|Search a visited list; O((m * n)^2)=n**2; O(m * n)=n|grid 1..300 1..300 1..1
+130|string[][]|void|arg:board|exact|cells|Start at the border; O(m * n)=n; O(m * n)=n|Search from every O; O((m * n)^2)=n**2; O(m * n)=n|board 1..200 1..200 1..1
+133|GraphNode|GraphNode|return|exact|nodes|Map of copies; O(V + E)=n; O(V + E)=n|Search a pair list; O(V * E)=n**2; O(V + E)=n|node 0..100 0..100
+399|string[][],float[],string[][]|float[]|return|float|equations|Union-find; O(E + Q)=n; O(V)=n|Rescan equations; O(Q * V * E)=n**3; O(V)=n|equations 1..20 2..2 1..5; values 1..20 0..20; queries 1..20 2..2 1..5
+207|int,int[][]|bool|return|exact|courses|In-degrees; O(V + E)=n; O(V + E)=n|Rescan pairs; O(V * E)=n**2; O(V)=n|numCourses 1..2000; prerequisites 0..5000 2..2 0..1999
+210|int,int[][]|int[]|return|custom:valid_order|courses|In-degrees; O(V + E)=n; O(V + E)=n|Rescan pairs; O(V * E)=n**2; O(V)=n|numCourses 1..2000; prerequisites 0..5000 2..2 0..1999
+909|int[][]|int|return|exact|squares|Breadth-first; O(squares)=n; O(squares)=n|Relax until stable; O(squares^2)=n**2; O(squares)=n|board 2..20 2..20 -1..400
+433|string,string,string[]|int|return|exact|genes|Breadth-first; O(B * L)=n; O(B * L)=n|Try every path; O(B!)=1; O(B)=n|startGene 8..8; endGene 8..8; bank 0..10 8..8
+127|string,string,string[]|int|return|exact|words|Search from both ends; O(N * L^2)=n; O(N * L^2)=n|Compare whole list; O(N^2 * L)=n**2; O(N)=n|beginWord 1..10; endWord 1..10; wordList 1..5000 1..10
+208||void|return|exact|calls|Nested dictionaries; O(L) per call=n; O(total characters)=n|Scan the word list; O(N * L) per call=n**2; O(N)=n|calls 1..30000
+211||void|return|exact|calls|Trie; O(L) per call=n; O(total characters)=n|Compare every word; O(N * L) per call=n**2; O(N)=n|calls 1..10000
+212|string[][],string[]|string[]|return|sorted_list|words|Trie with pruning; O(total characters + cells * 4^L)=n; O(total characters)=n|Search per word; O(words * cells * 3^L)=n; O(L)=1|board 1..12 1..12 1..1; words 1..30000 1..10
+17|string|string[]|return|sorted_list|digits|Extend by one digit; O(4^n * n)=4**n; O(4^n * n)=4**n|Generate all words; O(26^n * n)=26**n; O(4^n * n)=4**n|digits 0..4
+77|int,int|int[][]|return|sorted_nested|numbers|Backtrack early; O(k * C(n, k))=comb(n+1,4); O(k * C(n, k))=comb(n,4)|Build all subsets; O(2^n * n)=2**n*n; O(k * C(n, k))=comb(n,4)|n 1..20; k 1..20
+46|int[]|int[][]|return|sorted_list|numbers|Swap in place; O(n * n!)=factorial(n); O(n * n!)=factorial(n)*(56+8*n)|Try every order; O(n^n * n)=n**n*(n+8); O(n * n!)=factorial(n)*(56+8*n)|nums 1..6 -10..10
+39|int[],int|int[][]|return|sorted_nested|target|Pruned search; O(k^(T / min)); O(output)|Try every order; O(k^(T / min)), all orders; O(output)|candidates 1..30 2..40; target 1..40
+52|int|int|return|exact|queens|Bitmasks; O(n!), pruned=4**n; O(n) call stack=1|Check permutations; O(n! * n)=factorial(n)*n; O(n)=1|n 1..9
+22|int|string[]|return|sorted_list|pairs|Valid prefixes only; O(4^n / sqrt(n))=comb(2*n,n)/(n+1); O(4^n / sqrt(n))=comb(2*n,n)/(n+1)|Test all strings; O(4^n * n)=4**n*(n+8); O(4^n / sqrt(n))=comb(2*n,n)/(n+1)|n 1..8
+79|string[][],string|bool|return|exact|cells|Backtrack in place; O(cells * 3^L)=1; O(L) call stack=1|Keep partial paths; O(cells * 3^L)=1; O(paths * L)=1|board 1..6 1..6 1..1; word 1..15
+108|int[]|TreeNode|return|custom:balanced_bst|nodes|Indexes only; O(n); O(n)|Copy slices; O(n log n); O(n)|nums 1..10000 -10000..10000
+148|ListNode|ListNode|return|exact|nodes|Merge sort; O(n log n); O(1)|Insertion sort; O(n^2); O(1)|head 0..50000 -100000..100000
+427|int[][]|QuadNode|return|exact|cells|Merge equal leaves; O(cells)=n; O(cells)=n|Copy and scan; O(cells * log(cells))=n*log2(n); O(cells)=n|grid 1..64 1..64 0..1
+23|ListNode[]|ListNode|return|exact|lists|Merge in pairs; O(N log k)=n*log2(n); O(1)|Scan all heads; O(N * k)=n**2; O(1)|lists 0..10000 0..500 -10000..10000
+53|int[]|int|return|exact|numbers|Kadane on a copy; O(n); O(n)|Sum from every start; O(n^2); O(1)|nums 1..100000 -10000..10000
+918|int[]|int|return|exact|numbers|Maximum and minimum; O(n); O(1)|Sum around the circle; O(n^2); O(1)|nums 1..30000 -30000..30000
+35|int[],int|int|return|exact|numbers|Binary search; O(log n); O(1)|Linear scan; O(n); O(1)|nums 1..10000 -10000..10000; target -10000..10000
+74|int[][],int|bool|return|exact|cells|Binary search; O(log(m * n))=log2(n); O(1)|Check every cell; O(m * n)=n; O(1)|matrix 1..100 1..100 -10000..10000; target -10000..10000
+162|int[]|int|return|custom:is_peak|numbers|Binary search; O(log n); O(1)|Walk to the peak; O(n); O(1)|nums 1..1000 -2147483648..2147483647
+33|int[],int|int|return|exact|numbers|Binary search; O(log n); O(1)|Linear scan; O(n); O(1)|nums 1..5000 -10000..10000; target -10000..10000
+34|int[],int|int[]|return|exact|numbers|Two binary searches; O(log n); O(1)|Scan the array; O(n); O(1)|nums 0..100000 -1e9..1e9; target -1e9..1e9
+153|int[]|int|return|exact|numbers|Binary search; O(log n); O(1)|Scan the array; O(n); O(1)|nums 1..5000 -5000..5000
+4|int[],int[]|float|return|float|numbers|Binary search a cut; O(log n); O(1)|Merge both; O(m + n)=n; O(m + n)=n|nums1 0..1000 -1000000..1000000; nums2 0..1000 -1000000..1000000
+215|int[],int|int|return|exact|numbers|Quickselect; O(n) average=n; O(n)|Remove the maximum; O(n * k)=n**2; O(n)|nums 1..100000 -10000..10000; k 1..100000
+502|int,int,int[],int[]|int|return|exact|projects|Sort and heap; O(n log n); O(n)|Scan every pick; O(n * k)=n**2; O(n)|k 1..100000; w 0..1e9; profits 1..100000 0..10000; capital 1..100000 0..1e9
+373|int[],int[],int|int[][]|return|custom:same_sums|numbers|Heap of next pairs; O(k log k)=n*log2(n); O(k)=n|Sort every pair; O(m * n * log(m * n))=n**2*log2(n); O(m * n)=n**2|nums1 1..100000 -1e9..1e9; nums2 1..100000 -1e9..1e9; k 1..10000
+295||void|return|float|numbers|Two heaps; O(log n) per add=n*log2(n); O(n)|Sort for each median; O(n log n) per median=n**2; O(n)|calls 1..50000
+67|string,string|string|return|exact|digits|Carry, reverse once; O(n); O(n)|Recompute each carry; O(n^2); O(n)|a 1..10000; b 1..10000
+190|int|int|return|exact|value|Swap halves; O(1); O(1)|Through a string; O(32)=1; O(32)=1|n 0..2147483647
+191|int|int|return|exact|value|Remove lowest bit; O(set bits)=1; O(1)|Test 32 positions; O(32)=1; O(1)|n 1..2147483647
+136|int[]|int|return|exact|numbers|XOR; O(n); O(1)|Count every value; O(n^2); O(1)|nums 1..30000 -30000..30000
+137|int[]|int|return|exact|numbers|Bits modulo 3; O(n); O(1)|Count every value; O(n^2); O(1)|nums 1..30000 -2147483648..2147483647
+201|int,int|int|return|exact|numbers in range|Common prefix; O(log n); O(1)|AND everything; O(n); O(1)|left 0..2147483647; right 0..2147483647
+9|int|bool|return|exact|value|Reverse half; O(digits)=1; O(1)|Digit lists; O(digits^2)=1; O(digits)=1|x -2147483648..2147483647
+66|int[]|int[]|return|exact|digits|Carry the nines; O(trailing nines)=1; O(1)|Rescan for nines; O(n^2); O(n)|digits 1..100 0..9
+172|int|int|return|exact|value|Count fives; O(log n); O(1)|Compute the factorial; O(n^2 log n)=n**2*log2(n); O(n log n)=n*log2(n)|n 0..10000
+69|int|int|return|exact|value|Binary search; O(log x)=log2(n); O(1)|Count up; O(sqrt(x))=n**0.5; O(1)|x 0..2147483647
+50|float,int|float|return|float|exponent|Repeated squaring; O(log n); O(1)|Multiply n times; O(n); O(1)|x -100..100; n -2147483648..2147483647
+149|int[][]|int|return|exact|points|Count slopes; O(n^2); O(n)|Check every line; O(n^3); O(1)|points 1..300 2..2 -10000..10000
+70|int|int|return|exact|steps|Two variables; O(n); O(1)|Plain recursion; O(1.62^n)=1.618**n; O(n) call stack=1|n 1..45
+198|int[]|int|return|exact|houses|Two variables; O(n); O(1)|Plain recursion; O(1.62^n)=1.618**n; O(n) call stack=1|nums 1..100 0..400
+139|string,string[]|bool|return|exact|characters|DP over ends; O(n * M^2)=n; O(n)|Plain recursion; O(2^n)=1.928**n; O(n) call stack=n|s 1..300; wordDict 1..1000 1..20
+322|int[],int|int|return|exact|amount|Bottom-up DP; O(amount * coins)=n; O(amount)=n|Plain recursion; O(coins^amount)=1.7049**n; O(amount) call stack=1|coins 1..12 1..2147483647; amount 0..10000
+300|int[]|int|return|exact|numbers|Smallest tails; O(n log n); O(sqrt(n)) typical=n**0.5|DP over earlier; O(n^2); O(n)|nums 1..2500 -10000..10000
+120|int[][]|int|return|exact|rows|Collapse rows; O(n^2); O(n)|Plain recursion; O(2^n)=2**n; O(n) call stack=1|triangle 1..200 1..200 -10000..10000
+64|int[][]|int|return|exact|rows|One DP row; O(m * n)=n**2; O(n)|Plain recursion; O(2^(m + n))=comb(2*n,n); O(m + n) call stack=1|grid 1..200 1..200 0..200
+63|int[][]|int|return|exact|rows|One DP row; O(m * n)=n**2; O(n)|Plain recursion; O(2^(m + n))=comb(2*n,n); O(m + n) call stack=1|obstacleGrid 1..100 1..100 0..1
+5|string|string|return|custom:valid_palindrome|characters|Manacher; O(n); O(n)=16*n+64*max(n-256,0)|Test every substring; O(n^3); O(n)|s 1..1000
+97|string,string,string|bool|return|exact|characters|One DP row; O(m * n)=n**2; O(n)|Plain recursion; O(2^(m + n))=comb(2*n,n); O(m + n) call stack=1|s1 0..100; s2 0..100; s3 0..200
+72|string,string|int|return|exact|characters|One DP row; O(m * n)=n**2; O(n)|Plain recursion; O(3^(m + n))=5.83**n/n**0.5; O(m + n) call stack=1|word1 0..500; word2 0..500
+123|int[]|int|return|exact|prices|Four values; O(n); O(1)|Split every day; O(n^2); O(1)|prices 1..100000 0..100000
+188|int,int[]|int|return|exact|prices|Values per trade; O(n * k)=n**2; O(k)=n|Try every buy day; O(n^2 * k)=n**3; O(n * k)=n**2|k 1..100; prices 1..1000 0..1000
+221|string[][]|int|return|exact|cells|DP on corners; O(m * n)=n; O(n) per row=n**0.5|Grow each square; O((m * n)^2)=n**2; O(1)|matrix 1..300 1..300 1..1

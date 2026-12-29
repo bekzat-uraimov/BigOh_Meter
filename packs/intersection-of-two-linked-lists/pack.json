@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "intersection-of-two-linked-lists",
+  "number": 160,
+  "title": "Intersection of Two Linked Lists",
+  "method": "getIntersectionNode",
+  "kind": "function",
+  "params": [
+    {
+      "name": "heads",
+      "type": "SharedLists"
+    }
+  ],
+  "returns": "ListNodeRef",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "heads": [
+      [
+        3,
+        3
+      ],
+      [
+        0,
+        30000
+      ],
+      [
+        1,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    250,
+    500,
+    1000,
+    5400,
+    30000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two walkers switch",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m + n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Check every pair",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 1000
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Two walkers switch lists at the end and meet.",
+    "slow": "Check every node of A against all of B."
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "subarray-sums-divisible-by-k",
+  "number": 974,
+  "title": "Subarray Sums Divisible by K",
+  "method": "subarraysDivByK",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        30000
+      ],
+      [
+        -10000,
+        10000
+      ]
+    ],
+    "k": [
+      [
+        2,
+        10000
+      ]
+    ]
+  },
+  "sizes": [
+    190,
+    380,
+    770,
+    4800,
+    30000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Count remainders",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n + k)",
+      "space": "O(k)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Sum from every start",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 770
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Count prefix remainders.",
+    "slow": "Sum from every start."
+  }
+}

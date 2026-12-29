@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "capacity-to-ship-packages-within-d-days",
+  "number": 1011,
+  "title": "Capacity To Ship Packages Within D Days",
+  "method": "shipWithinDays",
+  "kind": "function",
+  "params": [
+    {
+      "name": "weights",
+      "type": "int[]"
+    },
+    {
+      "name": "days",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "packages",
+  "limits": {
+    "weights": [
+      [
+        1,
+        50000
+      ],
+      [
+        1,
+        500
+      ]
+    ],
+    "days": [
+      [
+        1,
+        50000
+      ]
+    ]
+  },
+  "sizes": [
+    50,
+    100,
+    200,
+    5000,
+    50000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Binary search the load",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n log(sum))",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every load",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * sum)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      },
+      "maxSize": 200
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Binary search on the capacity.",
+    "slow": "Try every capacity in order."
+  }
+}

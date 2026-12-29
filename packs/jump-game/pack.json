@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "jump-game",
+  "number": 55,
+  "title": "Jump Game",
+  "method": "canJump",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "bool",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        10000
+      ],
+      [
+        0,
+        100000
+      ]
+    ]
+  },
+  "sizes": [
+    350,
+    700,
+    1400,
+    3700,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Farthest reach",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Mark reachable",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      },
+      "maxSize": 1400
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Track the farthest index that can be reached.",
+    "slow": "Mark every index reachable from each reachable index."
+  }
+}

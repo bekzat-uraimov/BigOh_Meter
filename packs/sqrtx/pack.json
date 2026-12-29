@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "sqrtx",
+  "number": 69,
+  "title": "Sqrt(x)",
+  "method": "mySqrt",
+  "kind": "function",
+  "params": [
+    {
+      "name": "x",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "value",
+  "limits": {
+    "x": [
+      [
+        0,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    100000,
+    10000000,
+    2147483647
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Binary search",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(log x)",
+      "space": "O(1)",
+      "cost": {
+        "time": "log2(n)",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Count up",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(sqrt(x))",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**0.5",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Binary search on the answer.",
+    "slow": "Count up from zero."
+  }
+}

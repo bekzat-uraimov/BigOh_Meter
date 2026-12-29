@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "reorder-list",
+  "number": 143,
+  "title": "Reorder List",
+  "method": "reorderList",
+  "kind": "function",
+  "params": [
+    {
+      "name": "head",
+      "type": "ListNode"
+    }
+  ],
+  "returns": "void",
+  "result": "arg:head",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "head": [
+      [
+        1,
+        50000
+      ],
+      [
+        1,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    370,
+    750,
+    1500,
+    8600,
+    50000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Split, reverse, weave",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Move the last node",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 1500
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Split, reverse the second half, weave.",
+    "slow": "Walk to the last node and move it, again and again."
+  }
+}

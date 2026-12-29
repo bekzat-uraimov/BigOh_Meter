@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "longest-palindromic-subsequence",
+  "number": 516,
+  "title": "Longest Palindromic Subsequence",
+  "method": "longestPalindromeSubseq",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        1,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    12,
+    14,
+    16,
+    200,
+    400,
+    800
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "One DP row",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Recursion on both ends",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(2^n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "2**n",
+        "space": "1"
+      },
+      "maxSize": 16
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "DP with one row.",
+    "slow": "Recursion on both ends."
+  }
+}

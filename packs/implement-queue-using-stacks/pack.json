@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "implement-queue-using-stacks",
+  "number": 232,
+  "title": "Implement Queue using Stacks",
+  "method": "MyQueue",
+  "kind": "design",
+  "params": [],
+  "returns": "void",
+  "result": "return",
+  "compare": "exact",
+  "unit": "calls",
+  "limits": {
+    "calls": [
+      [
+        1,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    99
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Move only when empty",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(1) per call",
+      "space": "O(n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Move for each push",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n) per call",
+      "space": "O(n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Two stacks, moving items only when the output one is empty.",
+    "slow": "Move everything to a second stack and back for each push."
+  },
+  "noGrowth": "There are at most 100 calls."
+}

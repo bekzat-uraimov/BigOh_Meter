@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "merge-strings-alternately",
+  "number": 1768,
+  "title": "Merge Strings Alternately",
+  "method": "mergeAlternately",
+  "kind": "function",
+  "params": [
+    {
+      "name": "word1",
+      "type": "string"
+    },
+    {
+      "name": "word2",
+      "type": "string"
+    }
+  ],
+  "returns": "string",
+  "result": "return",
+  "compare": "exact",
+  "unit": "characters",
+  "limits": {
+    "word1": [
+      [
+        1,
+        100
+      ]
+    ],
+    "word2": [
+      [
+        1,
+        100
+      ]
+    ]
+  },
+  "sizes": [
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Collect and join once",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m + n)",
+      "space": "O(m + n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Add to the front",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O((m + n)^2)",
+      "space": "O(m + n)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Collect letters in a list and join once.",
+    "slow": "Build from the back, adding letters to the front of a string."
+  },
+  "noGrowth": "The input is at most 100 characters per word."
+}

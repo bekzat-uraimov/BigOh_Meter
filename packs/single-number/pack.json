@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "single-number",
+  "number": 136,
+  "title": "Single Number",
+  "method": "singleNumber",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        30000
+      ],
+      [
+        -30000,
+        30000
+      ]
+    ]
+  },
+  "sizes": [
+    420,
+    850,
+    1700,
+    7100,
+    29999
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "XOR",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Count every value",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 1700
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "XOR everything.",
+    "slow": "Count every value."
+  }
+}

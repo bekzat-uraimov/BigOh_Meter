@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "rotate-image",
+  "number": 48,
+  "title": "Rotate Image",
+  "method": "rotate",
+  "kind": "function",
+  "params": [
+    {
+      "name": "matrix",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "void",
+  "result": "arg:matrix",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "matrix": [
+      [
+        1,
+        20
+      ],
+      [
+        1,
+        20
+      ],
+      [
+        -1000,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    25,
+    100,
+    400
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Transpose, reverse",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(cells)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Second matrix",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(cells)",
+      "space": "O(cells)",
+      "cost": {
+        "time": "n",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Transpose, then reverse each row.",
+    "slow": "Write into a second matrix and copy it back."
+  }
+}

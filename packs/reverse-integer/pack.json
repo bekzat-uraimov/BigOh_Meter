@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "reverse-integer",
+  "number": 7,
+  "title": "Reverse Integer",
+  "method": "reverse",
+  "kind": "function",
+  "params": [
+    {
+      "name": "x",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "value",
+  "limits": {
+    "x": [
+      [
+        -2147483648,
+        2147483647
+      ]
+    ]
+  },
+  "sizes": [
+    1463847412
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Pop and push digits",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(log x)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Digit list and powers",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(d^2)",
+      "space": "O(d)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Pop digits and push them onto the result.",
+    "slow": "Build a digit list from the front, then sum powers of ten."
+  },
+  "noGrowth": "The input is a single number."
+}

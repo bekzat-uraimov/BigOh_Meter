@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "game-of-life",
+  "number": 289,
+  "title": "Game of Life",
+  "method": "gameOfLife",
+  "kind": "function",
+  "params": [
+    {
+      "name": "board",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "void",
+  "result": "arg:board",
+  "compare": "exact",
+  "unit": "cells",
+  "limits": {
+    "board": [
+      [
+        1,
+        25
+      ],
+      [
+        1,
+        25
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  },
+  "sizes": [
+    36,
+    144,
+    625
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Second bit",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(m * n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "List of live cells",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O((m * n)^2)",
+      "space": "O(m * n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Store the next state in the second bit.",
+    "slow": "Keep live cells in a list and search it for each neighbour."
+  }
+}

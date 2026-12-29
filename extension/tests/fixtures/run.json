@@ -1,0 +1,18 @@
+{
+  "source": "Written by hand. UNCONFIRMED: not seen on the real site. The Run button uses its own route.",
+  "confirmed": false,
+  "submit": {
+    "method": "POST",
+    "url": "/problems/two-sum/interpret_solution/",
+    "body": {"lang": "python3", "question_id": "1", "typed_code": "class Solution:\n    def twoSum(self, nums, target):\n        return [0, 1]\n", "data_input": "[2,7,11,15]\n9"},
+    "response": {"interpret_id": "runcode_1798442594.0_fake", "test_case": "[2,7,11,15]\n9"}
+  },
+  "check": {
+    "method": "GET",
+    "url": "/submissions/detail/runcode_1798442594.0_fake/v2/check/",
+    "responses": [
+      {"state": "PENDING"},
+      {"status_code": 10, "lang": "python3", "run_success": true, "correct_answer": true, "status_msg": "Accepted", "state": "SUCCESS"}
+    ]
+  }
+}

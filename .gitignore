@@ -1,0 +1,13 @@
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.tmp/
+extension/dist/
+extension/vendor/
+extension/test-results/
+extension/playwright-report/
+*.zip
+.DS_Store
+extension/dist-gate/
+design/

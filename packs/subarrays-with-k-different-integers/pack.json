@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "subarrays-with-k-different-integers",
+  "number": 992,
+  "title": "Subarrays with K Different Integers",
+  "method": "subarraysWithKDistinct",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        1,
+        20000
+      ],
+      [
+        1,
+        20000
+      ]
+    ],
+    "k": [
+      [
+        1,
+        20000
+      ]
+    ]
+  },
+  "sizes": [
+    170,
+    340,
+    690,
+    3700,
+    20000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Two sliding windows",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(k)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Extend with a set",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(k)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 690
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "At most k kinds, minus at most k - 1.",
+    "slow": "Extend from every start with a set."
+  }
+}

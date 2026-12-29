@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "sum-of-left-leaves",
+  "number": 404,
+  "title": "Sum of Left Leaves",
+  "method": "sumOfLeftLeaves",
+  "kind": "function",
+  "params": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "nodes",
+  "limits": {
+    "root": [
+      [
+        1,
+        1000
+      ],
+      [
+        -1000,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    250,
+    500,
+    1000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Tell each child its side",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(h)",
+      "cost": {
+        "time": "n",
+        "space": "log2(n)"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Save path texts",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n * h)",
+      "space": "O(n * h)",
+      "cost": {
+        "time": "n*log2(n)",
+        "space": "n*log2(n)"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Tell each child whether it is a left child.",
+    "slow": "Save every node with its path text, then look for leaves ending in L."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "fruit-into-baskets",
+  "number": 904,
+  "title": "Fruit Into Baskets",
+  "method": "totalFruit",
+  "kind": "function",
+  "params": [
+    {
+      "name": "fruits",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "trees",
+  "limits": {
+    "fruits": [
+      [
+        1,
+        100000
+      ],
+      [
+        0,
+        99999
+      ]
+    ]
+  },
+  "sizes": [
+    110,
+    230,
+    460,
+    6700,
+    100000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Sliding window",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Extend every start",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**2",
+        "space": "1"
+      },
+      "maxSize": 460
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Window with at most two kinds.",
+    "slow": "Extend from every start."
+  }
+}

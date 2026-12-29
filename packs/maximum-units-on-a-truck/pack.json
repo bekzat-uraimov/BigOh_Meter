@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "maximum-units-on-a-truck",
+  "number": 1710,
+  "title": "Maximum Units on a Truck",
+  "method": "maximumUnits",
+  "kind": "function",
+  "params": [
+    {
+      "name": "boxTypes",
+      "type": "int[][]"
+    },
+    {
+      "name": "truckSize",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "box types",
+  "limits": {
+    "boxTypes": [
+      [
+        1,
+        1000
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        1000
+      ]
+    ],
+    "truckSize": [
+      [
+        1,
+        1000000
+      ]
+    ]
+  },
+  "sizes": [
+    210,
+    420,
+    850
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Buckets by units",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n + 1000)",
+      "space": "O(n + 1000)",
+      "cost": {
+        "time": "n+1000",
+        "space": "n"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Remove the best type",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Bucket boxes by units, fill from the largest.",
+    "slow": "Remove the best box type again and again."
+  }
+}

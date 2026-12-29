@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "longest-palindromic-substring",
+  "number": 5,
+  "title": "Longest Palindromic Substring",
+  "method": "longestPalindrome",
+  "kind": "function",
+  "params": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "string",
+  "result": "return",
+  "compare": "custom:valid_palindrome",
+  "unit": "characters",
+  "limits": {
+    "s": [
+      [
+        1,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    42,
+    85,
+    170,
+    1000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Manacher",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n",
+        "space": "16*n+64*max(n-256,0)"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Test every substring",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^3)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**3",
+        "space": "n"
+      },
+      "maxSize": 170
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Manacher's algorithm.",
+    "slow": "Test every substring."
+  }
+}

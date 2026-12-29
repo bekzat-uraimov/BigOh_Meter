@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "plus-one",
+  "number": 66,
+  "title": "Plus One",
+  "method": "plusOne",
+  "kind": "function",
+  "params": [
+    {
+      "name": "digits",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int[]",
+  "result": "return",
+  "compare": "exact",
+  "unit": "digits",
+  "limits": {
+    "digits": [
+      [
+        1,
+        100
+      ],
+      [
+        0,
+        9
+      ]
+    ]
+  },
+  "sizes": [
+    25,
+    50,
+    100
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Carry the nines",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(trailing nines)",
+      "space": "O(1)",
+      "cost": {
+        "time": "1",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Rescan for nines",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^2)",
+      "space": "O(n)",
+      "cost": {
+        "time": "n**2",
+        "space": "n"
+      }
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Carry through trailing nines only.",
+    "slow": "For each digit, check again whether only nines follow."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "checked": false,
+  "slug": "maximum-product-of-three-numbers",
+  "number": 628,
+  "title": "Maximum Product of Three Numbers",
+  "method": "maximumProduct",
+  "kind": "function",
+  "params": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "result": "return",
+  "compare": "exact",
+  "unit": "numbers",
+  "limits": {
+    "nums": [
+      [
+        3,
+        10000
+      ],
+      [
+        -1000,
+        1000
+      ]
+    ]
+  },
+  "sizes": [
+    30,
+    60,
+    120,
+    1000,
+    10000
+  ],
+  "solutions": [
+    {
+      "id": "fast",
+      "label": "Largest three, smallest two",
+      "files": {
+        "python": "solutions/python/fast.py"
+      },
+      "time": "O(n)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n",
+        "space": "1"
+      }
+    },
+    {
+      "id": "slow",
+      "label": "Try every triple",
+      "files": {
+        "python": "solutions/python/slow.py"
+      },
+      "time": "O(n^3)",
+      "space": "O(1)",
+      "cost": {
+        "time": "n**3",
+        "space": "1"
+      },
+      "maxSize": 120
+    }
+  ],
+  "baseline": "fast",
+  "why": {
+    "fast": "Three largest, or the largest with the two smallest.",
+    "slow": "Try every triple."
+  }
+}
