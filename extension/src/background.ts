@@ -2,9 +2,11 @@ import { isSlug } from "./leetcode-adapter";
 import type { PanelState, ToBackground, ToContent, ToOffscreen } from "./types";
 
 let creating: Promise<void> | null = null;
+let closing: Promise<void> | null = null;
 let slugs: Promise<Set<string>> | null = null;
 
 async function ensureOffscreen(): Promise<void> {
+  await closing;
   // hasDocument() is already true while the document loads, so a creation in progress still counts.
   if ((await chrome.offscreen.hasDocument()) && !creating) return;
   creating ??= chrome.offscreen
@@ -37,6 +39,10 @@ async function hasPack(slug: string): Promise<boolean> {
 async function handle(message: ToBackground, tab: number | undefined): Promise<void> {
   if (message.type === "state") {
     if (tab === undefined) toTab(message.tab, message.run, message.state);
+    return;
+  }
+  if (message.type === "idle") {
+    if (tab === undefined) closing = chrome.offscreen.closeDocument().catch(() => {}).finally(() => (closing = null));
     return;
   }
   if (tab === undefined) return;

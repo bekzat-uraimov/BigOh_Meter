@@ -5,6 +5,8 @@ const SIZE = 280;
 /** Keep the live cloud this long after the pointer leaves, so the wobble can finish. */
 const LINGER_MS = 1200;
 const MAX_STEP = 1 / 30;
+/** Then the cloud holds still. A picture that moves forever keeps the computer busy forever. */
+const LOOPS = 2;
 
 /**
  * The cloud in the panel. It plays a ready-made animation, and becomes a live 3D cloud only
@@ -22,6 +24,7 @@ export class Pet {
   private frame = 0;
   private last = 0;
   private leaveAt = Infinity;
+  private settling: ReturnType<typeof setTimeout> | undefined;
   private pointer = { x: 0.5, y: 0.5, inside: false, down: false };
   private look = [{ value: 0, speed: 0 }, { value: 0, speed: 0 }] as const;
   private press: Spring = { value: 0, speed: 0 };
@@ -71,11 +74,20 @@ export class Pet {
   show(name: CloudName, busy: boolean): void {
     this.busy = busy;
     if (busy) this.rest();
+    clearTimeout(this.settling);
+    // While measuring it moves until the result is there, which takes seconds.
+    if (!busy) this.settling = setTimeout(() => this.settle(), LOOPS * LOOP[name] * 1000);
     // Setting the same address again would restart the animation.
     if (this.image.src && this.name === name) return;
     this.name = name;
     this.still.srcset = `${this.folder}${name}-still.webp`;
     this.image.src = `${this.folder}${name}.webp`;
+  }
+
+  /** Stop moving, for example when the panel is hidden. */
+  settle(): void {
+    clearTimeout(this.settling);
+    this.image.src = `${this.folder}${this.name}-still.webp`;
   }
 
   private wake(): void {

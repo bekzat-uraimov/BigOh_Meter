@@ -127,3 +127,18 @@ test("the cloud comes alive under the pointer, and only after measuring", async 
   await site.page.mouse.move(10, 10);
   await expect(pet.locator("canvas")).toBeHidden();
 });
+
+test("everything stops soon after the result, and the next run still works", async ({ site }) => {
+  const worker = site.page.context().serviceWorkers()[0]!;
+  const open = () => worker.evaluate(() => chrome.offscreen.hasDocument());
+  await site.submit(accepted as Fixture);
+  await site.finished();
+  await expect(site.panel.locator(".pet img")).toHaveAttribute("src", /happy-still\.webp$/, { timeout: 8000 });
+  await expect.poll(() => site.page.evaluate(() => document.getAnimations().length)).toBe(0);
+  expect(await open()).toBe(true);
+  await expect.poll(open, { timeout: 30_000 }).toBe(false);
+
+  await site.submit(submission("two-sum", accepted.submit.body.typed_code, 78));
+  await expect(site.panel).toContainText("Measuring your code", { timeout: 20_000 });
+  await site.finished();
+});

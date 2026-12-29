@@ -144,3 +144,5 @@ Evidence: `evidence/phase-0/`.
 **No copied example inputs.** The source data had example inputs, and some came from LeetCode. 1,499 of them were in 491 packs. Every small input now comes from our own generators, 40 per problem instead of 25, and from a short list written for branches those miss. For every solution, the new inputs reach every line the old ones did. The sudoku is our own too. Some tiny inputs still equal an example by chance.
 
 **Version 1.0.0** is the first version meant for the Chrome Web Store.
+
+**Nothing keeps running after a result (1.0.1).** The cloud and the cursor moved forever, over a blurred background. That took 18% of a processor core for as long as the result was open, and 22% when hidden. The cloud now plays twice and holds still, the cursor stops, and the blur is gone: about 1%. The hidden document that runs Python closes after 20 idle seconds, which gives back about 200 MB.

@@ -78,6 +78,7 @@ export class Panel {
     this.settings = settings;
     this.body.hidden = settings.collapsed;
     this.root.classList.toggle("folded", settings.collapsed);
+    if (settings.collapsed) this.pet.settle();
     this.toggle.textContent = settings.collapsed ? "show" : "hide";
     this.toggle.setAttribute("aria-expanded", String(!settings.collapsed));
     this.root.querySelectorAll<HTMLInputElement>(".auto input").forEach((box) => (box.checked = settings.auto));
@@ -104,6 +105,7 @@ export class Panel {
 
   hide(): void {
     this.root.hidden = true;
+    this.pet.settle();
   }
 
   private close(): void {

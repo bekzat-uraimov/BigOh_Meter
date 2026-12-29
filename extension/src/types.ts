@@ -161,6 +161,8 @@ export type ToBackground =
   | { to: "background"; type: "run"; run: number; slug: string; code: string }
   | { to: "background"; type: "cancel" }
   | { to: "background"; type: "visible"; visible: boolean }
+  /** Nothing has run for a while, so the offscreen document can go. */
+  | { to: "background"; type: "idle" }
   | { to: "background"; type: "state"; tab: number; run: number; state: PanelState };
 
 export type ToOffscreen =

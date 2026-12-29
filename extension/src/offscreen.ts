@@ -12,7 +12,11 @@ interface Job {
   cancelled: Promise<void>;
 }
 
+/** Long enough for a second try, short enough to give the memory back soon. */
+const IDLE_MS = 20_000;
+
 const queue: Job[] = [];
+let idle: ReturnType<typeof setTimeout> | undefined;
 let current: Job | null = null;
 
 const hidden = new Set<number>();
@@ -52,7 +56,11 @@ function add(tab: number, run: number, slug: string, code: string): void {
 
 async function next(): Promise<void> {
   const job = current ? undefined : queue.shift();
-  if (!job) return;
+  clearTimeout(idle);
+  if (!job) {
+    if (!current) idle = setTimeout(() => void chrome.runtime.sendMessage<ToBackground>({ to: "background", type: "idle" }).catch(() => {}), IDLE_MS);
+    return;
+  }
   current = job;
   let state: PanelState;
   try {
